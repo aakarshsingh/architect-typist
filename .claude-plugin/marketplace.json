@@ -1,0 +1,14 @@
+{
+  "name": "architect-typist",
+  "description": "The Architect-Typist workflow: you decide, the AI builds.",
+  "owner": {
+    "name": "Aakarsh Singh"
+  },
+  "plugins": [
+    {
+      "name": "architect-typist",
+      "source": "./",
+      "description": "You decide, the AI builds. A phased workflow of 20 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, and critical thinking utilities."
+    }
+  ]
+}

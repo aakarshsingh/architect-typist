@@ -1,7 +1,8 @@
 # Architect-Typist Cheatsheet
 
 Quick reference for all 20 skills. Full docs in each skill file.
-Installed via `scripts/sync-skills.sh`, commands carry a slot prefix:
+With the plugin, commands are `/architect-typist:init`,
+`/architect-typist:roadmap`. With `scripts/sync-skills.sh`, they are
 `/as-p1-init`, `/as-u4-roadmap`. Below uses bare names.
 
 ---

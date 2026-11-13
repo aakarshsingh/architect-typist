@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Install skills/*.md for Claude Code as <dest>/<prefix>-<slot>-<name>/SKILL.md.
+# Install skills/<name>/SKILL.md for Claude Code as <dest>/<prefix>-<slot>-<name>/SKILL.md.
+# For custom command names. Most users should install the plugin instead.
 # Usage: scripts/sync-skills.sh [dest]   (default dest: ~/.claude/skills)
 # Env:   SKILL_PREFIX (default: as)
 set -euo pipefail
@@ -9,8 +10,8 @@ dest="${1:-$HOME/.claude/skills}"
 prefix="${SKILL_PREFIX:-as}"
 installed=()
 
-for f in "$src"/*.md; do
-  name=$(basename "$f" .md)
+for f in "$src"/*/SKILL.md; do
+  name=$(basename "$(dirname "$f")")
   slot=$(sed -n 's/^  slot: *//p' "$f" | head -n 1)
   if [ -z "$slot" ]; then
     echo "skip $name: no metadata.slot" >&2

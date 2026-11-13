@@ -1,6 +1,6 @@
 ---
 name: scope
-description: Debates and defines feature boundaries, resolves dependencies and edge cases, and writes requirements.md. Use when scoping a new feature, refactor, or non-trivial task.
+description: P2: Debates and defines feature boundaries, resolves dependencies and edge cases, and writes requirements.md. Use when scoping a new feature, refactor, or non-trivial task.
 metadata:
   short-description: Define scope
   slot: p2

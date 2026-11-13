@@ -1,6 +1,6 @@
 ---
 name: review
-description: Performs independent code review with severity-ranked findings and a clear verdict. Accepts staged, unstaged, branch, commit-range, or file-based diff targets. Use inside or outside the main workflow whenever a review is needed.
+description: U3: Performs independent code review with severity-ranked findings and a clear verdict. Accepts staged, unstaged, branch, commit-range, or file-based diff targets. Use inside or outside the main workflow whenever a review is needed.
 metadata:
   short-description: Review a diff
   slot: u3

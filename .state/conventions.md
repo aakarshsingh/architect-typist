@@ -5,14 +5,19 @@
 
 ## Project Topography
 
-- Standalone, docs-only repo. Markdown plus one bash script.
-- `skills/*.md`: 20 skills, the source of truth.
+- Standalone, docs-only repo. Markdown plus one bash script. The
+  repo root is also a Claude Code plugin and its own marketplace.
+- `skills/<slug>/SKILL.md`: 20 skills, the source of truth.
   - Pipeline: init, scope, design, plan, execute, ship, pivot.
   - Utilities: orient, fast, review, roadmap, triage, artifacts,
     forge, maintain, explain, ask.
   - Critical thinking, experimental: challenge, defend, practice.
-- `scripts/sync-skills.sh`: installs skills into Claude Code. Kept
-  LF by `.gitattributes`, since CRLF breaks bash.
+- `.claude-plugin/`: `plugin.json` names the plugin
+  `architect-typist` and holds the version. `marketplace.json` lists
+  it with `"source": "./"`.
+- `MIGRATING.md`: moving from the sync script to the plugin.
+- `scripts/sync-skills.sh`: installs skills under custom names, the
+  owner's route. Kept LF by `.gitattributes`, since CRLF breaks bash.
 - `README.md`: Why I Built This, Philosophy, What It Fixes, install,
   pipeline and utility tables, `.state/` table, guardrails, commands,
   Related Approaches, FAQ, project structure.
@@ -27,10 +32,12 @@
 
 ## Naming Conventions
 
-- Skill files: `skills/<slug>.md`, lowercase, one word.
+- Skill files: `skills/<slug>/SKILL.md`, slug lowercase, one word.
 - Frontmatter `name:` in the repo is the bare slug. `metadata.slot`
   is `pN` for pipeline or `uN` for utility, the next free number.
-- Installed name: `as-<slot>-<slug>`, such as `as-u4-roadmap`.
+- `description` starts with the slot in capitals, such as `U4: `.
+- Plugin command: `/architect-typist:<slug>`. Sync-installed name:
+  `as-<slot>-<slug>`, such as `as-u4-roadmap`.
 - Heading: `# Skill: <slug>`.
 - Tech-talk files: `NN-<kebab-topic>.md`, zero-padded. Pipeline
   order first, then utilities appended.
@@ -86,9 +93,13 @@
 - No build, test, lint, or CI.
 - Install: `scripts/sync-skills.sh [dest]`. Smoke test:
   `scripts/sync-skills.sh "$(mktemp -d)"`.
-- Em-dash check: `grep -n "—" skills/*.md README.md docs/*.md`
+- Plugin check: `claude plugin validate .`, then
+  `claude --plugin-dir .` to load it for one session.
+- Releases: bump `version` in `.claude-plugin/plugin.json`. Plugin
+  users get no update until it changes.
+- Em-dash check: `grep -n "—" skills/*/SKILL.md README.md docs/*.md`
 - Standards source: commit 977e2d7 added the writing rules.
-- Long lines: `awk 'length>72 && !/^\|/' skills/*.md`
+- Long lines: `awk 'length>72 && !/^\|/' skills/*/SKILL.md`
 - Shared-block check: extract each `## <Block>` section, compare
   hashes across skills.
 - Commits: `vN - <summary>` for releases, `chore: <summary>` for
@@ -103,8 +114,8 @@
   `.state/maintain/<YYYY-MM-DD>-<slug>/`. The root holds only the
   active campaign. v4 closed 2026-10-28. Critical thinking closed
   2026-11-05.
-- **Source of truth:** `skills/*.md`. Install with the sync script.
-  Don't edit `~/.claude/skills/` by hand.
+- **Source of truth:** `skills/<slug>/SKILL.md`. Install with the
+  plugin or the sync script. Don't edit installed copies by hand.
 - **Doc sync:** when a skill's contract changes, update in the same
   change: `README.md`, `docs/cheatsheet.md`, and any caller/callee
   skills. Update `docs/tech-talk/` when an output format changes.

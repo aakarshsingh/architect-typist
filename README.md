@@ -135,20 +135,43 @@ drift visible, cheap, and fixable.
 
 ### 1. Add the skills
 
-**Claude Code:**
+**Claude Code, as a plugin:**
+```
+/plugin install architect-typist --marketplace aakarshsingh/architect-typist
+```
+
+That works in Claude Code 2.1.275 or later. On older versions:
+
+```
+/plugin marketplace add aakarshsingh/architect-typist
+/plugin install architect-typist@architect-typist
+```
+
+- Commands are `/architect-typist:<skill>`, such as
+  `/architect-typist:scope`. These docs use the bare names.
+- The short form, such as `/scope`, works unless another command
+  already has that name. `/init` and `/review` are Claude Code
+  built-ins, so use the full form for those.
+- Descriptions start with the slot, `P1` to `P7` for the pipeline
+  and `U1` and up for utilities, so the `/` menu shows the order.
+- Auto-update is off by default for third-party marketplaces. Turn
+  it on under `/plugin`, then Marketplaces, or run
+  `claude plugin update architect-typist@architect-typist`. Updates
+  arrive when a release bumps the plugin version.
+- Installed with `scripts/sync-skills.sh` before? See
+  [MIGRATING.md](MIGRATING.md).
+
+**Claude Code, with your own command names:**
 ```bash
 scripts/sync-skills.sh
 ```
 
-Claude Code loads each skill from `~/.claude/skills/<name>/SKILL.md`.
-The script installs every `skills/<slug>.md` as
-`as-<slot>-<slug>/SKILL.md`, where `<slot>` comes from the skill's
-`metadata.slot`: `p1`-`p7` for pipeline, `u1` and up for utilities.
-It rewrites the frontmatter `name:` to match the folder.
+The script installs every `skills/<slug>/SKILL.md` into
+`~/.claude/skills/` as `as-<slot>-<slug>/SKILL.md`, where `<slot>`
+comes from the skill's `metadata.slot`. It rewrites the frontmatter
+`name:` to match the folder, so commands are `/as-p1-init`,
+`/as-u4-roadmap`, and so on.
 
-- Prefixing keeps skills from colliding with built-in commands such
-  as `/init`. Installed commands are `/as-p1-init`, `/as-u4-roadmap`,
-  and so on. These docs use the bare names.
 - Re-run after every pull or edit. `skills/` is the source of truth.
   Edits made to installed copies are overwritten.
 - Removed or renamed skills are reported as `stale`. Delete those
@@ -157,16 +180,18 @@ It rewrites the frontmatter `name:` to match the folder.
   as a project's `.claude/skills`. `SKILL_PREFIX=xx` changes the
   prefix.
 - Windows: run it from Git Bash or WSL.
+- Use the plugin or the script, not both. Both load, so every skill
+  would show up twice.
 
 **Any other agent:**
-The skills are plain markdown. Load `skills/*.md` however your tool
-supports persistent instructions: system prompts, context files, or
-paste. `metadata.slot` is safe to ignore.
+The skills are plain markdown. Load `skills/*/SKILL.md` however your
+tool supports persistent instructions: system prompts, context files,
+or paste. `metadata.slot` is safe to ignore.
 
 ### 2. Initialize
 
 ```
-/as-p1-init
+/architect-typist:init
 ```
 
 The agent scans your repo, asks questions, and writes
@@ -176,7 +201,7 @@ built-in CLAUDE.md generator, not this skill.
 ### 3. Build something
 
 ```
-/as-p2-scope for this task: add rate limiting to the API
+/architect-typist:scope for this task: add rate limiting to the API
 ```
 
 Then follow the pipeline. One skill at a time. One approval at a time.
@@ -227,13 +252,13 @@ flowchart TD
 
 | # | Skill | What it does | Produces |
 |---|-------|-------------|----------|
-| P1 | [init](skills/init.md) | Enter the repo, learn conventions | `conventions.md` |
-| P2 | [scope](skills/scope.md) | Debate and define what to build | `requirements.md` |
-| P3 | [design](skills/design.md) | Architect the solution, choose test strategy | `architecture_decisions.md` |
-| P4 | [plan](skills/plan.md) | Break work into phased vertical slices | `execution_plan.md` |
-| P5 | [execute](skills/execute.md) | Build one phase, verify, self-audit | Code + updated plan |
-| P6 | [ship](skills/ship.md) | Verify DoD, archive state, prepare commit | Archive + staged changes |
-| P7 | [pivot](skills/pivot.md) | Replan when direction changes | Updated planning state |
+| P1 | [init](skills/init/SKILL.md) | Enter the repo, learn conventions | `conventions.md` |
+| P2 | [scope](skills/scope/SKILL.md) | Debate and define what to build | `requirements.md` |
+| P3 | [design](skills/design/SKILL.md) | Architect the solution, choose test strategy | `architecture_decisions.md` |
+| P4 | [plan](skills/plan/SKILL.md) | Break work into phased vertical slices | `execution_plan.md` |
+| P5 | [execute](skills/execute/SKILL.md) | Build one phase, verify, self-audit | Code + updated plan |
+| P6 | [ship](skills/ship/SKILL.md) | Verify DoD, archive state, prepare commit | Archive + staged changes |
+| P7 | [pivot](skills/pivot/SKILL.md) | Replan when direction changes | Updated planning state |
 
 ### Utility Skills
 
@@ -241,16 +266,16 @@ Use these anytime, inside or outside the pipeline.
 
 | Skill | What it does |
 |-------|-------------|
-| [orient](skills/orient.md) | Get your bearings in an existing workspace |
-| [fast](skills/fast.md) | Fast path for trivial tasks or exploratory spikes |
-| [review](skills/review.md) | Independent code review with verified, ranked findings |
-| [roadmap](skills/roadmap.md) | Quick estimates, or epic planning into sized GitHub issues |
-| [triage](skills/triage.md) | Read-only incident triage and diagnosis |
-| [artifacts](skills/artifacts.md) | Draft PRs, team updates, and documents |
-| [forge](skills/forge.md) | Turn a rough skill idea into a proper skill |
-| [maintain](skills/maintain.md) | Run structured maintenance on existing skills |
-| [explain](skills/explain.md) | Mental model of code, completed work, or a plan, built in small chunks |
-| [ask](skills/ask.md) | Conversational repo Q&A, answered from the code |
+| [orient](skills/orient/SKILL.md) | Get your bearings in an existing workspace |
+| [fast](skills/fast/SKILL.md) | Fast path for trivial tasks or exploratory spikes |
+| [review](skills/review/SKILL.md) | Independent code review with verified, ranked findings |
+| [roadmap](skills/roadmap/SKILL.md) | Quick estimates, or epic planning into sized GitHub issues |
+| [triage](skills/triage/SKILL.md) | Read-only incident triage and diagnosis |
+| [artifacts](skills/artifacts/SKILL.md) | Draft PRs, team updates, and documents |
+| [forge](skills/forge/SKILL.md) | Turn a rough skill idea into a proper skill |
+| [maintain](skills/maintain/SKILL.md) | Run structured maintenance on existing skills |
+| [explain](skills/explain/SKILL.md) | Mental model of code, completed work, or a plan, built in small chunks |
+| [ask](skills/ask/SKILL.md) | Conversational repo Q&A, answered from the code |
 
 ### Critical Thinking Skills
 
@@ -260,9 +285,9 @@ that off per project. See [Critical Thinking](docs/critical-thinking.md).
 
 | Skill | What it does |
 |-------|-------------|
-| [challenge](skills/challenge.md) | Pressure-tests your idea or architecture, one question at a time |
-| [defend](skills/defend.md) | Checks you understand finished work, three questions at most |
-| [practice](skills/practice.md) | Learn or revise any topic by doing, in small blocks |
+| [challenge](skills/challenge/SKILL.md) | Pressure-tests your idea or architecture, one question at a time |
+| [defend](skills/defend/SKILL.md) | Checks you understand finished work, three questions at most |
+| [practice](skills/practice/SKILL.md) | Learn or revise any topic by doing, in small blocks |
 
 ### Who Does the Thinking
 
@@ -507,8 +532,10 @@ the skill where you are. Leave it out and it infers, then confirms.
 | `defend` | `/defend stage=closeout work=[name]` | Up to three questions on the real code |
 | `practice` | `/practice [topic]` or `/practice this project` | A learning session in small blocks |
 
-Installed with `scripts/sync-skills.sh`, commands carry the slot
-prefix: `/as-p1-init`, `/as-u4-roadmap`.
+With the plugin, commands carry the namespace:
+`/architect-typist:init`, `/architect-typist:roadmap`. With
+`scripts/sync-skills.sh`, they carry the slot prefix: `/as-p1-init`,
+`/as-u4-roadmap`.
 
 ### Habits
 
@@ -581,9 +608,9 @@ Where this workflow differs:
 - **Understanding is built in.** Passing tests isn't the same as
   understanding. `explain` and `ask` rebuild it on demand, and
   `defend`, `challenge`, and `practice` make you produce it.
-- **Nothing to install.** Plain markdown, any model, any agent. A sync
-  script exists for Claude Code, but the skills work anywhere you can
-  load instructions.
+- **Nothing to install.** Plain markdown, any model, any agent. A
+  plugin and a sync script exist for Claude Code, but the skills work
+  anywhere you can load instructions.
 
 ---
 
@@ -631,36 +658,40 @@ local to each developer.
 
 ```
 README.md
+MIGRATING.md           Move from the sync script to the plugin
+.claude-plugin/
+  plugin.json          Plugin manifest, name and version
+  marketplace.json     Lets the repo be added as a marketplace
 docs/
   cheatsheet.md        Quick reference for all 20 skills
   critical-thinking.md Why and how the workflow challenges you
   tech-talk/           Full pipeline walkthrough with mocked outputs
 scripts/
-  sync-skills.sh       Install skills into Claude Code
-skills/
+  sync-skills.sh       Install skills under your own command names
+skills/                Each skill is <slug>/SKILL.md
   Pipeline
-  init.md              P1  enter repo, learn conventions
-  scope.md             P2  define what to build
-  design.md            P3  architect the solution
-  plan.md              P4  break into phases
-  execute.md           P5  build one phase
-  ship.md              P6  close the cycle
-  pivot.md             P7  replan when needed
+  init/                P1   enter repo, learn conventions
+  scope/               P2   define what to build
+  design/              P3   architect the solution
+  plan/                P4   break into phases
+  execute/             P5   build one phase
+  ship/                P6   close the cycle
+  pivot/               P7   replan when needed
 
   Utilities
-  orient.md                get your bearings
-  fast.md                  fast path or spike
-  review.md                code review
-  roadmap.md               estimates and issue breakdown
-  triage.md                incident triage
-  artifacts.md             draft PRs and updates
-  forge.md                 create new skills
-  maintain.md              improve existing skills
-  explain.md               chunked explanations
-  ask.md                   repo Q&A
+  orient/              U1   get your bearings
+  fast/                U2   fast path or spike
+  review/              U3   code review
+  roadmap/             U4   estimates and issue breakdown
+  triage/              U5   incident triage
+  artifacts/           U6   draft PRs and updates
+  forge/               U7   create new skills
+  maintain/            U8   improve existing skills
+  explain/             U9   chunked explanations
+  ask/                 U10  repo Q&A
 
   Critical thinking, experimental
-  challenge.md             pressure-test the architecture
-  defend.md                explain your change back
-  practice.md              learn by doing
+  challenge/           U11  pressure-test the architecture
+  defend/              U12  explain your change back
+  practice/            U13  learn by doing
 ```

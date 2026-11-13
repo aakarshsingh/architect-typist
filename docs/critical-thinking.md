@@ -209,14 +209,17 @@ summary. No points, no streaks.
 
 ## Using Them
 
-After installing with `scripts/sync-skills.sh`:
+With the plugin installed:
 
 ```
-/as-u11-challenge stage=design work=bill-splitter seen=no
-/as-u12-defend stage=closeout work=bill-splitter
-/as-u13-practice java streams
-/as-u13-practice this project
+/architect-typist:challenge stage=design work=bill-splitter seen=no
+/architect-typist:defend stage=closeout work=bill-splitter
+/architect-typist:practice java streams
+/architect-typist:practice this project
 ```
+
+With `scripts/sync-skills.sh`, the commands are `/as-u11-challenge`,
+`/as-u12-defend`, and `/as-u13-practice`.
 
 Everything after the command is optional. `stage` says where you are
 in the workflow and `work` names what you're working on. Leave them

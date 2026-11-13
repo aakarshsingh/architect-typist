@@ -1,6 +1,6 @@
 ---
 name: fast
-description: Low-ceremony delivery path with two modes. Fast Path handles trivial known work such as a single bug fix, config change, or narrow refactor. Spike Path handles unknown-feasibility exploration such as a POC, prototype, or viability check. Both skip formal planning docs but keep core guardrails. Use when the task is too small or too uncertain for the full core workflow.
+description: U2: Low-ceremony delivery path with two modes. Fast Path handles trivial known work such as a single bug fix, config change, or narrow refactor. Spike Path handles unknown-feasibility exploration such as a POC, prototype, or viability check. Both skip formal planning docs but keep core guardrails. Use when the task is too small or too uncertain for the full core workflow.
 metadata:
   short-description: Fast delivery or spike path
   slot: u2

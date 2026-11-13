@@ -1,6 +1,6 @@
 ---
 name: pivot
-description: Replans work when requirements, architecture, or completed phases change, generating amend phases and redesigning remaining phases. Use when execution diverges or scope changes mid-flight.
+description: P7: Replans work when requirements, architecture, or completed phases change, generating amend phases and redesigning remaining phases. Use when execution diverges or scope changes mid-flight.
 metadata:
   short-description: Replan after changes
   slot: p7

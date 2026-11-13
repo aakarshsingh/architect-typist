@@ -1,6 +1,6 @@
 ---
 name: maintain
-description: Maintains existing skills using human or agent feedback, structured local memory, cross-skill coherence checks, and approval gates. Use when improving an existing skill, reconciling run feedback, or aligning dependent skills and docs. Not for new skill creation; use forge.
+description: U8: Maintains existing skills using human or agent feedback, structured local memory, cross-skill coherence checks, and approval gates. Use when improving an existing skill, reconciling run feedback, or aligning dependent skills and docs. Not for new skill creation; use forge.
 metadata:
   short-description: Maintain existing skills
   slot: u8

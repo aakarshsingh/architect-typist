@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is.
+description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is. Not for scoping or phasing a single feature; use scope or plan.
 metadata:
   short-description: Estimate and plan work into issues
   slot: u4
@@ -100,11 +100,15 @@ Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 Roadmap exception: GitHub issue bodies and the epic use
 repo-relative paths, such as `src/api/rl.ts:40`. People read them in
@@ -161,7 +165,7 @@ Quick estimate mode only. Report, then STOP. If the architect asks
 to save it to `.state/roadmap.md`, include `**Status:** Estimate` at
 the top so `init` and `orient` don't treat it as an active roadmap.
 
-```
+```text
 Estimate: [Task]
 
 Size: [XS | S | M | L | XL], confidence [high | medium | low]
@@ -293,7 +297,7 @@ Run only when the architect explicitly chooses GitHub publishing.
 
 Report:
 
-```
+```text
 Roadmap: PUBLISHED
 
 Epic: #[N] [title]

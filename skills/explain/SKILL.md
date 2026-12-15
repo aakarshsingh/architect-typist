@@ -1,6 +1,6 @@
 ---
 name: explain
-description: U9: Builds a mental model of code, completed work, or a plan by explaining it in small pieces that build up to the big picture, choosing whatever form suits the subject. Read-only. Use when someone wants to understand a code area, what a branch or shipped feature changed and why, or how a plan or roadmap fits together.
+description: U9: Builds a mental model of code, completed work, or a plan by explaining it in small pieces that build up to the big picture, choosing whatever form suits the subject. Read-only. Use when someone wants to understand a code area, what a branch or shipped feature changed and why, or how a plan or roadmap fits together. Not for quick targeted lookups; use ask. Not for learning concepts by doing; use practice.
 metadata:
   short-description: Explain in building blocks
   slot: u9
@@ -66,11 +66,15 @@ rests on, or chose to stop early.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## How to Explain
 

@@ -88,7 +88,7 @@ Explicit context from the architect wins over inferred state.
 ### Step 3: Draft
 
 **PR:**
-```
+```text
 Title: [under 72 characters, imperative mood]
 
 ## What
@@ -107,7 +107,7 @@ Title: [under 72 characters, imperative mood]
 ```
 
 **Team update:**
-```
+```text
 [Status: In progress | Done | Blocked]
 
 What I did:

@@ -3,7 +3,9 @@
 Quick reference for all 20 skills. Full docs in each skill file.
 With the plugin, commands are `/architect-typist:init`,
 `/architect-typist:roadmap`. With `scripts/sync-skills.sh`, they are
-`/as-p1-init`, `/as-u4-roadmap`. Below uses bare names.
+`/as-p1-init`, `/as-u4-roadmap`. Built-in collisions: `/init` and
+`/review` in Claude Code, `/plan` in Antigravity. Below uses bare
+names.
 
 ---
 
@@ -67,7 +69,7 @@ header: `stage= work= seen=`. Details in
 
 | Skill | Invoke | Who talks | Use when |
 |-------|--------|-----------|----------|
-| `challenge` | `/challenge stage=design work=[name]` | Agent asks, you answer | Before committing to a design |
+| `challenge` | `/challenge stage=design work=[name] seen=no` | Agent asks, you answer | Before committing to a design |
 | `defend` | `/defend stage=closeout work=[name]` | You → agent | After a phase or feature |
 | `practice` | `/practice [topic]` | Back and forth | Learning or revising anything |
 
@@ -97,8 +99,8 @@ Both modes require architect approval of the in-chat plan before code is written
 | `conventions.md` | `init` | Repo conventions, patterns, commands |
 | `requirements.md` | `scope` | Approved scope + Definition of Done |
 | `architecture_decisions.md` | `design` | Technical design + test strategy |
-| `execution_plan.md` | `plan` | Phased implementation plan |
-| `resume.md` | any skill | Session handoff bookmark |
+| `execution_plan.md` | `plan`, `execute`, `pivot` | Phased implementation plan |
+| `resume.md` | pipeline, `roadmap`, `maintain` | Session handoff bookmark |
 | `roadmap.md` | `roadmap` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | Learning journal, nudge opt-out |
 | `maintain/` | `maintain` | Maintenance campaign memory |
@@ -125,7 +127,7 @@ Both modes require architect approval of the in-chat plan before code is written
 | Clean baseline | `execute` runs the build before changing anything |
 | Protected plan | Only the current phase's status and record change during execute |
 | Evidence, not claims | Audit and DoD items ticked only with evidence |
-| 3-Strike Rule | 3 failures → stop, document, wait. No 4th attempt. |
+| 3-Strike Rule | 3 consecutive failures → stop, document, wait. No 4th attempt. |
 | Honest Failure | Declaring FAILED is success. Hiding mistakes is failure. |
 | Divergence Detection | Any drift from plan → stop and report immediately |
 | Targeted Staging | Explicit paths only. Never `git add .` |
@@ -144,8 +146,9 @@ Invoke `/pivot` when:
 - External constraint discovered
 
 **Deep pivot rule:** If more than 50% of completed phases need
-amendment or the entire test strategy must change → recommend
-restarting from `design`. Architect decides.
+amendment, the entire test strategy must change, or a new module or
+service is introduced → recommend restarting from `design`. Architect
+decides.
 
 ---
 
@@ -191,4 +194,9 @@ Rough skill idea
 
 Existing skill needs fixing
   └─ /maintain
+
+Think harder or learn by doing (experimental)
+  ├─ pressure-test a design  → /challenge
+  ├─ verify you understand   → /defend
+  └─ learn a concept/stack   → /practice
 ```

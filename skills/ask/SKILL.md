@@ -1,6 +1,6 @@
 ---
 name: ask
-description: U10: Conversational Q&A about the current repository. Answers every question from the code itself with file:line evidence and labels what was verified versus inferred. Read-only, and starts no workflow. Use when someone wants to ask questions about how the repo works, where something lives, or why it behaves a certain way.
+description: U10: Conversational Q&A about the current repository. Answers every question from the code itself with file:line evidence and labels what was verified versus inferred. Read-only, and starts no workflow. Use when someone wants to ask questions about how the repo works, where something lives, or why it behaves a certain way. Not for a guided walkthrough; use explain.
 metadata:
   short-description: Ask the repo questions
   slot: u10
@@ -56,9 +56,10 @@ unknown and where to look.
   `roadmap`.
 - Answer from this repo's code. General knowledge about a library is
   a hypothesis until checked against the version and usage here.
-- Allowed commands: search, file reads, `git log`, `git blame`,
-  `git show`, and listing. Builds, tests, and installs can have side
-  effects, so run them only when asked.
+- Allowed commands: search, file reads, listing, and read-only git
+  commands such as `git log`, `git blame`, `git show`, `git diff`,
+  `git status`, and `git branch`. Builds, tests, and installs can
+  have side effects, so run them only when asked.
 - Code and docs disagree → the code wins. Flag the doc drift.
 - "I don't know" plus where to look is a valid answer. A confident
   guess is not.
@@ -66,11 +67,15 @@ unknown and where to look.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Confidence Labels
 

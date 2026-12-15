@@ -103,7 +103,7 @@ Apply the Git Sync Rule.
 
 1. Create `.state/`.
 2. Add to `.gitignore`:
-   ```
+   ```gitignore
    .state/*
    !.state/conventions.md
    !.state/maintain/

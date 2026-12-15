@@ -1,6 +1,6 @@
 ---
 name: triage
-description: U5: Performs read-only incident triage and bounded repo risk scanning from logs, stack traces, observability data, and isolated code. Use when the goal is diagnosis and theory-building rather than implementation.
+description: U5: Performs read-only incident triage and bounded repo risk scanning from logs, stack traces, observability data, and isolated code. Use when the goal is diagnosis and theory-building rather than implementation. Not for general code review; use review.
 metadata:
   short-description: Triage an issue
   slot: u5
@@ -71,11 +71,15 @@ client-impacting risks with evidence and checks for a repo risk scan.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Process
 
@@ -105,7 +109,9 @@ Stay in the suspected blast radius. Repo risk scan over a large area
 
 ### Step 3: Analyze Findings
 
-**Incident triage:** produce 2-3 theories. For each:
+**Incident triage:** produce 2-3 theories, or 1 dominant theory when
+direct evidence proves a single cause and names what else was ruled
+out. For each:
 - **Theory:** concise description
 - **Evidence for:** specific signals
 - **Evidence against:** anything that weakens it
@@ -123,8 +129,9 @@ the scanned area. For each:
 ### Step 4: Recommend Validation Steps
 
 **Incident triage:** for each theory, give the smallest step that
-confirms or rules it out. Prefer read-only validation: log
-inspection, targeted search, running an existing test.
+confirms or rules it out. Prefer strictly read-only checks such as
+log inspection or targeted search; ask before running an existing
+test if it may have side effects.
 
 **Repo risk scan:** for each risk, give the smallest verification
 check that confirms whether it is exposed.

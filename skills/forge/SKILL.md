@@ -28,7 +28,8 @@ context doesn't leak into the new work.
 Turn a new or rough skill draft into a repo-style standalone skill,
 but only after an audit and explicit human approval.
 
-For existing-skill improvement and maintenance campaigns, use `maintain`.
+For existing-skill improvement and maintenance campaigns, use
+`maintain`.
 
 This skill is standalone. No `.state/` dependency.
 
@@ -71,6 +72,13 @@ writes until the relevant approvals are explicit.
 - Existing-skill work → redirect to `maintain`.
 - User instructions override this skill.
 
+## Question Rule
+
+Check the code and `.state/` before asking. Ask only what changes the
+output. At most 4 questions per turn, each with a recommended answer.
+Stop asking when the remaining unknowns wouldn't change the result.
+Record them as open questions instead.
+
 ## Repo Skill Shape
 
 Prefer this structure unless the draft needs less:
@@ -91,7 +99,8 @@ Prefer this structure unless the draft needs less:
 - `## Hard Rules`: the skill's real side-effect limits, ending with
   "User instructions override this skill."
 - Shared rule blocks, copied verbatim from a sibling, when they
-  apply: `## Git Sync Rule`, `## Question Rule`, `## Resume Rule`
+  apply: `## Git Sync Rule`, `## Question Rule`, `## Resume Rule`,
+  `## Reference Format`
 - `## Process` with `### Step N:` headings and STOP points
 
 Writing style that current models follow well:
@@ -104,7 +113,8 @@ Writing style that current models follow well:
   "same as `execute`".
 - Hand off with "STOP and recommend `X`". Don't chain into another
   skill without the architect.
-- Cut rules the model already follows by default.
+- Cut filler rules, while keeping explicit safety gates and STOP
+  conditions that smaller or literal models need.
 - No em-dashes. Wrap prose near 70 columns.
 
 ## Process

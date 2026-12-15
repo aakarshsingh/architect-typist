@@ -105,7 +105,7 @@ Cover:
 Before presenting, map every DoD item to at least one component or
 file target:
 
-```
+```text
 DoD -> Architecture
 "User can reset password" -> PasswordResetService + reset endpoint
 "All inputs validated" -> ValidationMiddleware (new)

@@ -57,8 +57,8 @@
 - Shared blocks must stay verbatim across skills:
   - `## Git Sync Rule`: init, orient, maintain. Skill exceptions go
     in a labeled paragraph after the "Why" line.
-  - `## Question Rule`: design, init, maintain, pivot, plan, roadmap,
-    scope.
+  - `## Question Rule`: design, forge, init, maintain, pivot, plan,
+    roadmap, scope.
   - `## Resume Rule`: design, execute, init, maintain, pivot, plan,
     roadmap, scope, ship. execute and maintain add a skill-specific
     line.
@@ -88,8 +88,9 @@
 - Wrap prose at about 70 columns. Tables, code, and frontmatter are
   exempt.
 - Model and tool agnostic, except roadmap's optional `gh` publish
-  step and the Claude Code sync script. Parallel and subagent hints
-  say "if your tool supports it".
+  step and the Claude Code sync script. Subagent hints say "if your
+  tool supports it". Parallel-read hints don't need it, because
+  sequential reads still work.
 - Diagrams: mermaid in README, ASCII in cheatsheet.
 
 ## Tooling & Commands
@@ -150,9 +151,10 @@
   inlined in all four, so keep them in sync.
 - **Tone exception:** the critical thinking skills use a playful
   Tone section. Output Style stays verbatim.
-- **Code refs:** CLI output uses short `name.ext:line`, not full
-  paths. Text read outside the CLI, such as GitHub issues, uses
-  repo-relative paths.
+- **Code refs:** plain terminal output uses short `name.ext:line`;
+  IDE hosts with clickable links, monorepos with ambiguous basenames,
+  and text read outside chat such as issue bodies use repo-relative
+  paths.
 - **.state/ doc links:** relative links break when a planning doc
   moves into `archive/`. Check every link after a move. Docs in
   `.state/archive/<topic>/` reach skills via `../../../skills/`.

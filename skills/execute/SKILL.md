@@ -76,7 +76,9 @@ The approved plan is the execution contract. Stop on divergence, the
 - No commit, push, PR, or branch operations. The architect owns
   every commit.
 - Stage target files with explicit paths. No `git add .` or `-A`.
-- Touch only the current phase's target files.
+- Touch only the current phase's target files, plus
+  `execution_plan.md`, `.state/conventions.md`, and
+  `.state/resume.md` where this skill instructs.
 - In `execution_plan.md`, change only the current phase's status,
   ticks, and Completion Record. Editing other phases, the plan's
   rules, or any Definition of Done to match what was built hides
@@ -144,16 +146,20 @@ Read `conventions.md`, `requirements.md`, `architecture_decisions.md`,
 `Plan Status` is not `Approved` → STOP. Recommend finishing `plan`
 review.
 
-Find the first Pending phase. A phase is Active or Failed → report it
-and ask before continuing. None pending → report all complete,
-recommend `ship`.
+Check phases in order:
+1. Any phase is Active or Failed → STOP, report it, and ask before
+   continuing.
+2. First Pending phase → select it.
+3. Every phase is Completed → report all complete and recommend
+   `ship`.
 
 ### Step 2: Pre-Flight
 
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets → report and ask. Not a git repo → skip the check.
+  targets and `.state/conventions.md` → report and ask. Not a git
+  repo → skip the check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
   base makes every later failure ambiguous. No build, test, or lint
@@ -220,10 +226,11 @@ New durable patterns or gotchas → append to `conventions.md` under
 ### Step 8: Stage & Yield
 
 Stage only target files with explicit paths. Not a git repo → skip
-staging and list the modified target files explicitly. Files created
-outside the target list → list them and ask whether to stage.
+staging and list the modified target files explicitly. Tool-generated
+side-effect files outside the target list → list them and ask whether
+to stage.
 
-```
+```text
 Phase [N] COMPLETED: [Name]
 Files staged: [list]
 Tests: [pass / fail / skipped]

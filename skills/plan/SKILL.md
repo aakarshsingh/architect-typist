@@ -116,7 +116,9 @@ Sizing:
 - 8+ files → split it
 - Unsure → split. Small phases bound the blast radius of a mistake.
 
-Order by dependency, foundational layers first.
+Order by dependency, foundational layers first. Confirm every
+Definition of Done item from `requirements.md` maps to at least one
+phase before writing the draft.
 
 The architect may approve larger phases, such as mechanical renames.
 Flag the risk and respect the decision.
@@ -125,7 +127,8 @@ Flag the risk and respect the decision.
 
 Write `.state/execution_plan.md`, keeping only the Test Strategy
 checkbox that matches `architecture_decisions.md`, either
-`All tests pass` or `Build/lint passes clean`:
+`All tests pass` or `Build/lint passes clean, or the manual checks
+pass when there's no tooling`:
 
 ```markdown
 # Execution Plan: [Feature Name]
@@ -182,7 +185,7 @@ State of codebase before changes.
 - [ ] Error handling present where needed
 - [ ] No unjustified new dependencies
 - [ ] All tests pass
-- [ ] Build/lint passes clean
+- [ ] Build/lint passes clean, or the manual checks pass when there's no tooling
 - [ ] Changes are minimum necessary
 
 **Completion Record:**
@@ -201,6 +204,8 @@ Present the plan. The architect may adjust boundaries, reorder,
 merge, or split. Revise until approved. Apply the Question Rule to
 ambiguous decomposition.
 
-On explicit approval, set `**Plan Status:** Approved`.
+Wait for explicit approval such as "approved", "looks good", or "go
+ahead". Feedback alone is not approval. Unsure → ask. On explicit
+approval, set `**Plan Status:** Approved`.
 
 STOP and recommend `execute` in a fresh session.

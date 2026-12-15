@@ -44,8 +44,8 @@ journal.
 
 - Topic, in conversation, or "this project"
 - Optional context header: `stage=<stage> work=<id or name>`
-- What you already know about the learner, from your memory or from
-  `.state/learning.md`
+- What you already know about the learner, from `.state/learning.md`
+  or persistent user memory if your tool supports it
 - `.state/learning.md` and other live `.state/` files, if present
 - Project code, in project mode
 
@@ -75,7 +75,9 @@ shaky, what needed help, and one thing for next time.
 - Be honest yourself. Say when you're unsure, and say when you
   simplify.
 - Before teaching an API of new or fast-moving tech, check current
-  official docs. Teaching a stale API is worse than not teaching.
+  official docs. Teaching a stale API is worse than not teaching. No
+  web or doc access → state it is from training knowledge, flag
+  version risk, and never invent official links.
 - Don't write project code. The learner types and you coach. Want
   the agent to build it → STOP and recommend `fast` or `execute`.
 - Write only `.state/learning.md`. Never edit requirements, design,
@@ -88,11 +90,15 @@ shaky, what needed help, and one thing for next time.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Context Header
 
@@ -195,17 +201,18 @@ items or Want to Learn entries from the journal, or ask.
 
 ### Step 2: Intake, Only What's Unknown
 
-Skip known ground. Use what you know about the learner from memory
-or the journal. A claim that contradicts it, such as an experienced
-Java developer saying they don't know Java → say so lightly and ask
-what they mean. They may be rusty on one corner.
+Skip known ground. Use what you know about the learner from the
+journal, or persistent user memory if your tool supports it. A claim
+that contradicts it, such as an experienced Java developer saying
+they don't know Java → say so lightly and ask what they mean. They
+may be rusty on one corner.
 
 For anything unknown, ask one question per turn:
 1. Familiarity: never heard of it, heard of it, used a bit, rusty,
    or know it.
 2. What they want to come away with.
 3. New tech only: a guided session, or two or three current official
-   links to read first.
+   links to read first when web access is available.
 
 Record answers in Want to Learn when the journal exists.
 

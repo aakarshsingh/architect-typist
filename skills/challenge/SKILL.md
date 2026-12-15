@@ -49,8 +49,9 @@ learning journal.
 - Live `.state/` files, if present, such as requirements and
   architecture decisions
 - The code, when challenging an existing design
-- What you already know about the architect, from memory or
-  `.state/learning.md`
+- What you already know about the architect, from
+  `.state/learning.md` or persistent user memory if your tool
+  supports it
 
 ## Outputs
 
@@ -80,7 +81,8 @@ still open.
 - Facts are your job: read the code and current official docs
   yourself. Decisions are theirs.
 - Ground claims about new or fast-moving tech in current docs, not
-  memory.
+  memory. No web or doc access → state the claim is from training
+  knowledge and flag version sensitivity.
 - "I don't know" is valid. Give a short orientation, then ask again.
 - Read-only on code and core state. Write only `.state/learning.md`.
   To change requirements or design → STOP and recommend `scope`,
@@ -90,11 +92,15 @@ still open.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Context Header
 
@@ -195,6 +201,6 @@ Practice items: ...
 ```
 
 Offer the practice items. On yes, add them to Want to Learn marked
-"from challenge". Append a Journal row. Ask how it felt in one word.
-A decision that should change requirements or design → STOP and
-recommend `scope`, `design`, or `pivot`.
+"from challenge". Ask how it felt in one word, then append the
+Journal row. A decision that should change requirements or design →
+STOP and recommend `scope`, `design`, or `pivot`.

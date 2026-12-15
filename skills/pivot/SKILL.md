@@ -202,6 +202,8 @@ need updating.
 Present the full updated plan. Highlight additions, changes, drops,
 and the new phase count.
 
-On explicit approval, set `**Plan Status:** Approved`.
+Wait for explicit approval such as "approved", "looks good", or "go
+ahead". Feedback alone is not approval. Unsure → ask. On explicit
+approval, set `**Plan Status:** Approved`.
 
 STOP and recommend `execute` in a fresh session.

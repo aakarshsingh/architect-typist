@@ -136,6 +136,9 @@ What this feature does and why.
 - Must NOT: [explicit boundaries]
 - Must: [hard requirements]
 
+## Open Questions
+- [Unresolved item, or "None identified"]
+
 ## References
 - [File, doc, issue, or prior art with brief context]
 ```

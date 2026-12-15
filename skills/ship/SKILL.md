@@ -68,11 +68,12 @@ Why: full paths wrap and bury the point in a terminal.
 
 ## Resume Rule
 
-Session ending before ship completes → write `.state/resume.md` with:
-current skill, current state, next action, read-first files, and a
-resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
 
-Successful ship → delete `.state/resume.md`.
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -107,14 +108,17 @@ when every item is met or the architect explicitly waives it.
 ### Step 3: Final Integration Check
 
 Run the full build, test, and lint pipeline from `conventions.md`,
-not just phase-level checks.
+not just phase-level checks. No build, test, or lint commands in
+`conventions.md` → note that explicitly and rely on the DoD checks.
 
 Failure → show the output, recommend a fix or `pivot`, STOP. Re-run
 after any fix.
 
 ### Step 4: Diff Review
 
-Diff against the merge base with upstream. No clear base → ask.
+Diff against the merge base with upstream. No clear base → ask. Not
+a git repo → skip the git diff and list changed files from the
+completed phases instead.
 
 Present: files created, modified, and deleted; lines added and
 removed; files changed outside every phase's target list, flagged.
@@ -134,9 +138,10 @@ Wait for acknowledgment.
 
 ### Step 6: Prepare Commit
 
-Stage approved files with explicit paths. Draft a commit message that
-follows project conventions. Present staged files and the draft, then
-wait.
+Stage approved files with explicit paths. Draft a commit message
+that follows project conventions. Present staged files and the
+draft, then wait. Not a git repo → skip staging and present the
+final file list and summary.
 
 ### Step 7: Report
 

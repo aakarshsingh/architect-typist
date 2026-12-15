@@ -63,14 +63,17 @@ a stop condition.
 
 Before reading or writing tracked files:
 
-1. Check branch and worktree state.
-2. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
+1. Not a git repo → note that and skip sync.
+2. Check branch and worktree state.
+3. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
    pull.
-3. Worktree dirty → don't pull. Ask whether to continue from local
+4. Worktree dirty → don't pull. Ask whether to continue from local
    state, then STOP until answered.
-4. Run `git fetch --prune`.
-5. Branch diverged from upstream → STOP. Don't pull.
-6. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
+5. No remote, no upstream branch, detached HEAD, or unborn HEAD →
+   note local-only state and skip fetch and pull.
+6. Run `git fetch --prune`.
+7. Branch diverged from upstream → STOP. Don't pull.
+8. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
    divergence and STOP.
 
 Why: pulling over local work or an in-progress operation can lose
@@ -79,7 +82,8 @@ changes the architect hasn't reviewed.
 Orient exceptions, because it only reads:
 - Dirty worktree → don't ask. Note that context comes from local
   state with uncommitted changes, and continue.
-- Fetch or pull fails on auth or network → report briefly and
+- Fetch or pull fails on auth, network, divergence, or an
+  in-progress git operation → report the state as local context and
   continue from local state.
 
 ## Context Priorities
@@ -154,7 +158,8 @@ Identify the active situation:
 - Resume state → name the owning skill and its next action
 - Core workflow → requirements, architecture, or execution plan live.
   Report phase progress and `Plan Status`.
-- Utility work → `roadmap.md` or an open `maintain/` campaign
+- Utility work → `roadmap.md` with Status other than Published,
+  excluding quick estimates, or an open `maintain/` campaign
 - Conventions only → clean workspace. Recommend `scope`, `fast`, or
   `roadmap`.
 

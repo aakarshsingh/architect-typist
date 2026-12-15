@@ -89,9 +89,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Reference Format
 
@@ -146,7 +149,9 @@ Identify:
 - Test coverage near the change: present, type, gaps
 
 Roadmap mode with `gh` available → also search open issues for
-overlap: `gh issue list --search "<keywords>" --state open`.
+overlap with `gh issue list --search "<keywords>" --state open`,
+and fetch existing labels and milestones with `gh label list` and
+`gh api repos/{owner}/{repo}/milestones`.
 
 ### Step 3: Quick Estimate Report
 
@@ -228,6 +233,7 @@ Write `.state/roadmap.md`:
 # Roadmap: [Goal]
 
 **Status:** Draft
+**Epic:** [none | #N]
 
 ## Goal
 [One paragraph: outcome and success measure]
@@ -260,15 +266,21 @@ Only after approval.
    paste-ready issue text and STOP.
 2. Confirm the target repo and whether to create an epic issue.
 3. Create the epic: goal, approach, and a task list of children.
-4. Create issues in dependency order with `gh issue create`. Record
-   each number in the `GitHub` column as it's created, so an
-   interrupted run resumes without duplicates.
-5. Link children to the epic as sub-issues:
-   `gh api repos/{owner}/{repo}/issues/{epic}/sub_issues -F sub_issue_id={id}`.
-   The id is not the issue number. Get it with
-   `gh api repos/{owner}/{repo}/issues/{number} --jq .id`.
+   Record its number in `**Epic:**` right away so an interrupted run
+   doesn't create a duplicate epic.
+4. Create issues in dependency order with `gh issue create`. Before
+   creating each issue, rewrite local `#N` dependencies in its body
+   to the real created GitHub issue numbers. Record each number in
+   the `GitHub` column as it's created, so an interrupted run
+   resumes without duplicates.
+5. Link children to the epic as sub-issues using `<epic>` and `<id>`
+   for the real values and literal `{owner}/{repo}`:
+   `gh api repos/{owner}/{repo}/issues/<epic>/sub_issues`
+   with `-F sub_issue_id=<id>`. The id is not the issue number. Get
+   it with `gh api repos/{owner}/{repo}/issues/<number> --jq .id`.
    Linking fails → keep the epic's task list as the link.
-6. Update the epic task list with real numbers.
+6. Update the epic task list with real numbers, then set
+   `**Status:** Published` in `.state/roadmap.md`.
 
 Report:
 

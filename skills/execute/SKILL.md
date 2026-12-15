@@ -30,8 +30,9 @@ self-audit, and stage. One phase per session.
 Start in a fresh session. Build understanding from `.state/` files,
 not conversation history. Stale context from earlier phases or
 design debates leads to code that matches the discussion instead of
-the approved plan. Context running low → write `resume.md`, start a
-new session, re-invoke.
+the approved plan. Tool warns of a context limit or remaining work
+exceeds one focused pass → write `resume.md`, start a new session,
+and re-invoke.
 
 ## Honest Failure
 
@@ -70,8 +71,8 @@ The approved plan is the execution contract. Stop on divergence, the
 ## Hard Rules
 
 - Claim a step done only after running its verification command and
-  reading the output. Unverified "done" is the failure this workflow
-  exists to prevent.
+  reading the output, or confirming its `Manual:` check. Unverified
+  "done" is the failure this workflow exists to prevent.
 - No commit, push, PR, or branch operations. The architect owns
   every commit.
 - Stage target files with explicit paths. No `git add .` or `-A`.
@@ -118,10 +119,14 @@ Why: repeated blind fixes tend to widen the diff and hide the cause.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state including phase
-number, next action, read-first files, and a resume prompt. Echo the
-prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
+
+Execute addition: include the current phase number in current state.
 
 ## Process
 
@@ -147,14 +152,15 @@ recommend `ship`.
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets → report and ask.
+  targets → report and ask. Not a git repo → skip the worktree check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
-  base makes every later failure ambiguous.
+  base makes every later failure ambiguous. No build, test, or lint
+  commands in `conventions.md` → note that explicitly and continue.
 - Read every target file.
 - Confirm assumptions from prior phases still hold. Broken → STOP,
   report, recommend `pivot`.
-- Phase looks too large for the remaining session → say so and
+- Remaining work looks too large for one focused pass → say so and
   recommend splitting.
 
 Mark the phase **Active**.
@@ -170,12 +176,16 @@ Write code for this phase only. Prefer small edits over rewrites.
 
 **Testing skipped:**
 Run build, compile, or lint after writing code, using the commands
-in `conventions.md`.
+in `conventions.md`. No automated commands in `conventions.md` →
+rely on the phase's `Manual:` checks and DoD.
 
 ### Step 4: Verify
 
-Run every verification command in the phase definition. Show the
-actual output. Apply the 3-Strike Rule.
+Run every verification command in the phase definition and show the
+actual output. For each `Manual:` check, verify directly if
+observable in files; otherwise present the exact action and expected
+outcome and STOP until the architect confirms it passed. Apply the
+3-Strike Rule.
 
 ### Step 5: Self-Audit
 
@@ -203,8 +213,9 @@ New durable patterns or gotchas → append to `conventions.md` under
 
 ### Step 8: Stage & Yield
 
-Stage only target files with explicit paths. Files created outside
-the target list → list them and ask whether to stage.
+Stage only target files with explicit paths. Not a git repo → skip
+staging and list the modified target files explicitly. Files created
+outside the target list → list them and ask whether to stage.
 
 ```
 Phase [N] COMPLETED: [Name]

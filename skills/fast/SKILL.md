@@ -129,7 +129,8 @@ For each micro step:
 
 ### FP-3: Stage & Report
 
-Stage only the approved task files with explicit paths.
+Stage only the approved task files with explicit paths. Not a git
+repo → skip staging and list the modified files explicitly.
 
 ```
 Fast Path: READY
@@ -152,7 +153,8 @@ Identify the viability question the architect needs answered.
 Draft a concise spike plan:
 - The specific question
 - The minimal approach to answer it
-- Proposed spike branch, isolated from main work
+- Proposed spike branch, isolated from main work. Not a git repo →
+  propose an isolated scratch directory instead.
 - What "validated" and "ruled out" look like
 - What the spike will not do: production quality, full error
   handling, and so on
@@ -161,7 +163,8 @@ STOP until the plan is approved.
 
 ### SP-2: Execute Spike
 
-Work on the approved spike branch. Keep scope tied to the viability
+Work on the approved spike branch, or in the approved scratch
+directory when not in a git repo. Keep scope tied to the viability
 question. Build the minimum that gets a real answer.
 
 After each meaningful step, STOP and share what was learned.

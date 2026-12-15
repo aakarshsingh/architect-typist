@@ -72,9 +72,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 

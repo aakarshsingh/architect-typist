@@ -60,7 +60,8 @@
   - `## Question Rule`: design, init, maintain, pivot, plan, roadmap,
     scope.
   - `## Resume Rule`: design, execute, init, maintain, pivot, plan,
-    roadmap, scope, ship. execute and ship add a skill-specific line.
+    roadmap, scope, ship. execute and maintain add a skill-specific
+    line.
   - `## Output Style`: every skill, right after `## Tone`. No word
     limits, by architect decision.
   - `## Hard Rules`: every skill. Last line: "User instructions
@@ -146,3 +147,6 @@
 - **Code refs:** CLI output uses short `name.ext:line`, not full
   paths. Text read outside the CLI, such as GitHub issues, uses
   repo-relative paths.
+- **.state/ doc links:** relative links break when a planning doc
+  moves into `archive/`. Check every link after a move. Docs in
+  `.state/archive/<topic>/` reach skills via `../../../skills/`.

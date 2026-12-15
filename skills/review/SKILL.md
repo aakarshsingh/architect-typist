@@ -87,7 +87,8 @@ Why: full paths wrap and bury the point in a terminal.
 ### Step 1: Establish Scope
 
 No target named → pick the first non-empty of: staged, unstaged,
-current branch vs its merge base. State which one you chose.
+current branch vs its merge base. State which one you chose. Not a
+git repo → ask the architect for specific file paths.
 
 Show the effective boundary: base commit, file list, or scope.
 

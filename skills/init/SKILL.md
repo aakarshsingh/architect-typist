@@ -59,14 +59,17 @@ decision.
 
 Before reading or writing tracked files:
 
-1. Check branch and worktree state.
-2. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
+1. Not a git repo → note that and skip sync.
+2. Check branch and worktree state.
+3. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
    pull.
-3. Worktree dirty → don't pull. Ask whether to continue from local
+4. Worktree dirty → don't pull. Ask whether to continue from local
    state, then STOP until answered.
-4. Run `git fetch --prune`.
-5. Branch diverged from upstream → STOP. Don't pull.
-6. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
+5. No remote, no upstream branch, detached HEAD, or unborn HEAD →
+   note local-only state and skip fetch and pull.
+6. Run `git fetch --prune`.
+7. Branch diverged from upstream → STOP. Don't pull.
+8. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
    divergence and STOP.
 
 Why: pulling over local work or an in-progress operation can lose
@@ -81,9 +84,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -116,7 +122,8 @@ Apply the Git Sync Rule.
      `pivot`.
    - `architecture_decisions.md` only → recommend `plan`.
    - `requirements.md` only → recommend `design`.
-   - `roadmap.md` → roadmap in progress. Recommend `roadmap`.
+   - `roadmap.md` with Status other than Published, excluding quick
+     estimates → roadmap in progress. Recommend `roadmap`.
    - `maintain/01-intake.md` present → open campaign. Recommend
      `maintain`. Dated subfolders are closed campaigns.
    - `conventions.md` only → clean workspace. Recommend `scope`.

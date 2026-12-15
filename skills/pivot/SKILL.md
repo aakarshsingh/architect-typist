@@ -70,9 +70,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -110,7 +113,12 @@ Classify every phase:
 | Phase | Status | Impact |
 |-------|--------|--------|
 | 1 | Completed | Needs amend / No change |
-| 2 | Pending | Redesign / Drop / No change |
+| 2 | Active / Failed | Redesign and reset to Pending / Drop |
+| 3 | Pending | Redesign / Drop / No change |
+
+Active or Failed phase → preserve its divergence or failure note,
+and ask whether to keep or revert partial working-tree edits before
+re-running `execute`.
 
 Present. Wait for confirmation.
 
@@ -175,7 +183,8 @@ Pre-execution pivot → rewrite the entire phase list.
 New order:
 1. Completed phases, unchanged
 2. Amend phases such as 1A and 2A, in original order
-3. Redesigned and new phases in dependency order
+3. Reset Active or Failed phases, now marked Pending, alongside
+   redesigned and new phases in dependency order
 
 Update the Phase Summary table.
 

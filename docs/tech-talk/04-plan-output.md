@@ -59,13 +59,13 @@ No JSON export.
 **Verification:**
 - [ ] `npm start` → both servers start, no build errors
 - [ ] Manual: enter 10% discount, Apply, verify computed flat amount
-- [ ] Enter flat discount, Apply, verify computed percentage
-- [ ] Enter final amount, Apply, verify computed discount
-- [ ] Clear discount, verify all fields reset
-- [ ] Proceed to Output, verify strikethrough and discount row
-- [ ] Copy WhatsApp text, verify discount line present
-- [ ] Export JSON, verify file downloads with discount object
-- [ ] Save session, reload from history, verify discount restored
+- [ ] Manual: enter flat discount, Apply, verify computed percentage
+- [ ] Manual: enter final amount, Apply, verify computed discount
+- [ ] Manual: clear discount, verify all fields reset
+- [ ] Manual: proceed to Output, verify strikethrough and discount row
+- [ ] Manual: copy WhatsApp text, verify discount line present
+- [ ] Manual: export JSON, verify file downloads with discount object
+- [ ] Manual: save session, reload from history, verify discount restored
 
 **Definition of Done:**
 - [ ] Three discount modes with mutual exclusion on keystroke
@@ -110,9 +110,9 @@ _Filled after verification._
 **Verification:**
 - [ ] `npm start` → both servers start, no build errors
 - [ ] Manual: upload single-page PDF, verify no page selector shown
-- [ ] Upload multi-page PDF, verify page selector appears
-- [ ] Select page 2, verify Review shows correct parsed items
-- [ ] Upload image file, verify no page selector (images only)
+- [ ] Manual: upload multi-page PDF, verify page selector appears
+- [ ] Manual: select page 2, verify Review shows correct parsed items
+- [ ] Manual: upload image file, verify no page selector (images only)
 
 **Definition of Done:**
 - [ ] Multi-page PDFs show page selector
@@ -148,9 +148,9 @@ _Filled after verification._
 **Verification:**
 - [ ] `npm start` → both servers start, no build errors
 - [ ] Manual: upload bill, verify date field shows AI-extracted date
-- [ ] Edit date, proceed to Output, verify edited date appears
-- [ ] Upload PDF, verify no preview iframe (table uses full width)
-- [ ] Upload image, verify image preview still works
+- [ ] Manual: edit date, proceed to Output, verify edited date appears
+- [ ] Manual: upload PDF, verify no preview iframe (table uses full width)
+- [ ] Manual: upload image, verify image preview still works
 
 **Definition of Done:**
 - [ ] Date is visible and editable on Review

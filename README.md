@@ -192,6 +192,9 @@ agy plugin install /path/to/architect-typist
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
+- To update, pull the clone and run `agy plugin install` on it
+  again. `agy` has no update command. Reinstalling replaces the
+  installed copy, and `agy plugin list` shows the new version.
 - `/plan` is a built-in Antigravity slash command. Invoke the plugin
   skill explicitly or ask for the `plan` skill by name to avoid
   ambiguity.

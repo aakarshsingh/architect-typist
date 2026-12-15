@@ -87,8 +87,9 @@ extraction, no alternative without a native binary dependency.
 - [x] Single-page PDFs and images unaffected: manual check passed
 ```
 
-`package-lock.json` changed when pdf-lib was installed, and it isn't in
-the target list. The agent listed it and asked before staging it.
+`package-lock.json` changed when pdf-lib was installed. It's a
+tool-generated side file outside the target list, so the agent listed
+it and asked before staging it.
 Architect: "Stage it, it belongs with package.json."
 
 ## Completion
@@ -101,3 +102,7 @@ Tests: skipped, test strategy is no testing
 Field notes: 0
 Next phase: Phase 3 (Editable Date + Review Cleanup)
 ```
+
+This session started from `resume.md`, which `execute` wrote. The
+phase is done, so `execute` deletes it. The next session starts from
+the plan alone.

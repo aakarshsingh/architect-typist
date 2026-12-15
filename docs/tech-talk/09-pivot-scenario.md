@@ -60,7 +60,7 @@ Architect confirms.
 The agent adds Phase 1A to the execution plan:
 
 ```markdown
-### Phase 1A: Amend - Discount UX Redesign
+### Phase 1A: Amend: Discount UX Redesign
 
 **Status:** Pending
 **Reason:** Code review found three issues in Phase 1's discount
@@ -105,11 +105,20 @@ restore, division by zero risk.
 - [ ] Build passes clean
 - [ ] Changes are minimum necessary
 - [ ] Amendment doesn't break other completed phases
+
+**Completion Record:**
+_Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 ```
 
 The checklist is copied from Phase 1 in the live plan, with the
-amendment check added at the end. Phase 1's Completion Record is left
-untouched. It stays as history for the amend to build on.
+amendment check added at the end. The amend gets its own empty
+Completion Record, in the same shape as every other phase. Phase 1's
+Completion Record is left untouched. It stays as history for the
+amend to build on.
 
 ## Updated Phase Summary
 

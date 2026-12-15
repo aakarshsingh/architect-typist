@@ -96,8 +96,9 @@ previous session is irrelevant.
    architect uses a different AI tool or a different machine, the
    `.state/` files provide full continuity.
 
-4. **resume.md is transient.** It exists between sessions. On
-   successful ship, it gets deleted. It's never committed to git.
+4. **resume.md is transient.** It exists between sessions. The skill
+   that wrote it deletes it once its work is done: here, `execute`
+   deletes it when Phase 2 completes. It's never committed to git.
 
 ## If orient is used instead
 

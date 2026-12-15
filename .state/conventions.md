@@ -6,12 +6,15 @@
 ## Project Topography
 
 - Standalone, docs-only repo. Markdown plus one bash script. The
-  repo root is also a Claude Code plugin and its own marketplace.
+  repo root is a plugin for both Claude Code and Antigravity, and
+  acts as its own Claude Code marketplace.
 - `skills/<slug>/SKILL.md`: 20 skills, the source of truth.
   - Pipeline: init, scope, design, plan, execute, ship, pivot.
   - Utilities: orient, fast, review, roadmap, triage, artifacts,
     forge, maintain, explain, ask.
   - Critical thinking, experimental: challenge, defend, practice.
+- `.antigravity-plugin/`: `plugin.json` is the native Antigravity
+  plugin manifest, with display metadata and suggested prompts.
 - `.claude-plugin/`: `plugin.json` names the plugin
   `architect-typist` and holds the version. `marketplace.json` lists
   it with `"source": "./"`.
@@ -94,9 +97,11 @@
 - Install: `scripts/sync-skills.sh [dest]`. Smoke test:
   `scripts/sync-skills.sh "$(mktemp -d)"`.
 - Plugin check: `claude plugin validate .`, then
-  `claude --plugin-dir .` to load it for one session.
-- Releases: bump `version` in `.claude-plugin/plugin.json`. Plugin
-  users get no update until it changes.
+  `claude --plugin-dir .` to load it for one session. For
+  Antigravity, run `agy plugin validate --strict .`.
+- Releases: bump `version` in both `.claude-plugin/plugin.json` and
+  `.antigravity-plugin/plugin.json`. Plugin users get no update until
+  it changes.
 - Em-dash check: `grep -n "—" skills/*/SKILL.md README.md docs/*.md`
 - Standards source: commit 977e2d7 added the writing rules.
 - Long lines: `awk 'length>72 && !/^\|/' skills/*/SKILL.md`

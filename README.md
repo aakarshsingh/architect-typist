@@ -183,6 +183,23 @@ comes from the skill's `metadata.slot`. It rewrites the frontmatter
 - Use the plugin or the script, not both. Both load, so every skill
   would show up twice.
 
+**Antigravity, as a plugin:**
+```bash
+agy plugin install /path/to/architect-typist
+```
+
+- Installs all 20 skills globally under `~/.gemini/config/plugins/`
+  from `.antigravity-plugin/plugin.json`.
+- Manage or toggle the bundle from the Plugins page in Antigravity,
+  or check it with `agy plugin list`.
+- `/plan` is a built-in Antigravity slash command. Invoke the plugin
+  skill explicitly or ask for the `plan` skill by name to avoid
+  ambiguity.
+- To load live edits from a local clone without reinstalling, point
+  `~/.gemini/config/skills.json` at this repo's `skills/` directory.
+- Prefer slot-prefixed names? Run
+  `scripts/sync-skills.sh ~/.gemini/config/skills`.
+
 **Any other agent:**
 The skills are plain markdown. Load `skills/*/SKILL.md` however your
 tool supports persistent instructions: system prompts, context files,
@@ -608,9 +625,10 @@ Where this workflow differs:
 - **Understanding is built in.** Passing tests isn't the same as
   understanding. `explain` and `ask` rebuild it on demand, and
   `defend`, `challenge`, and `practice` make you produce it.
-- **Nothing to install.** Plain markdown, any model, any agent. A
-  plugin and a sync script exist for Claude Code, but the skills work
-  anywhere you can load instructions.
+- **Nothing to install.** Plain markdown, any model, any agent.
+  Plugins exist for Claude Code and Antigravity, and a sync script
+  handles custom prefixes, but the skills work anywhere you can load
+  instructions.
 
 ---
 
@@ -659,8 +677,12 @@ local to each developer.
 ```
 README.md
 MIGRATING.md           Move from the sync script to the plugin
+.antigravity-plugin/
+  plugin.json          Antigravity plugin manifest
+assets/
+  logo.png             Plugin icon for Antigravity
 .claude-plugin/
-  plugin.json          Plugin manifest, name and version
+  plugin.json          Claude Code plugin manifest, name and version
   marketplace.json     Lets the repo be added as a marketplace
 docs/
   cheatsheet.md        Quick reference for all 20 skills

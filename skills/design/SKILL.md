@@ -79,8 +79,12 @@ Missing state → STOP and recommend:
 - `conventions.md` → `init`
 - `requirements.md` → `scope`
 
-Read both silently. List every Definition of Done item. Each must
-trace to a component by the end of this skill.
+Read both silently. If `.state/architecture_decisions.md` or
+`.state/execution_plan.md` already exists, STOP, report active state,
+and ask whether to archive, discard, or run `pivot` before writing.
+
+List every Definition of Done item. Each must trace to a component by
+the end of this skill.
 
 ### Step 2: Draft Architecture
 

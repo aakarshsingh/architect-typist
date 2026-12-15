@@ -82,16 +82,18 @@ changes the architect hasn't reviewed.
 Orient exceptions, because it only reads:
 - Dirty worktree → don't ask. Note that context comes from local
   state with uncommitted changes, and continue.
-- Fetch or pull fails on auth, network, divergence, or an
-  in-progress git operation → report the state as local context and
-  continue from local state.
+- Merge, rebase, or cherry-pick in progress → report it as local
+  context, don't fetch or pull, and continue.
+- Fetch or pull fails on auth, network, or divergence → report the
+  state as local context and continue from local state.
 
 ## Context Priorities
 
 Prefer sources in this order:
 
 1. `.state/resume.md`
-2. Other live `.state/` files, excluding `archive/`
+2. Other live `.state/` files, excluding `archive/` and closed
+   dated `maintain/` subfolders
 3. Current branch and worktree state
 4. Canonical repo docs such as README.md
 5. Archive content, only if the architect asks
@@ -145,12 +147,18 @@ Apply the Git Sync Rule. Record branch, clean or dirty, pull result.
 
 ### Step 2: Detect State
 
-**No `.state/`:** run `init`, then resume here.
+**No `.state/`:** run `init`, then resume here. If your tool cannot
+invoke another skill or `init` stops at its Git Sync Rule or a Step 2
+question, emit `Context Status: INIT-REQUIRED` and STOP.
 
 **`.state/` exists:**
 1. Read `resume.md` first if present.
-2. Read all live `.state/` files except `archive/`.
-3. `conventions.md` missing → inconsistent. Run `init`.
+2. Read live `.state/` files except `archive/` and closed dated
+   `maintain/` subfolders. For `maintain/`, check only whether
+   `01-intake.md` exists in the root.
+3. `conventions.md` missing → inconsistent. Run `init`, or emit
+   `Context Status: INIT-REQUIRED` and STOP if `init` cannot finish
+   in this turn.
 
 ### Step 3: Classify
 
@@ -159,9 +167,10 @@ Identify the active situation:
 - Core workflow → requirements, architecture, or execution plan live.
   Report phase progress and `Plan Status`.
 - Utility work → `roadmap.md` with Status other than Published,
-  excluding quick estimates, or an open `maintain/` campaign
-- Conventions only → clean workspace. Recommend `scope`, `fast`, or
-  `roadmap`.
+  Local, or Estimate, or an open `maintain/` campaign
+- Conventions only, ignoring `learning.md`, `archive/`, and closed
+  dated `maintain/<YYYY-MM-DD>-<slug>/` subfolders → clean workspace.
+  Recommend `scope`, `fast`, or `roadmap`.
 
 ### Step 4: Nudge
 

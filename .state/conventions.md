@@ -87,9 +87,9 @@
   sentence.
 - Wrap prose at about 70 columns. Tables, code, and frontmatter are
   exempt.
-- Model and tool agnostic, except roadmap's `gh` use and the Claude
-  Code sync script. Parallel and subagent hints say "if your tool supports
-  it".
+- Model and tool agnostic, except roadmap's optional `gh` publish
+  step and the Claude Code sync script. Parallel and subagent hints
+  say "if your tool supports it".
 - Diagrams: mermaid in README, ASCII in cheatsheet.
 
 ## Tooling & Commands
@@ -118,8 +118,14 @@
   Trust comes from checks. Short bursts, never long runs.
 - **Maintain campaigns:** closed campaigns live in
   `.state/maintain/<YYYY-MM-DD>-<slug>/`. The root holds only the
-  active campaign. v4 closed 2026-10-28. Critical thinking closed
-  2026-11-05.
+  active campaign. Closed campaigns are skipped during routine
+  `orient` and `execute` runs, and can be read from
+  `.state/maintain/<YYYY-MM-DD>-<slug>/` when investigating prior
+  skill decisions or regressions. Promote durable lessons to Field
+  Notes before closing a campaign. v4 closed 2026-10-28. Critical
+  thinking closed 2026-11-05.
+- **Live `.state/`:** active state files in `.state/` excluding
+  `archive/`, `learning.md`, and closed dated `maintain/` subfolders.
 - **Source of truth:** `skills/<slug>/SKILL.md`. Install with the
   plugin or the sync script. Don't edit installed copies by hand.
 - **Doc sync:** when a skill's contract changes, update in the same

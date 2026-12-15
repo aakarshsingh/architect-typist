@@ -110,7 +110,7 @@ Don't self-correct a divergence. The architect decides.
 3 consecutive failures on any verification step:
 
 1. Stop writing code.
-2. Mark the phase **Failed**.
+2. Mark the phase **Failed** in both the phase and the summary table.
 3. Record in the Completion Record: exact error, all 3 attempts, root
    cause assessment.
 4. Wait for the architect. No 4th attempt, no other phase.
@@ -138,7 +138,8 @@ Missing state → STOP and recommend:
 - `architecture_decisions.md` → `design`
 - `execution_plan.md` → `plan`
 
-Read all `.state/` files silently, except `archive/`.
+Read `conventions.md`, `requirements.md`, `architecture_decisions.md`,
+`execution_plan.md`, and `resume.md` when present, silently.
 
 `Plan Status` is not `Approved` → STOP. Recommend finishing `plan`
 review.
@@ -152,7 +153,7 @@ recommend `ship`.
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets → report and ask. Not a git repo → skip the worktree check.
+  targets → report and ask. Not a git repo → skip the check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
   base makes every later failure ambiguous. No build, test, or lint
@@ -163,14 +164,18 @@ Before writing code:
 - Remaining work looks too large for one focused pass → say so and
   recommend splitting.
 
-Mark the phase **Active**.
+Mark the phase **Active** in both the phase and the summary table.
 
 ### Step 3: Implement
 
 Write code for this phase only. Prefer small edits over rewrites.
+Map `architecture_decisions.md` Test Strategy labels as follows:
+"new harness" and "extend existing" mean Testing approved;
+"no testing" means Testing skipped.
 
 **Testing approved:**
-1. Write or update tests first. Confirm they fail.
+1. Write or update tests first. Confirm they fail. Skip
+   failing-test-first during Phase 0 test-harness setup.
 2. Implement until they pass.
 3. Refactor for clarity. Tests stay green.
 
@@ -184,8 +189,9 @@ rely on the phase's `Manual:` checks and DoD.
 Run every verification command in the phase definition and show the
 actual output. For each `Manual:` check, verify directly if
 observable in files; otherwise present the exact action and expected
-outcome and STOP until the architect confirms it passed. Apply the
-3-Strike Rule.
+outcome and STOP until the architect confirms it passed. Tick each
+verified item under Verification and phase Definition of Done. Apply
+the 3-Strike Rule.
 
 ### Step 5: Self-Audit
 

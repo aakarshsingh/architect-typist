@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized GitHub issues with dependencies, creating them with gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is.
+description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is.
 metadata:
   short-description: Estimate and plan work into issues
   slot: u4
@@ -50,10 +50,11 @@ own file-level design and phasing per issue.
 ## Outputs
 
 - Quick estimate: report in the conversation. Saved to
-  `.state/roadmap.md` only when asked.
+  `.state/roadmap.md` with `**Status:** Estimate` only when asked.
 - Roadmap: `.state/roadmap.md` with approach, issue breakdown,
-  estimates, dependency order, and created issue numbers
-- GitHub epic and issues, after explicit approval
+  estimates, dependency order, paste-ready issue bodies, and optional
+  published issue numbers
+- Optional GitHub epic and issues via `gh`, after explicit approval
 - Optional `.state/resume.md` update when a handoff is needed
 
 ## Outcome Contract
@@ -63,8 +64,9 @@ with confidence, likely change areas, testing read, risks, and a
 recommended next motion.
 
 **Roadmap:** complete when the architect has approved an approach and
-issue breakdown, and the issues exist on GitHub with numbers recorded
-in `roadmap.md`, or as paste-ready text when `gh` is unavailable.
+issue breakdown written to `.state/roadmap.md` with paste-ready issue
+bodies, and either finalized locally as `Status: Local` or optionally
+published to GitHub via `gh` with numbers recorded as `Published`.
 
 ## Hard Rules
 
@@ -155,7 +157,9 @@ and fetch existing labels and milestones with `gh label list` and
 
 ### Step 3: Quick Estimate Report
 
-Quick estimate mode only. Report, then STOP.
+Quick estimate mode only. Report, then STOP. If the architect asks
+to save it to `.state/roadmap.md`, include `**Status:** Estimate` at
+the top so `init` and `orient` don't treat it as an active roadmap.
 
 ```
 Estimate: [Task]
@@ -255,15 +259,20 @@ Write `.state/roadmap.md`:
 [Issue blocks from Step 5]
 ```
 
-Present the order table and totals, not the full file. STOP until
-explicit approval. Then set `**Status:** Approved`.
+Present the order table and totals, not the full file. Ask whether
+to keep the roadmap local as paste-ready issues or also publish to
+GitHub via `gh`. STOP until explicit approval. Then set
+`**Status:** Approved`.
 
-### Step 7: Publish
+Keeping it local → set `**Status:** Local`, hand over paste-ready
+issue text, and STOP recommending the first issue's next motion.
 
-Only after approval.
+### Step 7: Optional GitHub Publish
 
-1. Run `gh auth status` and `gh repo view`. Either fails → hand over
-   paste-ready issue text and STOP.
+Run only when the architect explicitly chooses GitHub publishing.
+
+1. Run `gh auth status` and `gh repo view`. Either fails → set
+   `**Status:** Local`, hand over paste-ready issue text, and STOP.
 2. Confirm the target repo and whether to create an epic issue.
 3. Create the epic: goal, approach, and a task list of children.
    Record its number in `**Epic:**` right away so an interrupted run

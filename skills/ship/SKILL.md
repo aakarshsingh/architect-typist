@@ -87,7 +87,8 @@ Missing state → STOP and recommend:
 
 Read `execution_plan.md`. Confirm:
 - Every phase status is Completed.
-- Every Self-Audit Checklist is fully ticked.
+- Every Verification, phase Definition of Done, and Self-Audit
+  Checklist item is ticked.
 - Every Completion Record is filled.
 
 Anything incomplete → STOP and report.
@@ -116,9 +117,12 @@ after any fix.
 
 ### Step 4: Diff Review
 
-Diff against the merge base with upstream. No clear base → ask. Not
-a git repo → skip the git diff and list changed files from the
-completed phases instead.
+Diff the working tree and staged index against the merge base with
+upstream, and check `git status` for untracked files. On the base
+branch → diff from the commit before Phase 1, or against `HEAD` if
+all changes are uncommitted. No clear base → ask. Not a git repo →
+skip the git diff and list changed files from the completed phases
+instead.
 
 Present: files created, modified, and deleted; lines added and
 removed; files changed outside every phase's target list, flagged.
@@ -132,7 +136,7 @@ Wait for acknowledgment.
    first.
 2. Move `requirements.md`, `architecture_decisions.md`, and
    `execution_plan.md` into it.
-3. Delete `.state/resume.md` if present.
+3. Delete `.state/resume.md` if owned by this workflow.
 4. Prune `conventions.md`: consolidate if over 200 lines, remove
    stale field notes. Present the pruned version for approval.
 

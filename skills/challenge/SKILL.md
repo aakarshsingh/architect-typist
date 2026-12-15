@@ -151,6 +151,8 @@ nudges: on
 ## Can Now Do Without AI
 ```
 
+- `Date`: `YYYY-MM-DD`; `Skill`: bare slug; `Ran/Skipped`: `ran` or
+  `skipped`
 - `Changed`: understanding, design, code, tests, or nothing
 - `Felt`: fun, ok, or chore
 - Leave the `nudges:` line as it is. `orient` owns it.

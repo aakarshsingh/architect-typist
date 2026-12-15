@@ -56,7 +56,8 @@ the approved design.
 - Every verification step is a runnable command or a concrete
   manual check, each with an expected outcome. `execute` must be
   able to prove each phase.
-- Design needs to change → STOP and recommend `pivot`.
+- Design needs to change → STOP. Before `execution_plan.md` exists,
+  recommend `design`; once a plan exists, recommend `pivot`.
 - User instructions override this skill.
 
 ## Question Rule
@@ -84,15 +85,23 @@ Missing state → STOP and recommend:
 - `requirements.md` → `scope`
 - `architecture_decisions.md` → `design`
 
-Read all three silently.
+Read all three silently. If `.state/execution_plan.md` already
+exists, check its `Plan Status`: if it is `Draft` and `resume.md`
+names `plan`, continue at Step 5; otherwise STOP, report active plan
+state, and ask whether to archive, discard, or run `pivot` before
+overwriting.
 
 ### Step 2: Determine Phase 0
 
-Test strategy is "new harness" or "extend existing" → Phase 0 is test
+Test strategy is "new harness" → Phase 0 is required for test
 infrastructure setup. No feature code until tests can run, because
 later phases verify through them.
 
-Test strategy "no testing" → skip Phase 0.
+Test strategy is "extend existing" → add Phase 0 only if new harness
+setup or shared fixtures are needed; skip it when the existing runner
+already works.
+
+Test strategy is "no testing" → skip Phase 0.
 
 ### Step 3: Decompose into Phases
 
@@ -114,7 +123,9 @@ Flag the risk and respect the decision.
 
 ### Step 4: Write Draft Plan
 
-Write `.state/execution_plan.md`:
+Write `.state/execution_plan.md`, keeping only the Test Strategy
+checkbox that matches `architecture_decisions.md`, either
+`All tests pass` or `Build/lint passes clean`:
 
 ```markdown
 # Execution Plan: [Feature Name]
@@ -170,8 +181,8 @@ State of codebase before changes.
 - [ ] External input validated at boundaries
 - [ ] Error handling present where needed
 - [ ] No unjustified new dependencies
-- [ ] [Testing approved] All tests pass
-- [ ] [Testing skipped] Build/lint passes clean
+- [ ] All tests pass
+- [ ] Build/lint passes clean
 - [ ] Changes are minimum necessary
 
 **Completion Record:**

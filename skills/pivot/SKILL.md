@@ -113,7 +113,7 @@ Classify every phase:
 | Phase | Status | Impact |
 |-------|--------|--------|
 | 1 | Completed | Needs amend / No change |
-| 2 | Active / Failed | Redesign and reset to Pending / Drop |
+| 2 | Active / Failed | Redesign and reset to Pending / No change, reset to Pending / Drop |
 | 3 | Pending | Redesign / Drop / No change |
 
 Active or Failed phase → preserve its divergence or failure note,
@@ -124,30 +124,32 @@ Present. Wait for confirmation.
 
 ### Step 3: Update Requirements
 
-Only if scope changed. Update affected sections of `requirements.md`
-and mark them `[AMENDED]`. Present for approval before continuing.
+Only if scope changed. Present the proposed changes to affected
+sections of `requirements.md` marked `[AMENDED]`. Write the updates
+only after explicit approval.
 
 ### Step 4: Update Architecture
 
-Only if needed. Update affected sections of
-`architecture_decisions.md` with `[AMENDED]`. Keep originals as
-strikethrough. Update touchpoints, test strategy, and DoD traceability
-to match. Present for approval.
+Only if needed. Present the proposed updates to affected sections of
+`architecture_decisions.md` marked `[AMENDED]`, keeping originals as
+strikethrough, along with updated touchpoints, test strategy, and
+DoD traceability. Write the updates only after explicit approval.
 
 ### Step 5: Generate Amend Phases
 
 No completed phases → skip to Step 6.
 
-For each completed phase needing amendment, add:
+For each completed phase needing amendment, add a new amend phase
+using the next free suffix such as `1A`, `1B`:
 
 ```markdown
-### Phase [N]A: Amend - [Original Phase Name]
+### Phase [N][A|B]: Amend: [Original Phase Name]
 
 **Status:** Pending
 **Reason:** [What changed and why]
 
 **Target Files:**
-- [path]: modify
+- [path]: create | modify | delete
 
 **Changes:**
 - [Specific changes]
@@ -165,6 +167,10 @@ For each completed phase needing amendment, add:
 
 **Completion Record:**
 _Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 ```
 
 Copying from the live plan keeps the checklist identical across

@@ -48,8 +48,8 @@ Use anytime, inside or outside the pipeline.
 | `orient` | `/orient` | Returning to an existing workspace |
 | `fast` | `/fast [task]` | Task is trivial OR feasibility unknown |
 | `review` | `/review` | Code is written and needs a second look |
-| `roadmap` | `/roadmap [task or goal]` | Not sure how big it is, or need an epic broken into GitHub issues |
-| `triage` | `/triage [symptom]` | Something is broken, need diagnosis |
+| `roadmap` | `/roadmap [task or goal]` | Not sure how big it is, or need an epic broken into sized issues |
+| `triage` | `/triage [symptom or area]` | Something is broken, or need a bounded repo risk scan |
 | `artifacts` | `/artifacts [type]` | Need a PR description, team update, or doc |
 | `forge` | `/forge on [draft]` | Have a rough skill idea to formalize |
 | `maintain` | `/maintain on [feedback]` | Existing skill needs improvement |
@@ -99,7 +99,7 @@ Both modes require architect approval of the in-chat plan before code is written
 | `architecture_decisions.md` | `design` | Technical design + test strategy |
 | `execution_plan.md` | `plan` | Phased implementation plan |
 | `resume.md` | any skill | Session handoff bookmark |
-| `roadmap.md` | `roadmap` | Approach, issue breakdown, GitHub numbers |
+| `roadmap.md` | `roadmap` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | Learning journal, nudge opt-out |
 | `maintain/` | `maintain` | Maintenance campaign memory |
 | `archive/` | `ship` | Completed work history |
@@ -169,7 +169,7 @@ New feature or non-trivial task
         ├─ XS-S           → /fast
         ├─ unknown        → /fast (spike mode)
         ├─ M              → /init → /scope → /design → /plan → /execute (×N) → /ship
-        └─ L-XL           → /roadmap (roadmap mode) → GitHub issues → one cycle each
+        └─ L-XL           → /roadmap (roadmap mode) → sized issues (optional GitHub) → one cycle each
 
 Something is broken
   └─ /triage → what's the likely cause?

@@ -166,17 +166,19 @@ answer is reasoned, not run.
 nudges: on
 
 ## Want to Learn
-- [Topic]: [new | heard of | used a bit | rusty | know it].
-  [What I want to come away with]
 
 ## Journal
 | Date | Skill | What | Ran/Skipped | Changed | Felt |
 |------|-------|------|-------------|---------|------|
 
 ## Can Now Do Without AI
-- [Thing], [date], [how it was shown]
 ```
 
+- Want to Learn entry format: `- [Topic]: [new | heard of | used a
+  bit | rusty | know it]. [What I want to come away with]`
+- Can Now Do entry format: `- [Thing], [date], [how it was shown]`
+- `Date`: `YYYY-MM-DD`; `Skill`: bare slug; `Ran/Skipped`: `ran` or
+  `skipped`
 - `Changed`: understanding, design, code, tests, or nothing
 - `Felt`: fun, ok, or chore. Ask in one word at the end.
 - Leave the `nudges:` line as it is. `orient` owns it.

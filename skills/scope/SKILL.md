@@ -83,8 +83,11 @@ Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ### Step 1: Understand Context
 
-Read `.state/conventions.md` silently if it exists. Read the code the
-feature will touch. Don't ask what the code already answers.
+Read `.state/conventions.md` silently if it exists. If
+`.state/requirements.md` or downstream planning files already exist,
+STOP, report the active state, and ask whether to archive, discard,
+or run `pivot` before starting a new scope. Read the code the feature
+will touch. Don't ask what the code already answers.
 
 ### Step 2: Debate Scope
 

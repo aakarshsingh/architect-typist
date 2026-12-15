@@ -62,8 +62,11 @@ and gaps offered as practice items.
 - Read-only on code and core state. Write only `.state/learning.md`.
   Never approve, stage, commit, or advance a phase. A defend informs
   the architect's approval. It isn't one.
-- Ask from the actual code and raw verification output, never from
-  completion summaries. A summary repeats what the author believed.
+- Ask from the actual code and raw verification output when present,
+  never from completion summaries alone. A summary repeats what the
+  author believed. Fresh session without raw output → inspect the
+  test files and diff directly, note that raw output wasn't observed,
+  or ask before running read-only tests.
 - At most three questions, one per turn. Light is the point. A long
   defend becomes a chore that gets skipped.
 - Every assessment cites `file:line` or command output. The
@@ -123,6 +126,8 @@ nudges: on
 ## Can Now Do Without AI
 ```
 
+- `Date`: `YYYY-MM-DD`; `Skill`: bare slug; `Ran/Skipped`: `ran` or
+  `skipped`
 - `Changed`: understanding, design, code, tests, or nothing
 - `Felt`: fun, ok, or chore
 - Leave the `nudges:` line as it is. `orient` owns it.
@@ -138,8 +143,11 @@ State the target and confirm.
 
 ### Step 2: Read
 
-Read the diff, the code it touches, the tests, and the raw
-verification output. Pick three things:
+Read the diff, the code it touches, the tests, and raw verification
+output if present in the session. Raw output missing → inspect test
+files directly, note that output wasn't observed, or ask before
+running read-only test commands. No-testing project → inspect the
+diff and manual checks directly. Pick three things:
 - One behavior that matters
 - One scenario the tests don't cover
 - One property the checks don't prove

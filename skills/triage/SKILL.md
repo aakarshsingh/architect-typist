@@ -55,8 +55,9 @@ Reads `.state/conventions.md` and live `.state/` files when present.
 
 ## Outcome Contract
 
-Complete when the architect has ranked root cause theories with
-evidence and concrete steps to validate them.
+Complete when the architect has either ranked root cause theories
+with evidence and validation steps for incident triage, or ranked
+client-impacting risks with evidence and checks for a repo risk scan.
 
 ## Hard Rules
 
@@ -102,9 +103,9 @@ Then read the likely relevant code, in parallel where independent:
 Stay in the suspected blast radius. Repo risk scan over a large area
 → delegate per-module sweeps to subagents if your tool supports it.
 
-### Step 3: Generate Theories
+### Step 3: Analyze Findings
 
-Produce 2-3 theories. For each:
+**Incident triage:** produce 2-3 theories. For each:
 - **Theory:** concise description
 - **Evidence for:** specific signals
 - **Evidence against:** anything that weakens it
@@ -112,16 +113,28 @@ Produce 2-3 theories. For each:
 
 Rank by confidence.
 
+**Repo risk scan:** rank the top plausible client-impacting risks in
+the scanned area. For each:
+- **Risk:** concise failure mode and client impact
+- **Risk level:** high, medium, or low, combining severity and
+  likelihood
+- **Evidence:** specific `file:line` signals
+
 ### Step 4: Recommend Validation Steps
 
-For each theory, give the smallest step that confirms or rules it
-out. Prefer read-only validation: log inspection, targeted search,
-running an existing test.
+**Incident triage:** for each theory, give the smallest step that
+confirms or rules it out. Prefer read-only validation: log
+inspection, targeted search, running an existing test.
+
+**Repo risk scan:** for each risk, give the smallest verification
+check that confirms whether it is exposed.
 
 Only a code change can validate → say so and recommend `fast` or the
 core workflow.
 
 ### Step 5: Report
+
+**Incident triage:**
 
 ```text
 Triage: [symptom in one sentence]
@@ -136,6 +149,22 @@ Theories (ranked)
 
 Recommended Next Steps
 - [concrete validation action]
+
+Open Uncertainties
+- [what would change the ranking if known]
+```
+
+**Repo risk scan:**
+
+```text
+Risk Scan: [area or module]
+
+Risks (ranked)
+1. [HIGH] [risk and client impact]: [file:line evidence]
+2. [MEDIUM] [risk and client impact]: [file:line evidence]
+
+Smallest Verification Checks
+- [concrete check per risk]
 
 Open Uncertainties
 - [what would change the ranking if known]

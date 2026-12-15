@@ -59,14 +59,17 @@ decision.
 
 Before reading or writing tracked files:
 
-1. Check branch and worktree state.
-2. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
+1. Not a git repo → note that and skip sync.
+2. Check branch and worktree state.
+3. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
    pull.
-3. Worktree dirty → don't pull. Ask whether to continue from local
+4. Worktree dirty → don't pull. Ask whether to continue from local
    state, then STOP until answered.
-4. Run `git fetch --prune`.
-5. Branch diverged from upstream → STOP. Don't pull.
-6. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
+5. No remote, no upstream branch, detached HEAD, or unborn HEAD →
+   note local-only state and skip fetch and pull.
+6. Run `git fetch --prune`.
+7. Branch diverged from upstream → STOP. Don't pull.
+8. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
    divergence and STOP.
 
 Why: pulling over local work or an in-progress operation can lose
@@ -81,9 +84,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -97,7 +103,7 @@ Apply the Git Sync Rule.
 
 1. Create `.state/`.
 2. Add to `.gitignore`:
-   ```
+   ```gitignore
    .state/*
    !.state/conventions.md
    !.state/maintain/
@@ -109,17 +115,23 @@ Apply the Git Sync Rule.
 
 1. Read `resume.md` first if present. It names the owning skill and
    next action.
-2. Read `conventions.md`. Missing → inconsistent state. Rebuild it
-   from fresh analysis. Ignore `.state/archive/`.
+2. Read `conventions.md`. Missing → report inconsistent state, ask
+   whether to rebuild `conventions.md` while keeping other live
+   files intact, and on approval jump to Step 3. Ignore
+   `.state/archive/`, `learning.md`, and closed dated
+   `maintain/<YYYY-MM-DD>-<slug>/` subfolders.
 3. Report live files and their implied position:
    - `execution_plan.md` → phase progress. Recommend `execute` or
      `pivot`.
    - `architecture_decisions.md` only → recommend `plan`.
    - `requirements.md` only → recommend `design`.
-   - `roadmap.md` → roadmap in progress. Recommend `roadmap`.
+   - `roadmap.md` with Status other than Published, Local, or
+     Estimate → roadmap in progress. Recommend `roadmap`.
    - `maintain/01-intake.md` present → open campaign. Recommend
      `maintain`. Dated subfolders are closed campaigns.
-   - `conventions.md` only → clean workspace. Recommend `scope`.
+   - `conventions.md` only, ignoring `learning.md`, `archive/`, and
+     closed dated `maintain/` subfolders → clean workspace.
+     Recommend `scope`.
 4. Ask how to proceed. STOP.
 
 ### Step 3: Analyze Topography
@@ -128,10 +140,10 @@ Determine:
 
 - Structural paradigm: monorepo, multi-module, or standalone
 - Primary languages and versions
-- Build systems and package managers
-- Test frameworks and coverage tools
-- Linting and formatting tools
-- CI/CD configuration
+- Build systems, package managers, and exact runnable build commands
+- Test frameworks, coverage tools, and exact test commands
+- Linting, formatting tools, and exact quick-check commands
+- CI/CD configuration and commit message conventions
 
 Run independent reads in parallel. Delegate broad scans to a subagent
 if your tool supports it. Skip files over 100KB, plus generated,
@@ -163,7 +175,10 @@ Write `.state/conventions.md`:
 ## Field Notes
 ```
 
-Fill every section. Ask before leaving one empty.
+Fill every section. Ask before leaving one empty, except Field Notes
+on a fresh repo, which starts as "None yet."
 
 200-line cap. Near the limit → consolidate rather than append. Every
 skill loads this file, so its length is paid on every run.
+
+STOP and recommend `scope`, or `fast` for small tasks.

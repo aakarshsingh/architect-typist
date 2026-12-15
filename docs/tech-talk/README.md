@@ -189,8 +189,8 @@ What makes this work:
 - **Fresh-session discipline holds.** The new session builds context
   from files, not from memory. Even if you switch AI tools between
   sessions, the `.state/` files provide full continuity.
-- **resume.md is transient.** It exists between sessions. On ship,
-  it's deleted.
+- **resume.md is transient.** It exists between sessions. The skill
+  that wrote it deletes it when its work is done.
 
 Every skill in the pipeline has a resume hook. Session boundaries
 become free. You can close a session after every phase, after every
@@ -374,12 +374,12 @@ not through any tool's proprietary memory.
 | [02-scope-output.md](02-scope-output.md) | Scope interview + `requirements.md` |
 | [03-design-output.md](03-design-output.md) | `architecture_decisions.md` with traceability |
 | [04-plan-output.md](04-plan-output.md) | `execution_plan.md` with 3 phases |
-| [05-execute-phase1.md](05-execute-phase1.md) | Phase 1 execution + near-divergence |
+| [05-execute-phase1.md](05-execute-phase1.md) | Phase 1 execution, manual checks handed over, near-divergence |
 | [06-resume-scenario.md](06-resume-scenario.md) | Session break, resume.md, fresh pickup |
 | [07-execute-phase2.md](07-execute-phase2.md) | Phase 2 execution (PDF pages) |
 | [08-execute-phase3.md](08-execute-phase3.md) | Phase 3 execution + field note resolution |
 | [09-pivot-scenario.md](09-pivot-scenario.md) | Post-execution pivot + Phase 1A amend |
-| [10-ship-output.md](10-ship-output.md) | DoD verification with evidence, archive, commit, PR draft |
-| [11-roadmap-output.md](11-roadmap-output.md) | Prequel: release planned into sized GitHub issues |
+| [10-ship-output.md](10-ship-output.md) | Plan gate, DoD verification with evidence, archive, commit, PR draft |
+| [11-roadmap-output.md](11-roadmap-output.md) | Prequel: release planned into sized issues, published to GitHub |
 | [12-explain-output.md](12-explain-output.md) | Shipped discount feature explained in four stops |
 | [13-ask-session.md](13-ask-session.md) | Code-grounded Q&A with confidence labels |

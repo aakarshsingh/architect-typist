@@ -2,6 +2,22 @@
 
 > All phases complete (including 1A amend). Architect invokes `ship`.
 
+## Phase Check
+
+Before anything else, `ship` checks the plan itself:
+
+```text
+Plan Status: Approved
+Phases: 0 skipped (no testing), 1, 1A, 2, 3 all Completed
+Verification items ticked: 25 of 25
+Phase DoD items ticked: 15 of 15
+Self-Audit items ticked: all
+Completion Records: 4 of 4 filled
+```
+
+A Draft plan, an unticked box, or an empty Completion Record stops
+`ship` here. Each of those means a phase claimed done without proof.
+
 ## DoD Verification
 
 The agent reads `requirements.md` and checks every item. Each one
@@ -36,6 +52,9 @@ Result: 10/10 met, 0 waived.
 ```
 
 ## Diff Summary
+
+The architect committed each phase on `main`, so `ship` diffs from
+the commit before Phase 1. Diffing against `HEAD` would show nothing.
 
 ```
 Files changed: 11
@@ -109,8 +128,9 @@ resolved in Phase 3.
 ```
 
 The date prefix keeps a later ship from the same branch from
-overwriting this one. `resume.md` was deleted, since it only lives
-between sessions.
+overwriting this one. No `resume.md` was left to clean up: `execute`
+deleted its own when Phase 2 completed. `ship` deletes one only if it
+belongs to this workflow.
 
 ## Commit
 

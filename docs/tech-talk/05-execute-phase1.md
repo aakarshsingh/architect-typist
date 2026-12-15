@@ -14,7 +14,8 @@ Agent reads all 5 target files silently. Confirms:
 - App.jsx: sessionData with splitData passed via onConfirm
 - Money is paise throughout (confirmed from calcLib.js import)
 
-No assumption violations. Phase marked **Active**.
+No assumption violations. Phase marked **Active** in the phase and
+the Phase Summary table.
 
 ## Implementation
 
@@ -126,6 +127,42 @@ const loadSession = (session) => {
   }
 };
 ```
+
+## Verify
+
+The automated check runs first:
+
+```text
+$ npm start
+client: compiled successfully on :3000
+server: listening on :3001
+```
+
+Then the `Manual:` checks. One can be confirmed from the code, so the
+agent checks it directly:
+
+```text
+Manual: clear discount, verify all fields reset
+  → handleClear sets amount, pct, and final to null, Split.jsx:74
+```
+
+The other seven need a browser. The agent hands them over and stops:
+
+```text
+7 manual checks need you in the browser:
+1. Enter 10% discount, Apply → flat amount computed
+2. Enter flat discount, Apply → percentage computed
+3. Enter final amount, Apply → discount computed
+4. Proceed to Output → strikethrough and discount row shown
+5. Copy WhatsApp text → discount line present
+6. Export JSON → file downloads with the discount object
+7. Save, reload from history → discount restored
+
+Reply "passed", or name the ones that failed.
+```
+
+Architect: "All passed." The agent ticks all 9 Verification items
+and the 5 phase Definition of Done items, each with its evidence.
 
 ## Near-Divergence
 

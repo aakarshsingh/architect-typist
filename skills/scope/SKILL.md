@@ -72,16 +72,22 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
 ### Step 1: Understand Context
 
-Read `.state/conventions.md` silently if it exists. Read the code the
-feature will touch. Don't ask what the code already answers.
+Read `.state/conventions.md` silently if it exists. If
+`.state/requirements.md` or downstream planning files already exist,
+STOP, report the active state, and ask whether to archive, discard,
+or run `pivot` before starting a new scope. Read the code the feature
+will touch. Don't ask what the code already answers.
 
 ### Step 2: Debate Scope
 
@@ -129,6 +135,9 @@ What this feature does and why.
 ## Constraints
 - Must NOT: [explicit boundaries]
 - Must: [hard requirements]
+
+## Open Questions
+- [Unresolved item, or "None identified"]
 
 ## References
 - [File, doc, issue, or prior art with brief context]

@@ -1,6 +1,6 @@
 ---
 name: orient
-description: U1: Builds a working understanding of the current repository before taking further instructions. Reads live .state/, summarizes purpose, active workflow position, guardrails, and likely next actions, including at most one critical thinking suggestion. Delegates to init if .state/ is missing or inconsistent.
+description: U1: Builds a working understanding of the current repository before taking further instructions. Reads live .state/, summarizes purpose, active workflow position, guardrails, and likely next actions, including at most one critical thinking suggestion. Use when entering a session to get current repo and workflow context. Delegates to init if .state/ is missing or inconsistent. Not for deep code walkthroughs; use explain.
 metadata:
   short-description: Build repo context
   slot: u1
@@ -63,14 +63,17 @@ a stop condition.
 
 Before reading or writing tracked files:
 
-1. Check branch and worktree state.
-2. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
+1. Not a git repo → note that and skip sync.
+2. Check branch and worktree state.
+3. Merge, rebase, or cherry-pick in progress → STOP. Don't fetch or
    pull.
-3. Worktree dirty → don't pull. Ask whether to continue from local
+4. Worktree dirty → don't pull. Ask whether to continue from local
    state, then STOP until answered.
-4. Run `git fetch --prune`.
-5. Branch diverged from upstream → STOP. Don't pull.
-6. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
+5. No remote, no upstream branch, detached HEAD, or unborn HEAD →
+   note local-only state and skip fetch and pull.
+6. Run `git fetch --prune`.
+7. Branch diverged from upstream → STOP. Don't pull.
+8. Otherwise run `git pull --ff-only`. Fast-forward fails → treat as
    divergence and STOP.
 
 Why: pulling over local work or an in-progress operation can lose
@@ -79,15 +82,18 @@ changes the architect hasn't reviewed.
 Orient exceptions, because it only reads:
 - Dirty worktree → don't ask. Note that context comes from local
   state with uncommitted changes, and continue.
-- Fetch or pull fails on auth or network → report briefly and
-  continue from local state.
+- Merge, rebase, or cherry-pick in progress → report it as local
+  context, don't fetch or pull, and continue.
+- Fetch or pull fails on auth, network, or divergence → report the
+  state as local context and continue from local state.
 
 ## Context Priorities
 
 Prefer sources in this order:
 
 1. `.state/resume.md`
-2. Other live `.state/` files, excluding `archive/`
+2. Other live `.state/` files, excluding `archive/` and closed
+   dated `maintain/` subfolders
 3. Current branch and worktree state
 4. Canonical repo docs such as README.md
 5. Archive content, only if the architect asks
@@ -141,12 +147,18 @@ Apply the Git Sync Rule. Record branch, clean or dirty, pull result.
 
 ### Step 2: Detect State
 
-**No `.state/`:** run `init`, then resume here.
+**No `.state/`:** run `init`, then resume here. If your tool cannot
+invoke another skill or `init` stops at its Git Sync Rule or a Step 2
+question, emit `Context Status: INIT-REQUIRED` and STOP.
 
 **`.state/` exists:**
 1. Read `resume.md` first if present.
-2. Read all live `.state/` files except `archive/`.
-3. `conventions.md` missing → inconsistent. Run `init`.
+2. Read live `.state/` files except `archive/` and closed dated
+   `maintain/` subfolders. For `maintain/`, check only whether
+   `01-intake.md` exists in the root.
+3. `conventions.md` missing → inconsistent. Run `init`, or emit
+   `Context Status: INIT-REQUIRED` and STOP if `init` cannot finish
+   in this turn.
 
 ### Step 3: Classify
 
@@ -154,9 +166,11 @@ Identify the active situation:
 - Resume state → name the owning skill and its next action
 - Core workflow → requirements, architecture, or execution plan live.
   Report phase progress and `Plan Status`.
-- Utility work → `roadmap.md` or an open `maintain/` campaign
-- Conventions only → clean workspace. Recommend `scope`, `fast`, or
-  `roadmap`.
+- Utility work → `roadmap.md` with Status other than Published,
+  Local, or Estimate, or an open `maintain/` campaign
+- Conventions only, ignoring `learning.md`, `archive/`, and closed
+  dated `maintain/<YYYY-MM-DD>-<slug>/` subfolders → clean workspace.
+  Recommend `scope`, `fast`, or `roadmap`.
 
 ### Step 4: Nudge
 

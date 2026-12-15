@@ -35,6 +35,8 @@ parallel, then searched for overlapping issues.
 ```
 $ gh issue list --search "discount OR pdf OR export" --state open
 #12  Support discounts on bills          enhancement
+$ gh label list
+bug  enhancement  good first issue
 ```
 
 Findings it reported:
@@ -127,8 +129,10 @@ including menus, which slows parsing and confuses item extraction.
 `server/routes/parse.js`. Depends on the pdf-lib result from #14.
 ```
 
-The roadmap was written to `.state/roadmap.md` as Draft. The architect
-read the order table and said "approved".
+The roadmap was written to `.state/roadmap.md` as Draft. The agent
+showed the order table and asked whether to keep the issues local as
+paste-ready text or publish them to GitHub. The architect said
+"approved, publish it".
 
 ## Publish
 
@@ -137,12 +141,19 @@ $ gh auth status          ✓ Logged in
 $ gh repo view            aakarshsingh/bill-splitter
 
 Created epic   #13  Release: discounts, PDF pages, date, JSON export
+               recorded as **Epic:** #13 in roadmap.md
 Created        #14  Spike: extract one PDF page server-side
 Created        #15  Pick a page from multi-page PDF bills
 Created        #16  Make the bill date editable on Review
 Created        #17  Export a session as JSON from Output
 Linked as sub-issues of #13: #12, #14, #15, #16, #17
+roadmap.md **Status:** Published
 ```
+
+Issues went up in dependency order, so #14 existed before #15 was
+created. The local "Depends on: 1" in issue 3's body became
+"Depends on: #14" first. Left as `#1`, GitHub would have linked it to
+an unrelated old issue.
 
 ```
 Roadmap: PUBLISHED
@@ -170,8 +181,10 @@ onward.
    could change, so a bad surprise costs an hour, not a phase.
 
 3. **Nothing reaches GitHub without approval.** The agent drafted,
-   the architect approved, and only then were issues created. The
-   existing issue #12 was reused, not duplicated or edited.
+   the architect approved and chose to publish, and only then were
+   issues created. Keeping it local would have set `Status: Local`
+   and handed over paste-ready text instead. The existing issue #12
+   was reused, not duplicated or edited.
 
 4. **Roadmap doesn't replace design.** It picked the shape of the
    discount feature. `design` still decided the files and data flow.

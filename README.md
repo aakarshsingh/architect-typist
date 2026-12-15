@@ -192,6 +192,9 @@ agy plugin install /path/to/architect-typist
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
+- To update, pull the clone and run `agy plugin install` on it
+  again. `agy` has no update command. Reinstalling replaces the
+  installed copy, and `agy plugin list` shows the new version.
 - `/plan` is a built-in Antigravity slash command. Invoke the plugin
   skill explicitly or ask for the `plan` skill by name to avoid
   ambiguity.
@@ -286,8 +289,8 @@ Use these anytime, inside or outside the pipeline.
 | [orient](skills/orient/SKILL.md) | Get your bearings in an existing workspace |
 | [fast](skills/fast/SKILL.md) | Fast path for trivial tasks or exploratory spikes |
 | [review](skills/review/SKILL.md) | Independent code review with verified, ranked findings |
-| [roadmap](skills/roadmap/SKILL.md) | Quick estimates, or epic planning into sized GitHub issues |
-| [triage](skills/triage/SKILL.md) | Read-only incident triage and diagnosis |
+| [roadmap](skills/roadmap/SKILL.md) | Quick estimates, or epic planning into sized issues with optional GitHub publish |
+| [triage](skills/triage/SKILL.md) | Read-only incident triage and bounded repo risk scanning |
 | [artifacts](skills/artifacts/SKILL.md) | Draft PRs, team updates, and documents |
 | [forge](skills/forge/SKILL.md) | Turn a rough skill idea into a proper skill |
 | [maintain](skills/maintain/SKILL.md) | Run structured maintenance on existing skills |
@@ -403,7 +406,7 @@ never relies on conversation history.
 | `requirements.md` | `scope` | `design` through `ship` | Approved scope and DoD |
 | `architecture_decisions.md` | `design` | `plan` through `ship` | Approved technical design |
 | `execution_plan.md` | `plan` | `execute`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
-| `roadmap.md` | `roadmap` | `roadmap`, `orient` | Approach, issue breakdown, GitHub numbers |
+| `roadmap.md` | `roadmap` | `roadmap`, `orient` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | The same four | Learning journal and nudge opt-out |
 | `maintain/` | `maintain` | `maintain` | Maintenance campaign memory |
 | `archive/` | `ship` | Human reference | Completed work history |
@@ -530,8 +533,8 @@ Use anytime.
 | `orient` | `/orient` | Reads `.state/`, reports where you are |
 | `fast` | `/fast [task]` | Fast path for trivial tasks or spikes |
 | `review` | `/review` | Reviews staged, unstaged, or branch diff |
-| `roadmap` | `/roadmap [task or goal]` | Quick estimate, or plans an epic into GitHub issues |
-| `triage` | `/triage [symptom]` | Diagnoses an issue, read-only |
+| `roadmap` | `/roadmap [task or goal]` | Quick estimate, or plans an epic into sized issues |
+| `triage` | `/triage [symptom or area]` | Diagnoses an issue or scans repo risks, read-only |
 | `artifacts` | `/artifacts [type]` | Drafts a PR, update, or document |
 | `forge` | `/forge on [draft]` | Audits and rewrites a rough skill |
 | `maintain` | `/maintain on [feedback]` | Runs maintenance on existing skills |
@@ -647,8 +650,8 @@ pipeline.
 Before any task where you're unsure whether it's trivial or large,
 use quick estimate mode. Its size maps to a motion: fast path, spike,
 or full pipeline. For an epic or milestone, roadmap mode breaks the
-work into GitHub issues. Each issue then enters the pipeline on its
-own.
+work into sized issues in `.state/roadmap.md`, with optional GitHub
+publishing via `gh`. Each issue then enters the pipeline on its own.
 
 **`ask` or `explain`?**
 `ask` answers specific questions, one at a time. `explain` walks

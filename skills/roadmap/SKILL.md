@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized GitHub issues with dependencies, creating them with gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is.
+description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is. Not for scoping or phasing a single feature; use scope or plan.
 metadata:
   short-description: Estimate and plan work into issues
   slot: u4
@@ -50,10 +50,11 @@ own file-level design and phasing per issue.
 ## Outputs
 
 - Quick estimate: report in the conversation. Saved to
-  `.state/roadmap.md` only when asked.
+  `.state/roadmap.md` with `**Status:** Estimate` only when asked.
 - Roadmap: `.state/roadmap.md` with approach, issue breakdown,
-  estimates, dependency order, and created issue numbers
-- GitHub epic and issues, after explicit approval
+  estimates, dependency order, paste-ready issue bodies, and optional
+  published issue numbers
+- Optional GitHub epic and issues via `gh`, after explicit approval
 - Optional `.state/resume.md` update when a handoff is needed
 
 ## Outcome Contract
@@ -63,8 +64,9 @@ with confidence, likely change areas, testing read, risks, and a
 recommended next motion.
 
 **Roadmap:** complete when the architect has approved an approach and
-issue breakdown, and the issues exist on GitHub with numbers recorded
-in `roadmap.md`, or as paste-ready text when `gh` is unavailable.
+issue breakdown written to `.state/roadmap.md` with paste-ready issue
+bodies, and either finalized locally as `Status: Local` or optionally
+published to GitHub via `gh` with numbers recorded as `Published`.
 
 ## Hard Rules
 
@@ -89,17 +91,24 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 Roadmap exception: GitHub issue bodies and the epic use
 repo-relative paths, such as `src/api/rl.ts:40`. People read them in
@@ -146,13 +155,17 @@ Identify:
 - Test coverage near the change: present, type, gaps
 
 Roadmap mode with `gh` available → also search open issues for
-overlap: `gh issue list --search "<keywords>" --state open`.
+overlap with `gh issue list --search "<keywords>" --state open`,
+and fetch existing labels and milestones with `gh label list` and
+`gh api repos/{owner}/{repo}/milestones`.
 
 ### Step 3: Quick Estimate Report
 
-Quick estimate mode only. Report, then STOP.
+Quick estimate mode only. Report, then STOP. If the architect asks
+to save it to `.state/roadmap.md`, include `**Status:** Estimate` at
+the top so `init` and `orient` don't treat it as an active roadmap.
 
-```
+```text
 Estimate: [Task]
 
 Size: [XS | S | M | L | XL], confidence [high | medium | low]
@@ -228,6 +241,7 @@ Write `.state/roadmap.md`:
 # Roadmap: [Goal]
 
 **Status:** Draft
+**Epic:** [none | #N]
 
 ## Goal
 [One paragraph: outcome and success measure]
@@ -249,30 +263,41 @@ Write `.state/roadmap.md`:
 [Issue blocks from Step 5]
 ```
 
-Present the order table and totals, not the full file. STOP until
-explicit approval. Then set `**Status:** Approved`.
+Present the order table and totals, not the full file. Ask whether
+to keep the roadmap local as paste-ready issues or also publish to
+GitHub via `gh`. STOP until explicit approval. Then set
+`**Status:** Approved`.
 
-### Step 7: Publish
+Keeping it local → set `**Status:** Local`, hand over paste-ready
+issue text, and STOP recommending the first issue's next motion.
 
-Only after approval.
+### Step 7: Optional GitHub Publish
 
-1. Run `gh auth status` and `gh repo view`. Either fails → hand over
-   paste-ready issue text and STOP.
+Run only when the architect explicitly chooses GitHub publishing.
+
+1. Run `gh auth status` and `gh repo view`. Either fails → set
+   `**Status:** Local`, hand over paste-ready issue text, and STOP.
 2. Confirm the target repo and whether to create an epic issue.
 3. Create the epic: goal, approach, and a task list of children.
-4. Create issues in dependency order with `gh issue create`. Record
-   each number in the `GitHub` column as it's created, so an
-   interrupted run resumes without duplicates.
-5. Link children to the epic as sub-issues:
-   `gh api repos/{owner}/{repo}/issues/{epic}/sub_issues -F sub_issue_id={id}`.
-   The id is not the issue number. Get it with
-   `gh api repos/{owner}/{repo}/issues/{number} --jq .id`.
+   Record its number in `**Epic:**` right away so an interrupted run
+   doesn't create a duplicate epic.
+4. Create issues in dependency order with `gh issue create`. Before
+   creating each issue, rewrite local `#N` dependencies in its body
+   to the real created GitHub issue numbers. Record each number in
+   the `GitHub` column as it's created, so an interrupted run
+   resumes without duplicates.
+5. Link children to the epic as sub-issues using `<epic>` and `<id>`
+   for the real values and literal `{owner}/{repo}`:
+   `gh api repos/{owner}/{repo}/issues/<epic>/sub_issues`
+   with `-F sub_issue_id=<id>`. The id is not the issue number. Get
+   it with `gh api repos/{owner}/{repo}/issues/<number> --jq .id`.
    Linking fails → keep the epic's task list as the link.
-6. Update the epic task list with real numbers.
+6. Update the epic task list with real numbers, then set
+   `**Status:** Published` in `.state/roadmap.md`.
 
 Report:
 
-```
+```text
 Roadmap: PUBLISHED
 
 Epic: #[N] [title]

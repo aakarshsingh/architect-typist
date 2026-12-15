@@ -30,8 +30,9 @@ self-audit, and stage. One phase per session.
 Start in a fresh session. Build understanding from `.state/` files,
 not conversation history. Stale context from earlier phases or
 design debates leads to code that matches the discussion instead of
-the approved plan. Context running low → write `resume.md`, start a
-new session, re-invoke.
+the approved plan. Tool warns of a context limit or remaining work
+exceeds one focused pass → write `resume.md`, start a new session,
+and re-invoke.
 
 ## Honest Failure
 
@@ -70,12 +71,14 @@ The approved plan is the execution contract. Stop on divergence, the
 ## Hard Rules
 
 - Claim a step done only after running its verification command and
-  reading the output. Unverified "done" is the failure this workflow
-  exists to prevent.
+  reading the output, or confirming its `Manual:` check. Unverified
+  "done" is the failure this workflow exists to prevent.
 - No commit, push, PR, or branch operations. The architect owns
   every commit.
 - Stage target files with explicit paths. No `git add .` or `-A`.
-- Touch only the current phase's target files.
+- Touch only the current phase's target files, plus
+  `execution_plan.md`, `.state/conventions.md`, and
+  `.state/resume.md` where this skill instructs.
 - In `execution_plan.md`, change only the current phase's status,
   ticks, and Completion Record. Editing other phases, the plan's
   rules, or any Definition of Done to match what was built hides
@@ -109,7 +112,7 @@ Don't self-correct a divergence. The architect decides.
 3 consecutive failures on any verification step:
 
 1. Stop writing code.
-2. Mark the phase **Failed**.
+2. Mark the phase **Failed** in both the phase and the summary table.
 3. Record in the Completion Record: exact error, all 3 attempts, root
    cause assessment.
 4. Wait for the architect. No 4th attempt, no other phase.
@@ -118,10 +121,14 @@ Why: repeated blind fixes tend to widen the diff and hide the cause.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state including phase
-number, next action, read-first files, and a resume prompt. Echo the
-prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
+
+Execute addition: include the current phase number in current state.
 
 ## Process
 
@@ -133,49 +140,64 @@ Missing state → STOP and recommend:
 - `architecture_decisions.md` → `design`
 - `execution_plan.md` → `plan`
 
-Read all `.state/` files silently, except `archive/`.
+Read `conventions.md`, `requirements.md`, `architecture_decisions.md`,
+`execution_plan.md`, and `resume.md` when present, silently.
 
 `Plan Status` is not `Approved` → STOP. Recommend finishing `plan`
 review.
 
-Find the first Pending phase. A phase is Active or Failed → report it
-and ask before continuing. None pending → report all complete,
-recommend `ship`.
+Check phases in order:
+1. Any phase is Active or Failed → STOP, report it, and ask before
+   continuing.
+2. First Pending phase → select it.
+3. Every phase is Completed → report all complete and recommend
+   `ship`.
 
 ### Step 2: Pre-Flight
 
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets → report and ask.
+  targets and `.state/conventions.md` → report and ask. Not a git
+  repo → skip the check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
-  base makes every later failure ambiguous.
+  base makes every later failure ambiguous. No build, test, or lint
+  commands in `conventions.md` → note that explicitly and continue.
 - Read every target file.
 - Confirm assumptions from prior phases still hold. Broken → STOP,
   report, recommend `pivot`.
-- Phase looks too large for the remaining session → say so and
+- Remaining work looks too large for one focused pass → say so and
   recommend splitting.
 
-Mark the phase **Active**.
+Mark the phase **Active** in both the phase and the summary table.
 
 ### Step 3: Implement
 
 Write code for this phase only. Prefer small edits over rewrites.
+Map `architecture_decisions.md` Test Strategy labels as follows:
+"new harness" and "extend existing" mean Testing approved;
+"no testing" means Testing skipped.
 
 **Testing approved:**
-1. Write or update tests first. Confirm they fail.
+1. Write or update tests first. Confirm they fail. Skip
+   failing-test-first during Phase 0 test-harness setup.
 2. Implement until they pass.
 3. Refactor for clarity. Tests stay green.
 
 **Testing skipped:**
 Run build, compile, or lint after writing code, using the commands
-in `conventions.md`.
+in `conventions.md`. No automated commands in `conventions.md` →
+rely on the phase's `Manual:` checks and DoD.
 
 ### Step 4: Verify
 
-Run every verification command in the phase definition. Show the
-actual output. Apply the 3-Strike Rule.
+Run every verification command in the phase definition and show the
+actual output. For each `Manual:` check, verify directly if
+observable in files; otherwise present the exact action and expected
+outcome and STOP until the architect confirms it passed. Tick each
+verified item under Verification and phase Definition of Done. Apply
+the 3-Strike Rule.
 
 ### Step 5: Self-Audit
 
@@ -203,10 +225,12 @@ New durable patterns or gotchas → append to `conventions.md` under
 
 ### Step 8: Stage & Yield
 
-Stage only target files with explicit paths. Files created outside
-the target list → list them and ask whether to stage.
+Stage only target files with explicit paths. Not a git repo → skip
+staging and list the modified target files explicitly. Tool-generated
+side-effect files outside the target list → list them and ask whether
+to stage.
 
-```
+```text
 Phase [N] COMPLETED: [Name]
 Files staged: [list]
 Tests: [pass / fail / skipped]

@@ -64,9 +64,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -76,8 +79,12 @@ Missing state → STOP and recommend:
 - `conventions.md` → `init`
 - `requirements.md` → `scope`
 
-Read both silently. List every Definition of Done item. Each must
-trace to a component by the end of this skill.
+Read both silently. If `.state/architecture_decisions.md` or
+`.state/execution_plan.md` already exists, STOP, report active state,
+and ask whether to archive, discard, or run `pivot` before writing.
+
+List every Definition of Done item. Each must trace to a component by
+the end of this skill.
 
 ### Step 2: Draft Architecture
 
@@ -98,7 +105,7 @@ Cover:
 Before presenting, map every DoD item to at least one component or
 file target:
 
-```
+```text
 DoD -> Architecture
 "User can reset password" -> PasswordResetService + reset endpoint
 "All inputs validated" -> ValidationMiddleware (new)

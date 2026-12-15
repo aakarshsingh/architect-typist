@@ -62,8 +62,11 @@ and gaps offered as practice items.
 - Read-only on code and core state. Write only `.state/learning.md`.
   Never approve, stage, commit, or advance a phase. A defend informs
   the architect's approval. It isn't one.
-- Ask from the actual code and raw verification output, never from
-  completion summaries. A summary repeats what the author believed.
+- Ask from the actual code and raw verification output when present,
+  never from completion summaries alone. A summary repeats what the
+  author believed. Fresh session without raw output → inspect the
+  test files and diff directly, note that raw output wasn't observed,
+  or ask before running read-only tests.
 - At most three questions, one per turn. Light is the point. A long
   defend becomes a chore that gets skipped.
 - Every assessment cites `file:line` or command output. The
@@ -80,11 +83,15 @@ and gaps offered as practice items.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Context Header
 
@@ -123,6 +130,8 @@ nudges: on
 ## Can Now Do Without AI
 ```
 
+- `Date`: `YYYY-MM-DD`; `Skill`: bare slug; `Ran/Skipped`: `ran` or
+  `skipped`
 - `Changed`: understanding, design, code, tests, or nothing
 - `Felt`: fun, ok, or chore
 - Leave the `nudges:` line as it is. `orient` owns it.
@@ -138,8 +147,11 @@ State the target and confirm.
 
 ### Step 2: Read
 
-Read the diff, the code it touches, the tests, and the raw
-verification output. Pick three things:
+Read the diff, the code it touches, the tests, and raw verification
+output if present in the session. Raw output missing → inspect test
+files directly, note that output wasn't observed, or ask before
+running read-only test commands. No-testing project → inspect the
+diff and manual checks directly. Pick three things:
 - One behavior that matters
 - One scenario the tests don't cover
 - One property the checks don't prove
@@ -173,5 +185,5 @@ Practice items: [gaps offered]
 
 Offer each gap as a practice item. On yes, add it to Want to Learn
 marked "from defend". A gap about how this code works, not a concept
-→ recommend `explain` on that piece instead. Append a Journal row.
-Ask how it felt in one word.
+→ recommend `explain` on that piece instead. Ask how it felt in one
+word, then append the Journal row.

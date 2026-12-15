@@ -70,9 +70,12 @@ Record them as open questions instead.
 
 ## Resume Rule
 
-Session ending before the outcome is complete → write
-`.state/resume.md` with: current skill, current state, next action,
-read-first files, and a resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
+
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -110,36 +113,43 @@ Classify every phase:
 | Phase | Status | Impact |
 |-------|--------|--------|
 | 1 | Completed | Needs amend / No change |
-| 2 | Pending | Redesign / Drop / No change |
+| 2 | Active / Failed | Redesign and reset to Pending / No change, reset to Pending / Drop |
+| 3 | Pending | Redesign / Drop / No change |
+
+Active or Failed phase → preserve its divergence or failure note,
+and ask whether to keep or revert partial working-tree edits before
+re-running `execute`.
 
 Present. Wait for confirmation.
 
 ### Step 3: Update Requirements
 
-Only if scope changed. Update affected sections of `requirements.md`
-and mark them `[AMENDED]`. Present for approval before continuing.
+Only if scope changed. Present the proposed changes to affected
+sections of `requirements.md` marked `[AMENDED]`. Write the updates
+only after explicit approval.
 
 ### Step 4: Update Architecture
 
-Only if needed. Update affected sections of
-`architecture_decisions.md` with `[AMENDED]`. Keep originals as
-strikethrough. Update touchpoints, test strategy, and DoD traceability
-to match. Present for approval.
+Only if needed. Present the proposed updates to affected sections of
+`architecture_decisions.md` marked `[AMENDED]`, keeping originals as
+strikethrough, along with updated touchpoints, test strategy, and
+DoD traceability. Write the updates only after explicit approval.
 
 ### Step 5: Generate Amend Phases
 
 No completed phases → skip to Step 6.
 
-For each completed phase needing amendment, add:
+For each completed phase needing amendment, add a new amend phase
+using the next free suffix such as `1A`, `1B`:
 
 ```markdown
-### Phase [N]A: Amend - [Original Phase Name]
+### Phase [N][A|B]: Amend: [Original Phase Name]
 
 **Status:** Pending
 **Reason:** [What changed and why]
 
 **Target Files:**
-- [path]: modify
+- [path]: create | modify | delete
 
 **Changes:**
 - [Specific changes]
@@ -157,6 +167,10 @@ For each completed phase needing amendment, add:
 
 **Completion Record:**
 _Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 ```
 
 Copying from the live plan keeps the checklist identical across
@@ -175,7 +189,8 @@ Pre-execution pivot → rewrite the entire phase list.
 New order:
 1. Completed phases, unchanged
 2. Amend phases such as 1A and 2A, in original order
-3. Redesigned and new phases in dependency order
+3. Reset Active or Failed phases, now marked Pending, alongside
+   redesigned and new phases in dependency order
 
 Update the Phase Summary table.
 
@@ -187,6 +202,8 @@ need updating.
 Present the full updated plan. Highlight additions, changes, drops,
 and the new phase count.
 
-On explicit approval, set `**Plan Status:** Approved`.
+Wait for explicit approval such as "approved", "looks good", or "go
+ahead". Feedback alone is not approval. Unsure → ask. On explicit
+approval, set `**Plan Status:** Approved`.
 
 STOP and recommend `execute` in a fresh session.

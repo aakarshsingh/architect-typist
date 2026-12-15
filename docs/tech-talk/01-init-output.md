@@ -35,9 +35,12 @@ Full natural sentences, no AI-style framing.
 - `npm start` from root: runs both client (:3000) and server (:3001)
 - `npm install` then `cd client && npm install`
 - Test mode: upload .json file to skip AI API calls
+- No build, test, or lint commands. Verification is `npm start`
+  plus manual checks.
+- Commits: imperative summary under 72 characters, no prefix
 
 ## Field Notes
-(none yet)
+None yet.
 ```
 
 ## What the agent discovered
@@ -57,3 +60,10 @@ were asked:
 
 The paise convention and the `initialData`/`onConfirm` prop pattern
 were discovered by reading `calcLib.js` and `App.jsx`, not by asking.
+
+The agent captured exact runnable commands rather than tool names,
+because `execute` and `ship` run them as written. With no test or
+lint tooling, later phases verify through `npm start` and `Manual:`
+checks.
+
+`init` then stops and recommends `scope`, or `fast` for small tasks.

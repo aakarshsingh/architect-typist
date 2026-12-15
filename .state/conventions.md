@@ -57,10 +57,11 @@
 - Shared blocks must stay verbatim across skills:
   - `## Git Sync Rule`: init, orient, maintain. Skill exceptions go
     in a labeled paragraph after the "Why" line.
-  - `## Question Rule`: design, init, maintain, pivot, plan, roadmap,
-    scope.
+  - `## Question Rule`: design, forge, init, maintain, pivot, plan,
+    roadmap, scope.
   - `## Resume Rule`: design, execute, init, maintain, pivot, plan,
-    roadmap, scope, ship. execute and ship add a skill-specific line.
+    roadmap, scope, ship. execute and maintain add a skill-specific
+    line.
   - `## Output Style`: every skill, right after `## Tone`. No word
     limits, by architect decision.
   - `## Hard Rules`: every skill. Last line: "User instructions
@@ -86,9 +87,10 @@
   sentence.
 - Wrap prose at about 70 columns. Tables, code, and frontmatter are
   exempt.
-- Model and tool agnostic, except roadmap's `gh` use and the Claude
-  Code sync script. Parallel and subagent hints say "if your tool supports
-  it".
+- Model and tool agnostic, except roadmap's optional `gh` publish
+  step and the Claude Code sync script. Subagent hints say "if your
+  tool supports it". Parallel-read hints don't need it, because
+  sequential reads still work.
 - Diagrams: mermaid in README, ASCII in cheatsheet.
 
 ## Tooling & Commands
@@ -117,8 +119,14 @@
   Trust comes from checks. Short bursts, never long runs.
 - **Maintain campaigns:** closed campaigns live in
   `.state/maintain/<YYYY-MM-DD>-<slug>/`. The root holds only the
-  active campaign. v4 closed 2026-10-28. Critical thinking closed
-  2026-11-05.
+  active campaign. Closed campaigns are skipped during routine
+  `orient` and `execute` runs, and can be read from
+  `.state/maintain/<YYYY-MM-DD>-<slug>/` when investigating prior
+  skill decisions or regressions. Promote durable lessons to Field
+  Notes before closing a campaign. v4 closed 2026-10-28. Critical
+  thinking closed 2026-11-05.
+- **Live `.state/`:** active state files in `.state/` excluding
+  `archive/`, `learning.md`, and closed dated `maintain/` subfolders.
 - **Source of truth:** `skills/<slug>/SKILL.md`. Install with the
   plugin or the sync script. Don't edit installed copies by hand.
 - **Doc sync:** when a skill's contract changes, update in the same
@@ -143,6 +151,10 @@
   inlined in all four, so keep them in sync.
 - **Tone exception:** the critical thinking skills use a playful
   Tone section. Output Style stays verbatim.
-- **Code refs:** CLI output uses short `name.ext:line`, not full
-  paths. Text read outside the CLI, such as GitHub issues, uses
-  repo-relative paths.
+- **Code refs:** plain terminal output uses short `name.ext:line`;
+  IDE hosts with clickable links, monorepos with ambiguous basenames,
+  and text read outside chat such as issue bodies use repo-relative
+  paths.
+- **.state/ doc links:** relative links break when a planning doc
+  moves into `archive/`. Check every link after a move. Docs in
+  `.state/archive/<topic>/` reach skills via `../../../skills/`.

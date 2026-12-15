@@ -67,11 +67,15 @@ issues were found.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Severity Levels
 
@@ -87,13 +91,15 @@ Why: full paths wrap and bury the point in a terminal.
 ### Step 1: Establish Scope
 
 No target named → pick the first non-empty of: staged, unstaged,
-current branch vs its merge base. State which one you chose.
+current branch vs its merge base. State which one you chose. Not a
+git repo → ask the architect for specific file paths.
 
 Show the effective boundary: base commit, file list, or scope.
 
 Read `.state/conventions.md` silently if it exists. Active
-`execution_plan.md` → also check changes against the phase's target
-files.
+`execution_plan.md` → check changes against the Active phase's target
+files, or the most recently Completed phase matching the diff when no
+phase is Active.
 
 ### Step 2: Review
 
@@ -131,10 +137,12 @@ Open questions:
 - ...
 ```
 
-No findings → say so explicitly.
+No findings → say so explicitly. Verdict mapping: any CRITICAL or
+HIGH → REQUEST CHANGES; MEDIUM or LOW only → APPROVE WITH NOTES; no
+findings → APPROVE.
 
 ### Step 5: Learning
 
-Durable pattern worth capturing → offer to append it to
-`conventions.md` under "Field Notes". Write only with explicit
-approval.
+Durable pattern worth capturing and `.state/conventions.md` exists →
+offer to append it under "Field Notes", respecting the 200-line cap.
+Write only with explicit approval.

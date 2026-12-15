@@ -52,6 +52,8 @@ when phases are incomplete or verification fails.
 
 ## Hard Rules
 
+- No code changes. Route fixes through `fast`, or `pivot` plus
+  `execute`.
 - No commit, push, or PR unless the architect asks.
 - Every DoD item needs evidence: a test name, command output, or
   `file:line`. "Implemented" without evidence is not verified.
@@ -60,19 +62,24 @@ when phases are incomplete or verification fails.
 
 ## Reference Format
 
-Cite code as `name.ext:line` or `name.ext:10-18`, not the full path.
-Two cited files share a name → add the nearest parent folder:
-`api/rl.ts:40`. Keep each reference next to the claim it supports.
+Cite code as `name.ext:line` or `name.ext:10-18` in plain terminals.
+Use repo-relative paths such as `src/api/rl.ts:40` when the host
+renders clickable links or when a basename is ambiguous in a
+monorepo. Two cited files share a name in short form → add the
+nearest parent folder: `api/rl.ts:40`. Keep each reference next to
+the claim it supports.
 
-Why: full paths wrap and bury the point in a terminal.
+Why: short refs avoid wrapping in plain terminals, while
+repo-relative paths stay clickable and unambiguous in IDE hosts.
 
 ## Resume Rule
 
-Session ending before ship completes → write `.state/resume.md` with:
-current skill, current state, next action, read-first files, and a
-resume prompt. Echo the prompt in the reply.
+Architect asks to pause, your tool warns of a context limit, or
+remaining work exceeds one focused pass → write `.state/resume.md`
+with: current skill, current state, next action, read-first files,
+and a resume prompt. Echo the prompt in the reply.
 
-Successful ship → delete `.state/resume.md`.
+Outcome complete → delete `.state/resume.md` if owned by this skill.
 
 ## Process
 
@@ -85,8 +92,10 @@ Missing state → STOP and recommend:
 - `execution_plan.md` → `plan`
 
 Read `execution_plan.md`. Confirm:
+- `Plan Status` is Approved.
 - Every phase status is Completed.
-- Every Self-Audit Checklist is fully ticked.
+- Every Verification, phase Definition of Done, and Self-Audit
+  Checklist item is ticked.
 - Every Completion Record is filled.
 
 Anything incomplete → STOP and report.
@@ -95,7 +104,7 @@ Anything incomplete → STOP and report.
 
 Walk every DoD item in `requirements.md`:
 
-```
+```text
 [met]   "User can reset password" → test_reset_flow passes
 [unmet] "Rate limit returns 429" → no test, handler at api/rl.ts:40
         returns 503
@@ -107,14 +116,20 @@ when every item is met or the architect explicitly waives it.
 ### Step 3: Final Integration Check
 
 Run the full build, test, and lint pipeline from `conventions.md`,
-not just phase-level checks.
+not just phase-level checks. No build, test, or lint commands in
+`conventions.md` → note that explicitly and rely on the DoD checks.
 
 Failure → show the output, recommend a fix or `pivot`, STOP. Re-run
 after any fix.
 
 ### Step 4: Diff Review
 
-Diff against the merge base with upstream. No clear base → ask.
+Diff the working tree and staged index against the merge base with
+upstream, and check `git status` for untracked files. On the base
+branch → diff from the commit before Phase 1, or against `HEAD` if
+all changes are uncommitted. No clear base → ask. Not a git repo →
+skip the git diff and list changed files from the completed phases
+instead.
 
 Present: files created, modified, and deleted; lines added and
 removed; files changed outside every phase's target list, flagged.
@@ -128,19 +143,20 @@ Wait for acknowledgment.
    first.
 2. Move `requirements.md`, `architecture_decisions.md`, and
    `execution_plan.md` into it.
-3. Delete `.state/resume.md` if present.
+3. Delete `.state/resume.md` if owned by this workflow.
 4. Prune `conventions.md`: consolidate if over 200 lines, remove
    stale field notes. Present the pruned version for approval.
 
 ### Step 6: Prepare Commit
 
-Stage approved files with explicit paths. Draft a commit message that
-follows project conventions. Present staged files and the draft, then
-wait.
+Stage approved files with explicit paths. Draft a commit message
+that follows project conventions. Present staged files and the
+draft, then wait. Not a git repo → skip staging and present the
+final file list and summary.
 
 ### Step 7: Report
 
-```
+```text
 Ship Complete
 
 Feature: [name]

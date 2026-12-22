@@ -126,5 +126,5 @@ style of any reference provided.
 
 ### Step 4: Revise or Write
 
-Present the draft. Offer to revise. Write to a file only on explicit
-request with a confirmed path.
+Present the draft and revise it when asked. Write to a file only on
+explicit request with a confirmed path.

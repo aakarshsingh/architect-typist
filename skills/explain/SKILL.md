@@ -130,5 +130,5 @@ dependency chain.
 ### Step 3: Explain
 
 Choose a shape from How to Explain, or invent a better one. Deliver
-it in pieces that build to the big picture. Offer to go deeper on any
-piece.
+it in pieces that build to the big picture. A piece hides more than
+you covered → name it and where to read next.

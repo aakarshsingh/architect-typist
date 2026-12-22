@@ -209,8 +209,11 @@ Phase 1A COMPLETED: Amend, Discount UX Redesign
 Files staged: Split.jsx, Split.module.css, App.jsx
 Tests: skipped, test strategy is no testing
 Field notes: 0
-Next phase: All phases complete (including amends) -> suggest ship
+Next phase: all complete
 ```
+
+The agent recommends `ship` again, with `review` in a fresh session as
+an optional check first.
 
 ## What this demonstrates
 

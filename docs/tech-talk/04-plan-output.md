@@ -22,7 +22,9 @@ No JSON export.
 - Maintain style per .state/conventions.md.
 - No changes to public APIs, schemas, or user-facing behavior beyond
   what this plan lists.
-- 3-Strike Rule: 3 consecutive build failures -> STOP.
+- 3-Strike Rule: 3 consecutive failed attempts to make a check pass
+  → STOP, document the error, wait for architect. An expected failure,
+  such as a new test before its code exists, doesn't count.
 - Commit only when architect asks. Stage with explicit paths.
 
 ## Phase Summary
@@ -39,11 +41,11 @@ No JSON export.
 **Status:** Pending
 
 **Target Files:**
-- client/src/screens/Split.jsx (modify)
-- client/src/screens/Split.module.css (modify)
-- client/src/screens/Output.jsx (modify)
-- client/src/screens/Output.module.css (modify)
-- client/src/App.jsx (modify)
+- client/src/screens/Split.jsx: modify
+- client/src/screens/Split.module.css: modify
+- client/src/screens/Output.jsx: modify
+- client/src/screens/Output.module.css: modify
+- client/src/App.jsx: modify
 
 **Changes:**
 - Add three discount inputs (%, flat, final amount) to Split screen
@@ -88,6 +90,10 @@ No JSON export.
 
 **Completion Record:**
 _Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 
 
 ### Phase 2: PDF Page Selection
@@ -95,10 +101,10 @@ _Filled after verification._
 **Status:** Pending
 
 **Target Files:**
-- client/src/screens/Upload.jsx (modify)
-- client/src/screens/Upload.module.css (modify)
-- server/routes/parse.js (modify)
-- package.json (modify: add pdf-lib dependency)
+- client/src/screens/Upload.jsx: modify
+- client/src/screens/Upload.module.css: modify
+- server/routes/parse.js: modify
+- package.json: modify
 
 **Changes:**
 - On PDF upload, detect page count using pdf-lib
@@ -129,6 +135,10 @@ _Filled after verification._
 
 **Completion Record:**
 _Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 
 
 ### Phase 3: Editable Date + Review Cleanup
@@ -136,8 +146,8 @@ _Filled after verification._
 **Status:** Pending
 
 **Target Files:**
-- client/src/screens/Review.jsx (modify)
-- client/src/screens/Review.module.css (modify)
+- client/src/screens/Review.jsx: modify
+- client/src/screens/Review.module.css: modify
 
 **Changes:**
 - Show AI-extracted date as editable input field on Review
@@ -167,6 +177,10 @@ _Filled after verification._
 
 **Completion Record:**
 _Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
 ```
 
 ## Sizing discussion

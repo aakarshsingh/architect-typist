@@ -157,7 +157,7 @@ final file list and summary.
 ### Step 7: Report
 
 ```text
-Ship Complete
+Ship: [COMPLETE | BLOCKED]
 
 Feature: [name]
 Phases completed: [N]
@@ -170,8 +170,11 @@ Conventions: [pruned from X to Y lines | unchanged]
 Suggested Commit Message
 [Draft. Architect edits before use.]
 
-Ready for commit. Waiting for architect instruction.
+[Ready for commit. Waiting for architect instruction. | Blocked by: ...]
 ```
+
+COMPLETE needs every final check run and passed, or waived by the
+architect. Otherwise → BLOCKED, and say what is missing.
 
 Recommend `artifacts` for the PR description. Someone else will own
 this code → also recommend `explain` on the branch.

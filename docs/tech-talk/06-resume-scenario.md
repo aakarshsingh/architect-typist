@@ -100,6 +100,17 @@ previous session is irrelevant.
    that wrote it deletes it once its work is done: here, `execute`
    deletes it when Phase 2 completes. It's never committed to git.
 
+## If the break comes mid-phase
+
+`execute` ticks each check as it passes, so the plan always shows what
+was already proven.
+
+- **The architect asked to pause:** `resume.md` names the Active phase.
+  The next `execute` continues it without asking again, as long as the
+  note matches the files.
+- **The session died:** there's no note. `execute` reports what it
+  finds and asks before continuing.
+
 ## If orient is used instead
 
 The architect might not remember exactly where they left off. They

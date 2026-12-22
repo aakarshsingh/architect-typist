@@ -234,7 +234,7 @@ No questions → `Questions: None.`
 After implementation:
 
 ```text
-Maintenance Status: READY
+Maintenance Status: [READY | BLOCKED]
 
 What changed
 - ...
@@ -249,3 +249,6 @@ Approvals needed
 1. commit
 2. push
 ```
+
+READY needs every check in Step 7 done. Otherwise → BLOCKED, and say
+what is missing.

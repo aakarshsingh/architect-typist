@@ -139,7 +139,7 @@
 - **Doc sync:** when a skill's contract changes, update in the same
   change: `README.md`, `docs/cheatsheet.md`, and any caller/callee
   skills. Update `docs/tech-talk/` when an output format changes.
-- **Tech-talk:** matches v4 as of 2026-10-28. 11-13 cover roadmap,
+- **Tech-talk:** matches v8 as of 2026-12-22. 11-13 cover roadmap,
   explain, and ask. Update it when a skill's output format changes.
 - **Verification:** commands or concrete manual checks, each with an
   expected outcome. Manual checks cover "no testing" projects.

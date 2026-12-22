@@ -92,5 +92,8 @@ Phase 3 COMPLETED: Editable Date + Review Cleanup
 Files staged: Review.jsx, Review.module.css
 Tests: skipped, test strategy is no testing
 Field notes: 0 (1 resolved)
-Next phase: All phases complete -> suggest ship
+Next phase: all complete
 ```
+
+The agent recommends `ship`, and mentions `review` in a fresh session
+as an optional check first.

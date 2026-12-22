@@ -17,6 +17,12 @@ Agent reads all 5 target files silently. Confirms:
 No assumption violations. Phase marked **Active** in the phase and
 the Phase Summary table.
 
+Then it says what it's about to do, and carries on without waiting:
+
+> Running Phase 1, Discount System. I'll change Split.jsx, Output.jsx,
+> their CSS files, and App.jsx, then verify with `npm start` and your
+> manual checks.
+
 ## Implementation
 
 ### Split.jsx (+245 lines)

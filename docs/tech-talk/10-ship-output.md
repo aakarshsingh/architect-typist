@@ -179,7 +179,7 @@ discount applied. All 10 passed.
 ## Completion Report
 
 ```
-Ship Complete
+Ship: COMPLETE
 
 Feature: Discount, PDF Page Selection, Editable Date, Export JSON
 Phases completed: 4, 3 planned plus 1 amend

@@ -1,6 +1,6 @@
 ---
 name: maintain
-description: U8: Maintains existing skills using human or agent feedback, structured local memory, cross-skill coherence checks, and approval gates. Use when improving an existing skill, reconciling run feedback, or aligning dependent skills and docs. Not for new skill creation; use forge.
+description: "U8: Maintains existing skills using human or agent feedback, structured local memory, cross-skill coherence checks, and approval gates. Use when improving an existing skill, reconciling run feedback, or aligning dependent skills and docs. Not for new skill creation; use forge."
 metadata:
   short-description: Maintain existing skills
   slot: u8
@@ -234,7 +234,7 @@ No questions → `Questions: None.`
 After implementation:
 
 ```text
-Maintenance Status: READY
+Maintenance Status: [READY | BLOCKED]
 
 What changed
 - ...
@@ -249,3 +249,6 @@ Approvals needed
 1. commit
 2. push
 ```
+
+READY needs every check in Step 7 done. Otherwise → BLOCKED, and say
+what is missing.

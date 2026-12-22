@@ -1,6 +1,6 @@
 ---
 name: explain
-description: U9: Builds a mental model of code, completed work, or a plan by explaining it in small pieces that build up to the big picture, choosing whatever form suits the subject. Read-only. Use when someone wants to understand a code area, what a branch or shipped feature changed and why, or how a plan or roadmap fits together. Not for quick targeted lookups; use ask. Not for learning concepts by doing; use practice.
+description: "U9: Builds a mental model of code, completed work, or a plan by explaining it in small pieces that build up to the big picture, choosing whatever form suits the subject. Read-only. Use when someone wants to understand a code area, what a branch or shipped feature changed and why, or how a plan or roadmap fits together. Not for quick targeted lookups; use ask. Not for learning concepts by doing; use practice."
 metadata:
   short-description: Explain in building blocks
   slot: u9
@@ -130,5 +130,5 @@ dependency chain.
 ### Step 3: Explain
 
 Choose a shape from How to Explain, or invent a better one. Deliver
-it in pieces that build to the big picture. Offer to go deeper on any
-piece.
+it in pieces that build to the big picture. A piece hides more than
+you covered → name it and where to read next.

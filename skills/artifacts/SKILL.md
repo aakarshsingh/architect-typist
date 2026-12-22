@@ -1,6 +1,6 @@
 ---
 name: artifacts
-description: U6: Drafts or updates PR titles and descriptions, Slack or email updates, and markdown documents from active work context. Use when a human or another active skill needs a paste-ready artifact built from current repo state, thread context, or explicit notes.
+description: "U6: Drafts or updates PR titles and descriptions, Slack or email updates, and markdown documents from active work context. Use when a human or another active skill needs a paste-ready artifact built from current repo state, thread context, or explicit notes."
 metadata:
   short-description: Draft work artifacts
   slot: u6
@@ -126,5 +126,5 @@ style of any reference provided.
 
 ### Step 4: Revise or Write
 
-Present the draft. Offer to revise. Write to a file only on explicit
-request with a confirmed path.
+Present the draft and revise it when asked. Write to a file only on
+explicit request with a confirmed path.

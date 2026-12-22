@@ -1,6 +1,6 @@
 ---
 name: ask
-description: U10: Conversational Q&A about the current repository. Answers every question from the code itself with file:line evidence and labels what was verified versus inferred. Read-only, and starts no workflow. Use when someone wants to ask questions about how the repo works, where something lives, or why it behaves a certain way. Not for a guided walkthrough; use explain.
+description: "U10: Conversational Q&A about the current repository. Answers every question from the code itself with file:line evidence and labels what was verified versus inferred. Read-only, and starts no workflow. Use when someone wants to ask questions about how the repo works, where something lives, or why it behaves a certain way. Not for a guided walkthrough; use explain."
 metadata:
   short-description: Ask the repo questions
   slot: u10

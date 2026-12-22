@@ -11,7 +11,8 @@ Reads Upload.jsx, parse.js, package.json. Confirms:
 - parse.js sends base64 to Claude Vision
 - No pdf-lib dependency yet (will be added)
 
-No assumption violations. Phase marked **Active**.
+No assumption violations. Phase marked **Active**. The agent names the
+phase, its files, and its checks, then starts.
 
 ## Implementation
 

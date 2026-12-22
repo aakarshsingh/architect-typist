@@ -1,6 +1,6 @@
 ---
 name: defend
-description: U12: Checks that the architect understands work just finished through the workflow, with at most three short questions on the real code, plus what the checks didn't prove. Light and read-only. Use after a phase, feature, or shipped branch, before approving or moving on. Not for finding bugs; use review. Not for learning concepts; use practice.
+description: "U12: Checks that the architect understands work just finished through the workflow, with at most three short questions on the real code, plus what the checks didn't prove. Light and read-only. Use after a phase, feature, or shipped branch, before approving or moving on. Not for finding bugs; use review. Not for learning concepts; use practice."
 metadata:
   short-description: Explain your change back
   slot: u12

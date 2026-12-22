@@ -1,6 +1,6 @@
 ---
 name: challenge
-description: U11: Pressure-tests an idea or architecture one question at a time. The architect sketches first, then it pushes on whether it's worth building, the MVP, constraints, how the pieces fit, and whether the tech fits, and calls out weak design plainly. Use before or during design, or on an existing design. Not for writing requirements or design docs; use scope or design.
+description: "U11: Pressure-tests an idea or architecture one question at a time. The architect sketches first, then it pushes on whether it's worth building, the MVP, constraints, how the pieces fit, and whether the tech fits, and calls out weak design plainly. Use before or during design, or on an existing design. Not for writing requirements or design docs; use scope or design."
 metadata:
   short-description: Pressure-test the architecture
   slot: u11

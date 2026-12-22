@@ -9,7 +9,7 @@
 > Output. I also want PDF page selection for multi-page bills, an
 > editable date field on Review, and an Export JSON button on Output.
 
-## Agent interview (6 questions)
+## Agent interview (6 questions, over two turns)
 
 ```
 1. Discount model: flat amount, percentage, or both?
@@ -97,6 +97,9 @@ Add PDF page selection, editable date, and JSON export as secondary features.
 - Must: Discount persists on back-nav and save/load.
 - Must NOT: Change existing formula presets or tax logic.
 - Must NOT: Add new dependencies without justification.
+
+## Open Questions
+None identified
 
 ## References
 - calcLib.js: existing tax/SC formula logic (do not modify)

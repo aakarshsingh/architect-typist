@@ -1,6 +1,6 @@
 ---
 name: execute
-description: P5: Executes exactly one approved phase from execution_plan.md with fresh-session discipline, verification, divergence detection, and explicit staging. Use for implementation in the Architect-Typist workflow.
+description: "P5: Executes exactly one approved phase from execution_plan.md with fresh-session discipline, verification, divergence detection, and explicit staging. Use for implementation in the Architect-Typist workflow."
 metadata:
   short-description: Execute approved phase
   slot: p5
@@ -109,7 +109,10 @@ Don't self-correct a divergence. The architect decides.
 
 ## 3-Strike Rule
 
-3 consecutive failures on any verification step:
+A strike is a failed attempt to make a check pass. A failure you
+expected, such as a new test before its code exists, isn't one.
+
+3 consecutive strikes on any verification step:
 
 1. Stop writing code.
 2. Mark the phase **Failed** in both the phase and the summary table.
@@ -147,10 +150,13 @@ Read `conventions.md`, `requirements.md`, `architecture_decisions.md`,
 review.
 
 Check phases in order:
-1. Any phase is Active or Failed → STOP, report it, and ask before
-   continuing.
-2. First Pending phase → select it.
-3. Every phase is Completed → report all complete and recommend
+1. Any phase is Failed, or Active without a matching `resume.md` →
+   STOP, report it, and ask before continuing.
+2. A phase is Active, and `resume.md` names `execute` and that phase
+   → continue from its next action. Its account doesn't match the
+   worktree → STOP and report.
+3. First Pending phase → select it.
+4. Every phase is Completed → report all complete and recommend
    `ship`.
 
 ### Step 2: Pre-Flight
@@ -158,8 +164,8 @@ Check phases in order:
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets and `.state/conventions.md` → report and ask. Not a git
-  repo → skip the check.
+  targets, a resumed phase's own targets, and `.state/conventions.md`
+  → report and ask. Not a git repo → skip the check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
   base makes every later failure ambiguous. No build, test, or lint
@@ -169,6 +175,10 @@ Before writing code:
   report, recommend `pivot`.
 - Remaining work looks too large for one focused pass → say so and
   recommend splitting.
+
+Then say in a sentence or two which phase you're running, the files
+you'll change, and how you'll verify it. Don't wait for a reply. The
+architect can interrupt before the edits start.
 
 Mark the phase **Active** in both the phase and the summary table.
 
@@ -198,6 +208,10 @@ observable in files; otherwise present the exact action and expected
 outcome and STOP until the architect confirms it passed. Tick each
 verified item under Verification and phase Definition of Done. Apply
 the 3-Strike Rule.
+
+Tick each Verification item as soon as it passes, including during
+Step 3, not in a batch at the end. An interrupted session then shows
+what was already proven.
 
 ### Step 5: Self-Audit
 
@@ -237,5 +251,8 @@ Tests: [pass / fail / skipped]
 Field notes: [count or "none"]
 Next phase: [N+1 name, or "all complete"]
 ```
+
+All phases complete → recommend `ship`, and mention `review` in a
+fresh session as an optional check first.
 
 STOP. Wait for the architect before any git operation or next phase.

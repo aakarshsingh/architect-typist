@@ -1,6 +1,6 @@
 ---
 name: plan
-description: P4: Turns approved architecture into a phased execution blueprint with explicit target files, verification steps, and self-audit rules. Use after design approval to prepare implementation.
+description: "P4: Turns approved architecture into a phased execution blueprint with explicit target files, verification steps, and self-audit rules. Use after design approval to prepare implementation."
 metadata:
   short-description: Create execution plan
   slot: p4
@@ -146,8 +146,9 @@ State of codebase before changes.
 - Maintain style per `.state/conventions.md`.
 - No changes to public APIs, CLIs, schemas, or user-facing behavior
   beyond what this plan lists.
-- 3-Strike Rule: 3 consecutive test/build/lint failures → STOP,
-  document the error, wait for architect.
+- 3-Strike Rule: 3 consecutive failed attempts to make a check pass
+  → STOP, document the error, wait for architect. An expected failure,
+  such as a new test before its code exists, doesn't count.
 - Commit only when the architect asks. Stage with explicit paths.
 
 ## Phase Summary

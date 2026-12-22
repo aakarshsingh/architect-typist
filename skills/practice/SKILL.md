@@ -1,6 +1,6 @@
 ---
 name: practice
-description: U13: Runs a short, interactive learning session in small blocks, on any topic or on the current project. Teaches new tech from what the learner already knows, revives rusty topics through recall, and reviews what a project taught. Use when someone wants to learn, revise, or practice a concept, language, or library. Not for explaining this repo's code; use explain.
+description: "U13: Runs a short, interactive learning session in small blocks, on any topic or on the current project. Teaches new tech from what the learner already knows, revives rusty topics through recall, and reviews what a project taught. Use when someone wants to learn, revise, or practice a concept, language, or library. Not for explaining this repo's code; use explain."
 metadata:
   short-description: Learn by doing, in small blocks
   slot: u13

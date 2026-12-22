@@ -1,6 +1,6 @@
 ---
 name: init
-description: P1: Enters a repository, establishes or resumes local .state/, analyzes project conventions, and writes conventions.md. Use when starting work in a new repository or resuming a workspace that uses the Architect-Typist workflow.
+description: "P1: Enters a repository, establishes or resumes local .state/, analyzes project conventions, and writes conventions.md. Use when starting work in a new repository or resuming a workspace that uses the Architect-Typist workflow."
 metadata:
   short-description: Initialize workspace
   slot: p1

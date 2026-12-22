@@ -127,7 +127,7 @@ Both modes require architect approval of the in-chat plan before code is written
 | Clean baseline | `execute` runs the build before changing anything |
 | Protected plan | Only the current phase's status and record change during execute |
 | Evidence, not claims | Audit and DoD items ticked only with evidence |
-| 3-Strike Rule | 3 consecutive failures → stop, document, wait. No 4th attempt. |
+| 3-Strike Rule | 3 consecutive failed attempts to make a check pass → stop, document, wait. No 4th attempt. Expected failures don't count. |
 | Honest Failure | Declaring FAILED is success. Hiding mistakes is failure. |
 | Divergence Detection | Any drift from plan → stop and report immediately |
 | Targeted Staging | Explicit paths only. Never `git add .` |

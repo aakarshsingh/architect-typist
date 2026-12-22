@@ -85,6 +85,8 @@
   alone.
 - Arrow shorthand for conditions: `X → do Y`.
 - Checklists use `- [ ]`. Ticks need evidence.
+- Report templates never hard-code a success heading. Literal models
+  copy it even when a check didn't run. Use `[READY | BLOCKED]`.
 - Prose: full natural sentences, no word limits. No filler,
   sycophancy, or parenthetical clauses. Citations in parentheses
   are fine.

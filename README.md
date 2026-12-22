@@ -443,8 +443,9 @@ approves before the next phase starts.
 items are ticked only with evidence: command output, a test, or
 `file:line`.
 
-**3-Strike Rule.** Three consecutive test/build/lint failures and the
-agent stops, documents the error, and waits. No brute-forcing.
+**3-Strike Rule.** After three consecutive failed attempts to make a
+check pass, the agent stops, documents the error, and waits. A test
+that is meant to fail first doesn't count. No brute-forcing.
 
 **Honest Failure.** Declaring a phase FAILED is a success. The agent
 caught the problem before it compounded. Hiding mistakes is the

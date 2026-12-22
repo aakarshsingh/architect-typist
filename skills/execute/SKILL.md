@@ -109,7 +109,10 @@ Don't self-correct a divergence. The architect decides.
 
 ## 3-Strike Rule
 
-3 consecutive failures on any verification step:
+A strike is a failed attempt to make a check pass. A failure you
+expected, such as a new test before its code exists, isn't one.
+
+3 consecutive strikes on any verification step:
 
 1. Stop writing code.
 2. Mark the phase **Failed** in both the phase and the summary table.
@@ -237,5 +240,8 @@ Tests: [pass / fail / skipped]
 Field notes: [count or "none"]
 Next phase: [N+1 name, or "all complete"]
 ```
+
+All phases complete → recommend `ship`, and mention `review` in a
+fresh session as an optional check first.
 
 STOP. Wait for the architect before any git operation or next phase.

@@ -25,7 +25,8 @@ run_case() {
   prompt+=$'\n\nThis session has no shell. Use only file tools.'
   agy --model "$model" --mode accept-edits --sandbox \
     --print-timeout 300s -p "$prompt" > "$out/$name.md" 2>&1 ||
-    echo "agy exited with $?" >> "$out/$name.md"
+    { echo "INVALID $name: agy failed, see $out/$name.md"
+      touch "$out/failed"; return; }
   mkdir -p "$out/$name"
   cp -r . "$out/$name/"
   rm -rf "$out/$name/.git"
@@ -39,3 +40,4 @@ for name in "$@"; do
 done
 wait
 echo "results: $out"
+[ ! -e "$out/failed" ]

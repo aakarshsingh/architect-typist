@@ -125,7 +125,9 @@ through" when approving. STOP until the plan is approved.
 For each micro step:
 1. Write or update code.
 2. Run its verification. Show the output.
-3. 3 consecutive failures → STOP. Report the error and wait.
+3. 3 consecutive failed attempts to make a check pass → STOP. Report
+   the error and wait. A failure you expected, such as a new test
+   before its code exists, doesn't count.
 4. STOP and wait for "continue", unless the architect said run
    through. Anything surprising → STOP and report either way.
 
@@ -134,12 +136,17 @@ For each micro step:
 Stage only the approved task files with explicit paths. Not a git
 repo → skip staging and list the modified files explicitly.
 
+READY means every planned check ran and passed. Any check that didn't
+run or didn't pass → BLOCKED, and say what would clear it.
+
 ```text
-Fast Path: READY
+Fast Path: [READY | BLOCKED]
 
 Task: [description]
 Files staged: [list]
 Tests: [pass / fail / skipped]
+Assumed: [choices the plan left open, or "none"]
+Not verified: [checks that didn't run, or "none"]
 ```
 
 Wait for the architect before commit.

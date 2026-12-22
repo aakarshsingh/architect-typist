@@ -96,6 +96,10 @@ git repo → ask the architect for specific file paths.
 
 Show the effective boundary: base commit, file list, or scope.
 
+You wrote any of this code in this session → say so in the report,
+and recommend a review in a fresh session. The author tends to miss
+the same things twice.
+
 Read `.state/conventions.md` silently if it exists. Active
 `execution_plan.md` → check changes against the Active phase's target
 files, or the most recently Completed phase matching the diff when no
@@ -124,6 +128,7 @@ it doesn't hold.
 ### Step 4: Report
 
 ```text
+Reviewer: [independent | wrote this code in this session]
 Review Scope: [staged | unstaged | git diff ... | files: ...]
 
 [CRITICAL] file.ts:42: [issue and why it breaks]

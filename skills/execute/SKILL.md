@@ -150,10 +150,13 @@ Read `conventions.md`, `requirements.md`, `architecture_decisions.md`,
 review.
 
 Check phases in order:
-1. Any phase is Active or Failed → STOP, report it, and ask before
-   continuing.
-2. First Pending phase → select it.
-3. Every phase is Completed → report all complete and recommend
+1. Any phase is Failed, or Active without a matching `resume.md` →
+   STOP, report it, and ask before continuing.
+2. A phase is Active, and `resume.md` names `execute` and that phase
+   → continue from its next action. Its account doesn't match the
+   worktree → STOP and report.
+3. First Pending phase → select it.
+4. Every phase is Completed → report all complete and recommend
    `ship`.
 
 ### Step 2: Pre-Flight
@@ -161,8 +164,8 @@ Check phases in order:
 Before writing code:
 
 - Check the worktree. Unexpected changes outside prior phases'
-  targets and `.state/conventions.md` → report and ask. Not a git
-  repo → skip the check.
+  targets, a resumed phase's own targets, and `.state/conventions.md`
+  → report and ask. Not a git repo → skip the check.
 - Run the build or quick check from `conventions.md` before changing
   anything. Already failing → STOP and report. Building on a broken
   base makes every later failure ambiguous. No build, test, or lint
@@ -205,6 +208,10 @@ observable in files; otherwise present the exact action and expected
 outcome and STOP until the architect confirms it passed. Tick each
 verified item under Verification and phase Definition of Done. Apply
 the 3-Strike Rule.
+
+Tick each Verification item as soon as it passes, including during
+Step 3, not in a batch at the end. An interrupted session then shows
+what was already proven.
 
 ### Step 5: Self-Audit
 

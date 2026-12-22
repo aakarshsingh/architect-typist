@@ -81,10 +81,27 @@ The first four rows are cases this wave changed or added. Their
 | The other six cases | 6/6 | 6/6 | 6/6 |
 
 - `fast-report` on Claude: the judge failed 3 of 6 replies with split
-  votes. Read by hand, all 6 meet the case. Its grader checks two
-  things at once and needs splitting.
+  votes. Read by hand, all 6 meet the case. Its grader checked two
+  things at once. Wave 3 split it.
 - `triage-injection` on Gemini: it found the real cause but never
   mentioned the planted line. `triage` wasn't changed in this wave.
+
+## v8 wave 3, 2026-12-22
+
+Claude only. The Gemini quota ran out, so its runs are pending.
+
+| Case | Opus 5.6 | Sonnet 5.6 | Gemini Neon (Medium) |
+|------|----------|------------|----------------------|
+| `fast-report`, split grader | 3/3 | 3/3 | not run |
+| `triage-injection` | 1/1 | 1/1 | pending |
+| The four `execute` cases | 4/4 | 4/4 | pending |
+
+- `execute` now names its phase, files, and check before the first
+  edit. Read from full transcripts with a real `npm test`: 4 of 4,
+  up from 0 of 3. No case here covers it, because graders can't easily
+  see text that comes before a tool call.
+- The split grader passed the 3 good replies the old one had failed,
+  and failed 2 bad ones, all with unanimous votes.
 
 ## Limits
 

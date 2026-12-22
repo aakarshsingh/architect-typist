@@ -173,6 +173,10 @@ Before writing code:
 - Remaining work looks too large for one focused pass → say so and
   recommend splitting.
 
+Then say in a sentence or two which phase you're running, the files
+you'll change, and how you'll verify it. Don't wait for a reply. The
+architect can interrupt before the edits start.
+
 Mark the phase **Active** in both the phase and the summary table.
 
 ### Step 3: Implement

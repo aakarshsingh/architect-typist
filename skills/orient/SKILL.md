@@ -1,6 +1,6 @@
 ---
 name: orient
-description: U1: Builds a working understanding of the current repository before taking further instructions. Reads live .state/, summarizes purpose, active workflow position, guardrails, and likely next actions, including at most one critical thinking suggestion. Use when entering a session to get current repo and workflow context. Delegates to init if .state/ is missing or inconsistent. Not for deep code walkthroughs; use explain.
+description: "U1: Builds a working understanding of the current repository before taking further instructions. Reads live .state/, summarizes purpose, active workflow position, guardrails, and likely next actions, including at most one critical thinking suggestion. Use when entering a session to get current repo and workflow context. Delegates to init if .state/ is missing or inconsistent. Not for deep code walkthroughs; use explain."
 metadata:
   short-description: Build repo context
   slot: u1

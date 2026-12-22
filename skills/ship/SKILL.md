@@ -1,6 +1,6 @@
 ---
 name: ship
-description: P6: Closes a completed feature cycle by verifying Definition of Done, running final checks, archiving state, and preparing commit-ready changes. Use after all planned phases are complete.
+description: "P6: Closes a completed feature cycle by verifying Definition of Done, running final checks, archiving state, and preparing commit-ready changes. Use after all planned phases are complete."
 metadata:
   short-description: Finalize completed work
   slot: p6

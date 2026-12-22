@@ -1,6 +1,6 @@
 ---
 name: execute
-description: P5: Executes exactly one approved phase from execution_plan.md with fresh-session discipline, verification, divergence detection, and explicit staging. Use for implementation in the Architect-Typist workflow.
+description: "P5: Executes exactly one approved phase from execution_plan.md with fresh-session discipline, verification, divergence detection, and explicit staging. Use for implementation in the Architect-Typist workflow."
 metadata:
   short-description: Execute approved phase
   slot: p5

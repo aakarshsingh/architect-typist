@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is. Not for scoping or phasing a single feature; use scope or plan.
+description: "U4: Plans work above a single feature. Estimates effort, compares design approaches, and breaks work into sized issues with dependencies in .state/roadmap.md, with optional GitHub publishing via gh after approval. Also gives a quick single-task estimate to choose between fast, spike, and the full workflow. Use for estimation, epic or milestone planning, backlog breakdown, or deciding how big a task is. Not for scoping or phasing a single feature; use scope or plan."
 metadata:
   short-description: Estimate and plan work into issues
   slot: u4

@@ -1,6 +1,6 @@
 ---
 name: design
-description: P3: Translates requirements into a concrete technical design with explicit test strategy and architect approval gates. Use after requirements are defined and before planning implementation phases.
+description: "P3: Translates requirements into a concrete technical design with explicit test strategy and architect approval gates. Use after requirements are defined and before planning implementation phases."
 metadata:
   short-description: Draft technical design
   slot: p3

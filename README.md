@@ -691,7 +691,9 @@ docs/
   cheatsheet.md        Quick reference for all 20 skills
   critical-thinking.md Why and how the workflow challenges you
   tech-talk/           Full pipeline walkthrough with mocked outputs
+evals/                 Behavior tests for the skills, with a baseline
 scripts/
+  check-skills.sh      Check frontmatter, shared blocks, and style
   sync-skills.sh       Install skills under your own command names
 skills/                Each skill is <slug>/SKILL.md
   Pipeline

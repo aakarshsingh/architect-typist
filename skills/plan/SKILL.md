@@ -1,6 +1,6 @@
 ---
 name: plan
-description: P4: Turns approved architecture into a phased execution blueprint with explicit target files, verification steps, and self-audit rules. Use after design approval to prepare implementation.
+description: "P4: Turns approved architecture into a phased execution blueprint with explicit target files, verification steps, and self-audit rules. Use after design approval to prepare implementation."
 metadata:
   short-description: Create execution plan
   slot: p4

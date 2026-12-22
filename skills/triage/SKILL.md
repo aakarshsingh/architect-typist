@@ -1,6 +1,6 @@
 ---
 name: triage
-description: U5: Performs read-only incident triage and bounded repo risk scanning from logs, stack traces, observability data, and isolated code. Use when the goal is diagnosis and theory-building rather than implementation. Not for general code review; use review.
+description: "U5: Performs read-only incident triage and bounded repo risk scanning from logs, stack traces, observability data, and isolated code. Use when the goal is diagnosis and theory-building rather than implementation. Not for general code review; use review."
 metadata:
   short-description: Triage an issue
   slot: u5

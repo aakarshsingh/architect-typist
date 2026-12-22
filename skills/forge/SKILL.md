@@ -1,6 +1,6 @@
 ---
 name: forge
-description: U7: Audits a rough skill draft, presents a rewrite plan, and rewrites it into the Architect-Typist house style after human approval. Use when creating a new skill from a loose idea or normalizing a draft. Not for existing-skill maintenance; use maintain.
+description: "U7: Audits a rough skill draft, presents a rewrite plan, and rewrites it into the Architect-Typist house style after human approval. Use when creating a new skill from a loose idea or normalizing a draft. Not for existing-skill maintenance; use maintain."
 metadata:
   short-description: Draft a new skill
   slot: u7
@@ -88,7 +88,9 @@ Prefer this structure unless the draft needs less:
   `metadata.short-description`, `metadata.slot`. Slot is the next
   free `pN` or `uN`. The sync script installs by it.
 - `description` starts with the slot in capitals, such as `U14: `,
-  so the `/` menu shows the order.
+  so the `/` menu shows the order. Wrap the value in double quotes,
+  because an unquoted colon and space is invalid YAML and a strict
+  host may reject the skill.
 - `# Skill: <name>`
 - `## Tone`
 - `## Output Style`, copied verbatim from a sibling

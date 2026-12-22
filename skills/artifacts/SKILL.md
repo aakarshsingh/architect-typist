@@ -1,6 +1,6 @@
 ---
 name: artifacts
-description: U6: Drafts or updates PR titles and descriptions, Slack or email updates, and markdown documents from active work context. Use when a human or another active skill needs a paste-ready artifact built from current repo state, thread context, or explicit notes.
+description: "U6: Drafts or updates PR titles and descriptions, Slack or email updates, and markdown documents from active work context. Use when a human or another active skill needs a paste-ready artifact built from current repo state, thread context, or explicit notes."
 metadata:
   short-description: Draft work artifacts
   slot: u6

@@ -5,7 +5,7 @@
 
 ## Project Topography
 
-- Standalone, docs-only repo. Markdown plus one bash script. The
+- Standalone, docs-only repo. Markdown plus bash scripts. The
   repo root is a plugin for both Claude Code and Antigravity, and
   acts as its own Claude Code marketplace.
 - `skills/<slug>/SKILL.md`: 20 skills, the source of truth.
@@ -21,6 +21,10 @@
 - `MIGRATING.md`: moving from the sync script to the plugin.
 - `scripts/sync-skills.sh`: installs skills under custom names, the
   owner's route. Kept LF by `.gitattributes`, since CRLF breaks bash.
+- `scripts/check-skills.sh`: checks frontmatter, shared blocks, line
+  length, and em-dashes in every skill.
+- `evals/`: behavior tests in the `claude plugin eval` format, plus
+  `run-agy.sh` for Antigravity. `evals/README.md` has the baseline.
 - `README.md`: Why I Built This, Philosophy, What It Fixes, install,
   pipeline and utility tables, `.state/` table, guardrails, commands,
   Related Approaches, FAQ, project structure.
@@ -38,7 +42,8 @@
 - Skill files: `skills/<slug>/SKILL.md`, slug lowercase, one word.
 - Frontmatter `name:` in the repo is the bare slug. `metadata.slot`
   is `pN` for pipeline or `uN` for utility, the next free number.
-- `description` starts with the slot in capitals, such as `U4: `.
+- `description` starts with the slot in capitals, such as `U4: `, and
+  is double-quoted. Unquoted, the colon is invalid YAML.
 - Plugin command: `/architect-typist:<slug>`. Sync-installed name:
   `as-<slot>-<slug>`, such as `as-u4-roadmap`.
 - Heading: `# Skill: <slug>`.
@@ -95,7 +100,10 @@
 
 ## Tooling & Commands
 
-- No build, test, lint, or CI.
+- No build or CI. Lint: `scripts/check-skills.sh`.
+- Behavior tests: see `evals/README.md`. Run `--tag gate` before and
+  after changing a stop rule or approval gate. Cases can't use a
+  shell, because native Windows has no eval sandbox.
 - Install: `scripts/sync-skills.sh [dest]`. Smoke test:
   `scripts/sync-skills.sh "$(mktemp -d)"`.
 - Plugin check: `claude plugin validate .`, then
@@ -104,11 +112,8 @@
 - Releases: bump `version` in both `.claude-plugin/plugin.json` and
   `.antigravity-plugin/plugin.json`. Plugin users get no update until
   it changes.
-- Em-dash check: `grep -n "—" skills/*/SKILL.md README.md docs/*.md`
+- Em-dash check for docs: `grep -n "—" README.md docs/*.md`
 - Standards source: commit 977e2d7 added the writing rules.
-- Long lines: `awk 'length>72 && !/^\|/' skills/*/SKILL.md`
-- Shared-block check: extract each `## <Block>` section, compare
-  hashes across skills.
 - Commits: `vN - <summary>` for releases, `chore: <summary>` for
   sweeps. Body: wrapped prose or `-` bullets.
 

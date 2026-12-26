@@ -74,7 +74,9 @@ The approved plan is the execution contract. Stop on divergence, the
   reading the output, or confirming its `Manual:` check. Unverified
   "done" is the failure this workflow exists to prevent.
 - No commit, push, PR, or branch operations. The architect owns
-  every commit.
+  every commit. Asked to commit the phase → use the message
+  `Phase [N]: [summary]`, one commit per phase, so history reads
+  like the plan.
 - Stage target files with explicit paths. No `git add .` or `-A`.
 - Touch only the current phase's target files, plus
   `execution_plan.md`, `.state/conventions.md`, and

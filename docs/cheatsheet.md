@@ -1,6 +1,6 @@
 # Architect-Typist Cheatsheet
 
-Quick reference for all 20 skills. Full docs in each skill file.
+Quick reference for all 21 skills. Full docs in each skill file.
 With the plugin, commands are `/architect-typist:init`,
 `/architect-typist:roadmap`. With `scripts/sync-skills.sh`, they are
 `/as-p1-init`, `/as-u4-roadmap`. Built-in collisions: `/init` and
@@ -24,6 +24,7 @@ approval before the next starts.
 /init → /scope → /design → /plan → /execute → /ship
                                         ↑
                                     /pivot (when needed)
+                                    /drive (runs /execute over a range)
 ```
 
 | Skill | Invoke | Input | Output |
@@ -35,9 +36,24 @@ approval before the next starts.
 | `execute` | `/execute` (new session each time) | execution plan | code + updated plan |
 | `ship` | `/ship` | completed plan | archive + staged commit |
 | `pivot` | `/pivot because [reason]` | any pipeline state | updated planning state |
+| `drive` | `/drive phases [A] to [B]` | approved plan | one commit and report per phase |
 
 **Execute loops:** run `/execute` once per session, once per phase.
 New session each time. The `.state/` files carry the context.
+
+**Or drive a range:** `/drive phases 1 to 8` gives each phase a fresh
+agent, reruns its checks, commits `Phase N: <summary>`, reports, and
+starts the next. It never pushes.
+
+| `drive` stops for | Also interrupted by |
+|---|---|
+| A failure | A permission prompt from your tool |
+| A divergence, unless it's a small missing file | A usage limit |
+| A design decision | A closed session or sleeping computer |
+| The 3-Strike Rule | |
+| Manual work or a manual check | |
+
+Run `/drive` again to continue from the plan.
 
 ---
 
@@ -99,7 +115,7 @@ Both modes require architect approval of the in-chat plan before code is written
 | `conventions.md` | `init` | Repo conventions, patterns, commands |
 | `requirements.md` | `scope` | Approved scope + Definition of Done |
 | `architecture_decisions.md` | `design` | Technical design + test strategy |
-| `execution_plan.md` | `plan`, `execute`, `pivot` | Phased implementation plan |
+| `execution_plan.md` | `plan`, `execute`, `pivot`, `drive` | Phased implementation plan |
 | `resume.md` | pipeline, `roadmap`, `maintain` | Session handoff bookmark |
 | `roadmap.md` | `roadmap` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | Learning journal, nudge opt-out |
@@ -122,8 +138,8 @@ Both modes require architect approval of the in-chat plan before code is written
 
 | Rule | What it means |
 |------|--------------|
-| One phase at a time | Architect approves before next phase starts |
-| Approved plans only | `execute` refuses a Draft plan |
+| One phase at a time | Architect approves before next phase starts, or approves a `drive` range up front |
+| Approved plans only | `execute` and `drive` refuse a Draft plan |
 | Clean baseline | `execute` runs the build before changing anything |
 | Protected plan | Only the current phase's status and record change during execute |
 | Evidence, not claims | Audit and DoD items ticked only with evidence |
@@ -132,7 +148,8 @@ Both modes require architect approval of the in-chat plan before code is written
 | Divergence Detection | Any drift from plan → stop and report immediately |
 | Targeted Staging | Explicit paths only. Never `git add .` |
 | 200-line cap | `conventions.md` consolidates rather than grows |
-| No silent git ops | No commit/push/PR without explicit ask |
+| No silent git ops | No commit/push/PR without explicit ask. A `drive` range covers phase commits, never a push |
+| Commit per phase | `Phase N: <summary>` |
 | No silent issues | `roadmap` creates GitHub issues only after approval |
 
 ---
@@ -154,7 +171,8 @@ decides.
 
 ## Session Habits
 
-1. Start `execute` in a fresh session every time.
+1. Start `execute` in a fresh session every time. `drive` does this
+   for you with a fresh agent per phase.
 2. Write `resume.md` when closing mid-work. It points to state files.
    The next session reads files, not the summary.
 3. Run `/orient` when returning to a repo after time away.
@@ -171,7 +189,7 @@ New feature or non-trivial task
   └─ /roadmap → how big?
         ├─ XS-S           → /fast
         ├─ unknown        → /fast (spike mode)
-        ├─ M              → /init → /scope → /design → /plan → /execute (×N) → /ship
+        ├─ M              → /init → /scope → /design → /plan → /execute (×N) or /drive → /ship
         └─ L-XL           → /roadmap (roadmap mode) → sized issues (optional GitHub) → one cycle each
 
 Something is broken

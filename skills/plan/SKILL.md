@@ -142,14 +142,16 @@ One-sentence goal.
 State of codebase before changes.
 
 ## Rules
-- One phase active at a time. Wait for architect approval.
+- One phase active at a time. Wait for architect approval before the
+  next one. A range the architect approved for `drive` counts.
 - Maintain style per `.state/conventions.md`.
 - No changes to public APIs, CLIs, schemas, or user-facing behavior
   beyond what this plan lists.
 - 3-Strike Rule: 3 consecutive failed attempts to make a check pass
   → STOP, document the error, wait for architect. An expected failure,
   such as a new test before its code exists, doesn't count.
-- Commit only when the architect asks. Stage with explicit paths.
+- Commit only when the architect asks, or within an approved `drive`
+  range, as `Phase [N]: [summary]`. Stage with explicit paths.
 
 ## Phase Summary
 | Phase | Name | Status |
@@ -209,4 +211,5 @@ Wait for explicit approval such as "approved", "looks good", or "go
 ahead". Feedback alone is not approval. Unsure → ask. On explicit
 approval, set `**Plan Status:** Approved`.
 
-STOP and recommend `execute` in a fresh session.
+STOP and recommend `execute` in a fresh session, or `drive` to run
+several phases in one go.

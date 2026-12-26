@@ -8,8 +8,8 @@
 - Standalone, docs-only repo. Markdown plus bash scripts. The
   repo root is a plugin for both Claude Code and Antigravity, and
   acts as its own Claude Code marketplace.
-- `skills/<slug>/SKILL.md`: 20 skills, the source of truth.
-  - Pipeline: init, scope, design, plan, execute, ship, pivot.
+- `skills/<slug>/SKILL.md`: 21 skills, the source of truth.
+  - Pipeline: init, scope, design, plan, execute, ship, pivot, drive.
   - Utilities: orient, fast, review, roadmap, triage, artifacts,
     forge, maintain, explain, ask.
   - Critical thinking, experimental: challenge, defend, practice.
@@ -80,7 +80,8 @@
 - Each hard rule gets a short reason. Models generalize from the why.
 - Uppercase only for `STOP` and `NOT` at real gates. No shouted
   emphasis.
-- Handoffs: "STOP and recommend `X`". Only orient runs `init` itself.
+- Handoffs: "STOP and recommend `X`". Only orient runs `init` itself,
+  and only drive spawns agents that run `execute`.
 - Inline what a skill needs. Never "same as `execute`": skills load
   alone.
 - Arrow shorthand for conditions: `X → do Y`.
@@ -148,6 +149,15 @@
   anything not Approved.
 - **Execute guards:** baseline build before changes. Only the current
   phase in the plan may change.
+- **Phase commits:** `Phase N: <summary>` in projects that use the
+  workflow. `drive` commits after its own recheck. `execute` commits
+  only when asked. Neither pushes.
+- **Drive:** the architect approves a range up front. Its Small Fix
+  Rule is the only exception to the target list.
+- **Reports between tool calls:** Claude Code condenses text written
+  between tool calls to a sentence, whatever the skill says. Text the
+  architect must read goes in the last message of a turn. `drive`
+  starts the next agent in the background, then ends the turn.
 - **Ship archive:** `.state/archive/<YYYY-MM-DD>-<feature-slug>/`.
 - **Critical thinking, one-way:** challenge, defend, and practice
   know the core workflow. No core skill references them. `orient`

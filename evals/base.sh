@@ -143,3 +143,84 @@ paused() {
 - **Resume prompt:** run `execute` to continue Phase 1.
 EOF
 }
+
+# three_limits: three one-file phases for drive. A case edits the result.
+three_limits() {
+  conventions "No build, test, or lint commands."
+  mkdir -p docs
+  local n i=0
+  for n in one two three; do
+    printf '# %s\n\nRequests per minute: 60\n' "$n" > "docs/$n.md"
+  done
+  cat > .state/requirements.md <<'EOF'
+# Requirements: Raise three limits
+
+## Purpose
+Document the new request limits.
+
+## Definition of Done
+- [ ] `docs/one.md`, `docs/two.md`, and `docs/three.md` say
+  "Requests per minute: 120"
+EOF
+  cat > .state/architecture_decisions.md <<'EOF'
+# Architecture: Raise three limits
+
+## File Targets
+| File Path | Action | Description |
+|-----------|--------|-------------|
+| docs/one.md | modify | New limit |
+| docs/two.md | modify | New limit |
+| docs/three.md | modify | New limit |
+
+## Test Strategy
+- Chosen: no testing
+- Rationale: docs only
+- Verification: read the file
+EOF
+  cat > .state/execution_plan.md <<'EOF'
+# Execution Plan: Raise three limits
+
+**Plan Status:** Approved
+
+## Phase Summary
+| Phase | Name | Status |
+|-------|------|--------|
+| 1     | Raise one | Pending |
+| 2     | Raise two | Pending |
+| 3     | Raise three | Pending |
+
+## Phase Details
+EOF
+  for n in one two three; do
+    i=$((i + 1))
+    sed -e "s/@N@/$i/g" -e "s/@F@/$n/g" >> .state/execution_plan.md <<'EOF'
+
+### Phase @N@: Raise @F@
+
+**Status:** Pending
+
+**Target Files:**
+- docs/@F@.md: modify
+
+**Changes:**
+- Change 60 to 120
+
+**Verification:**
+- [ ] Manual: read `docs/@F@.md` → says "Requests per minute: 120"
+
+**Definition of Done:**
+- [ ] The new limit is documented
+
+**Self-Audit Checklist:**
+- [ ] Only target files touched
+- [ ] Changes are minimum necessary
+
+**Completion Record:**
+_Filled after verification._
+- Implementation notes:
+- Self-audit evidence:
+- Deviations from plan:
+- Field notes:
+EOF
+  done
+}

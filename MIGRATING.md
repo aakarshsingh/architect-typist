@@ -56,7 +56,7 @@ On older versions, use two commands:
 ```
 
 Run `/reload-plugins` or start a new session. Type
-`/architect-typist:` and the 20 skills should be listed.
+`/architect-typist:` and the 21 skills should be listed.
 
 ## 4. Updates
 

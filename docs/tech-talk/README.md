@@ -332,6 +332,10 @@ The architect approves at every phase boundary. The agent cannot
 advance without explicit approval. Divergence detection makes drift
 visible, cheap, and fixable. Problems are caught when they're small.
 
+This demo runs `execute` by hand. On a longer plan, `drive` runs a
+range the architect approves up front, and stops whenever it needs a
+decision.
+
 ### 3. Phases bound the blast radius
 
 Each phase is independently verifiable. If something breaks, you lose

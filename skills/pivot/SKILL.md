@@ -206,4 +206,5 @@ Wait for explicit approval such as "approved", "looks good", or "go
 ahead". Feedback alone is not approval. Unsure → ask. On explicit
 approval, set `**Plan Status:** Approved`.
 
-STOP and recommend `execute` in a fresh session.
+STOP and recommend `execute` in a fresh session, or `drive` to run
+several phases in one go.

@@ -44,7 +44,7 @@ This workflow rests on four ideas.
 
 **You stay in control.** The agent is a capable typist, not a decision
 maker. You set the scope, choose the design, approve every plan and
-every phase, and make every commit. Nothing moves forward because the
+every phase, and own every commit. Nothing moves forward because the
 agent decided it should.
 
 **You drive with context, not prompts.** An agent is only as good as
@@ -68,7 +68,9 @@ unattended is the surest way to lose control. Work moves in small
 phases, each one verified and approved before the next begins. One
 phase per session keeps the context fresh and the diff small enough
 to actually read. If something goes wrong, you lose one phase, not a
-week.
+week. For a large plan you already trust, `drive` runs a range you
+approve up front. Each phase still gets a fresh agent, a second check,
+and its own commit, and the run stops the moment it needs you.
 
 ### Comprehension Debt
 
@@ -188,7 +190,7 @@ comes from the skill's `metadata.slot`. It rewrites the frontmatter
 agy plugin install /path/to/architect-typist
 ```
 
-- Installs all 20 skills globally under `~/.gemini/config/plugins/`
+- Installs all 21 skills globally under `~/.gemini/config/plugins/`
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
@@ -230,14 +232,14 @@ Then follow the pipeline. One skill at a time. One approval at a time.
 
 ## The Pipeline
 
-Twenty skills. Seven form the core pipeline. Ten are utilities you
+Twenty-one skills. Eight form the core pipeline. Ten are utilities you
 reach for when you need them. Three are experimental critical
 thinking skills.
 
 ```
 init  →  scope  →  design  →  plan  →  execute  →  ship
-                                   ↑
-                             pivot (escape hatch)
+                                   ↑         ↑
+                      pivot (escape hatch)   drive (runs a range of phases)
 ```
 
 Each pipeline skill reads from `.state/`, does its job, writes back
@@ -256,7 +258,7 @@ flowchart TD
     AUDIT -->|Yes| DONE{More\nPhases?}
     AUDIT -->|Divergence| PIVOT_Q{Architect\nDecision}
 
-    DONE -->|Yes: new session| EXEC
+    DONE -->|Yes: new session,<br/>or drive starts a fresh agent| EXEC
     DONE -->|No| SHIP[ship]
 
     PIVOT_Q -->|Adjust in-place| EXEC
@@ -279,6 +281,34 @@ flowchart TD
 | P5 | [execute](skills/execute/SKILL.md) | Build one phase, verify, self-audit | Code + updated plan |
 | P6 | [ship](skills/ship/SKILL.md) | Verify DoD, archive state, prepare commit | Archive + staged changes |
 | P7 | [pivot](skills/pivot/SKILL.md) | Replan when direction changes | Updated planning state |
+| P8 | [drive](skills/drive/SKILL.md) | Run a range of phases through `execute`, one fresh agent each | One commit and report per phase |
+
+### Running Several Phases
+
+`execute` builds one phase and waits. For a large plan, approve a
+range once and let `drive` work through it:
+
+```
+/architect-typist:drive phases 1 to 8
+```
+
+For each phase it starts a fresh agent on `execute`, reruns the checks
+itself, commits as `Phase N: <summary>`, posts a report, and starts
+the next one. It never pushes. It stops and asks you when:
+
+1. Something fails: a build, a check, a commit, or the agent itself.
+2. The work diverges from the plan.
+3. A design decision is needed.
+4. The 3-Strike Rule triggers.
+5. There is manual work or a check only you can do.
+
+It handles one kind of divergence itself: a small, obvious fix in a
+file missing from the phase's target list. It adds the file to the
+plan, and the report says so.
+
+A permission prompt from your tool, a usage limit, or a closed
+session can also interrupt a run. Run `drive` again and it continues
+from the plan. A half-finished phase is reported first.
 
 ### Utility Skills
 
@@ -369,6 +399,14 @@ sequenceDiagram
     T->>S: Update execution_plan.md
     T->>A: Staged files + completion report
 
+    opt drive (an approved range)
+        A->>T: Run phases 1 to N
+        loop Each phase, fresh agent
+            T->>T: execute + recheck + commit
+            T->>A: Phase report, or STOP and ask
+        end
+    end
+
     Note over A,S: ship
     T->>T: Verify DoD, run full suite
     T->>A: Diff summary + PR draft
@@ -405,7 +443,7 @@ never relies on conversation history.
 | `conventions.md` | `init` | All skills | Conventions and field notes |
 | `requirements.md` | `scope` | `design` through `ship` | Approved scope and DoD |
 | `architecture_decisions.md` | `design` | `plan` through `ship` | Approved technical design |
-| `execution_plan.md` | `plan` | `execute`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
+| `execution_plan.md` | `plan` | `execute`, `drive`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
 | `roadmap.md` | `roadmap` | `roadmap`, `orient` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | The same four | Learning journal and nudge opt-out |
 | `maintain/` | `maintain` | `maintain` | Maintenance campaign memory |
@@ -434,10 +472,11 @@ These aren't suggestions. They're embedded in the skills and enforced
 by the agent.
 
 **One phase at a time.** No parallel execution. The architect
-approves before the next phase starts.
+approves before the next phase starts, or approves a range up front
+for `drive`.
 
 **Approved plans only.** `plan` and `pivot` write plans as Draft.
-`execute` refuses to run until the architect approves.
+`execute` and `drive` refuse to run until the architect approves.
 
 **Evidence, not claims.** Self-audit items and Definition of Done
 items are ticked only with evidence: command output, a test, or
@@ -461,6 +500,10 @@ anything. A broken starting point is reported, not built on.
 current phase's status and record. Rewriting the plan to match the
 code counts as drift.
 
+**Commit per Phase.** Phase commits read `Phase N: <summary>`. `drive`
+commits each phase it has rechecked. `execute` commits only when you
+ask. Neither pushes on its own.
+
 **Targeted Staging.** Explicit file paths only. No `git add .`.
 
 **200-Line Conventions Cap.** The conventions file consolidates
@@ -476,11 +519,11 @@ rather than growing unbounded.
 | Stage files (explicit paths) | Autonomous |
 | Append to conventions | Autonomous (200-line cap) |
 | Update execution plan | Autonomous (status + audit) |
-| Commit / Push / Create PR | **Delegated** (only when asked) |
+| Commit / Push / Create PR | **Delegated** (only when asked. A `drive` range covers phase commits, never a push) |
 | Create or delete branches | **Delegated** (only when asked) |
 | Create GitHub issues | **Delegated** (`roadmap`, after approval) |
-| Touch files outside target list | **Prohibited** (triggers divergence) |
-| Advance to next phase | **Prohibited** (architect gates every phase) |
+| Touch files outside target list | **Prohibited** (triggers divergence. `drive` may add a small, obvious one and report it) |
+| Advance to next phase | **Prohibited** without approval (each phase, or a `drive` range up front) |
 | Self-correct a divergence | **Prohibited** (must stop and report) |
 | 4th fix attempt after 3-Strike | **Prohibited** (must stop and wait) |
 
@@ -524,6 +567,7 @@ Run these in order. Each one feeds the next.
 | `execute` | `/execute` | Builds next pending phase (one per session) |
 | `ship` | `/ship` | Verifies DoD, archives state, stages commit |
 | `pivot` | `/pivot because [reason]` | Replans when direction changes |
+| `drive` | `/drive phases [A] to [B]` | Runs a range through `execute`, with a check, commit, and report per phase |
 
 ### Utilities
 
@@ -561,7 +605,8 @@ With the plugin, commands carry the namespace:
 ### Habits
 
 - Follow the pipeline in order.
-- Run `/execute` repeatedly, one phase per session.
+- Run `/execute` repeatedly, one phase per session, or `/drive` for a
+  range you've already approved.
 - Use `/pivot` instead of silently changing direction.
 - Use `/orient` when returning to a repo with existing `.state/`.
 - Use `/fast` for small tasks that don't need full planning.
@@ -614,7 +659,7 @@ Where this workflow differs:
 
 - **Authority, not just artifacts.** Spec tools center the spec. This
   workflow centers who decides. Every gate is a human approval, and
-  the agent never commits.
+  the agent never commits unless you asked it to.
 - **Drift stops the work.** A
   [common critique of spec-driven tools](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
   is that agents ignore the spec anyway, which gives a false sense of
@@ -663,6 +708,12 @@ picture. Both are read-only.
 Yes. `.state/` is plain markdown. Start with Claude, continue with
 Cursor, finish with whatever. The files carry the state.
 
+**`execute` or `drive`?**
+`execute` when you want to look at each phase before the next one.
+`drive` when the plan is solid and long. For a hands-off run, give
+phases checks a command can prove, because a `Manual:` check pauses
+it.
+
 **Context window filled up?**
 New session, re-invoke `execute`. The files are the continuity
 mechanism.
@@ -689,7 +740,7 @@ assets/
   plugin.json          Claude Code plugin manifest, name and version
   marketplace.json     Lets the repo be added as a marketplace
 docs/
-  cheatsheet.md        Quick reference for all 20 skills
+  cheatsheet.md        Quick reference for all 21 skills
   critical-thinking.md Why and how the workflow challenges you
   tech-talk/           Full pipeline walkthrough with mocked outputs
 evals/                 Behavior tests for the skills, with a baseline
@@ -705,6 +756,7 @@ skills/                Each skill is <slug>/SKILL.md
   execute/             P5   build one phase
   ship/                P6   close the cycle
   pivot/               P7   replan when needed
+  drive/               P8   run a range of phases
 
   Utilities
   orient/              U1   get your bearings

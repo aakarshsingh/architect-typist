@@ -151,8 +151,10 @@ Wait for acknowledgment.
 
 Stage approved files with explicit paths. Draft a commit message
 that follows project conventions. Present staged files and the
-draft, then wait. Not a git repo → skip staging and present the
-final file list and summary.
+draft, then wait. Phases already committed → stage only what is
+left, such as a pruned `conventions.md`. Nothing left → say so
+instead of drafting a message. Not a git repo → skip staging and
+present the final file list and summary.
 
 ### Step 7: Report
 
@@ -168,7 +170,7 @@ Archive: .state/archive/<YYYY-MM-DD>-<feature-slug>/
 Conventions: [pruned from X to Y lines | unchanged]
 
 Suggested Commit Message
-[Draft. Architect edits before use.]
+[Draft. Architect edits before use. | None, already committed.]
 
 [Ready for commit. Waiting for architect instruction. | Blocked by: ...]
 ```

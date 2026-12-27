@@ -143,7 +143,10 @@ Determine:
 - Build systems, package managers, and exact runnable build commands
 - Test frameworks, coverage tools, and exact test commands
 - Linting, formatting tools, and exact quick-check commands
-- CI/CD configuration and commit message conventions
+- CI/CD configuration
+- Commit message style, only if tooling, history, or the architect
+  shows one. None shown → leave it out. A guess written here becomes
+  a rule that later skills follow.
 
 Run independent reads in parallel. Delegate broad scans to a subagent
 if your tool supports it. Skip files over 100KB, plus generated,
@@ -171,6 +174,9 @@ Write `.state/conventions.md`:
 ## Patterns & Idioms
 
 ## Tooling & Commands
+
+- Phase commits: `Phase N: <summary>`, whatever style other commits
+  use.
 
 ## Field Notes
 ```

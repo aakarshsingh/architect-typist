@@ -229,6 +229,11 @@ Stage the phase's target files with explicit paths, plus
 it. Commit as `Phase [N]: [summary]`, using the phase's own label,
 such as `Phase 1A:` for an amend phase. A hook fails → STOP.
 
+Keep this label even when `conventions.md` or the repo's history uses
+another commit style. The architect reads the history by phase. A
+later fix to a committed phase gets a new commit with the same label.
+Only the architect's own request changes the format.
+
 ### Step 6: Report and Continue
 
 - More phases in the range → start the next agent with Step 3, then

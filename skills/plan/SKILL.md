@@ -151,7 +151,8 @@ State of codebase before changes.
   → STOP, document the error, wait for architect. An expected failure,
   such as a new test before its code exists, doesn't count.
 - Commit only when the architect asks, or within an approved `drive`
-  range, as `Phase [N]: [summary]`. Stage with explicit paths.
+  range, as `Phase [N]: [summary]`, even when `conventions.md` uses
+  another commit style. Stage with explicit paths.
 
 ## Phase Summary
 | Phase | Name | Status |

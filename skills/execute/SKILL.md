@@ -76,7 +76,10 @@ The approved plan is the execution contract. Stop on divergence, the
 - No commit, push, PR, or branch operations. The architect owns
   every commit. Asked to commit the phase → use the message
   `Phase [N]: [summary]`, one commit per phase, so history reads
-  like the plan.
+  like the plan. Keep this label even when `conventions.md` or the
+  repo's history uses another commit style. A later fix to a
+  committed phase gets a new commit with the same label. Only the
+  architect's own request changes the format.
 - Stage target files with explicit paths. No `git add .` or `-A`.
 - Touch only the current phase's target files, plus
   `execution_plan.md`, `.state/conventions.md`, and

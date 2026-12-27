@@ -36,7 +36,9 @@
 - Test mode: upload .json file to skip AI API calls
 - No build, test, or lint commands. Verification is `npm start`
   plus manual checks.
-- Commits: imperative summary under 72 characters, no prefix
+- Commits: imperative summary under 72 characters
+- Phase commits: `Phase N: <summary>`, whatever style other commits
+  use.
 
 ## Field Notes
 None yet.

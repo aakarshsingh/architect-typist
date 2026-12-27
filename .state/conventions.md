@@ -151,7 +151,9 @@
   phase in the plan may change.
 - **Phase commits:** `Phase N: <summary>` in projects that use the
   workflow. `drive` commits after its own recheck. `execute` commits
-  only when asked. Neither pushes.
+  only when asked. Neither pushes. The label wins over the commit
+  style in a project's `conventions.md`: `init` once guessed "No
+  prefix scheme" there, and `drive` followed it for ten commits.
 - **Drive:** the architect approves a range up front. Its Small Fix
   Rule is the only exception to the target list.
 - **Reports between tool calls:** Claude Code condenses text written

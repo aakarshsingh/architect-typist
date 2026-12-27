@@ -500,9 +500,10 @@ anything. A broken starting point is reported, not built on.
 current phase's status and record. Rewriting the plan to match the
 code counts as drift.
 
-**Commit per Phase.** Phase commits read `Phase N: <summary>`. `drive`
-commits each phase it has rechecked. `execute` commits only when you
-ask. Neither pushes on its own.
+**Commit per Phase.** Phase commits read `Phase N: <summary>`, even in
+a project whose other commits use another style. `drive` commits each
+phase it has rechecked. `execute` commits only when you ask. Neither
+pushes on its own.
 
 **Targeted Staging.** Explicit file paths only. No `git add .`.
 

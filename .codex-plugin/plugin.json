@@ -23,6 +23,7 @@
       "Orient me in this workspace using .state/",
       "Scope a new feature and draft requirements"
     ],
+    "brandColor": "#3ABBF5",
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
   }

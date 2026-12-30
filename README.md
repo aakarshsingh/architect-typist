@@ -217,16 +217,20 @@ codex plugin add architect-typist@architect-typist
 
 **Antigravity, as a plugin:**
 ```bash
-agy plugin install /path/to/architect-typist
+agy plugin install https://github.com/aakarshsingh/architect-typist
 ```
 
 - Installs all 21 skills globally under `~/.gemini/config/plugins/`
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
-- To update, pull the clone and run `agy plugin install` on it
-  again. `agy` has no update command. Reinstalling replaces the
-  installed copy, and `agy plugin list` shows the new version.
+- To update, run the same install command again. `agy` has no update
+  command. Reinstalling replaces the installed copy, and
+  `agy plugin list` shows the new version.
+- To install from a local clone, pass its path instead of the URL.
+- Antigravity syncs only Marketplace plugins to remote agents on the
+  web. This plugin isn't in the Marketplace, so install it on each
+  machine.
 - `/plan` is a built-in Antigravity slash command. Invoke the plugin
   skill explicitly or ask for the `plan` skill by name to avoid
   ambiguity.

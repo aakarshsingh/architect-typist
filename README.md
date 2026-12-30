@@ -217,7 +217,7 @@ codex plugin add architect-typist@architect-typist
   The interactive CLI, the desktop app, and the other skills haven't
   been tested there yet.
 
-**Antigravity, as a plugin:**
+**Google Antigravity, as a plugin:**
 ```bash
 agy plugin install https://github.com/aakarshsingh/architect-typist
 ```
@@ -226,9 +226,9 @@ agy plugin install https://github.com/aakarshsingh/architect-typist
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
-- To update, run the same install command again. `agy` has no update
-  command. Reinstalling replaces the installed copy, and
-  `agy plugin list` shows the new version.
+- To update, close the Antigravity app, then run the same install
+  command again. `agy` has no update command. Reinstalling replaces
+  the installed copy, and `agy plugin list` shows the new version.
 - To install from a local clone, pass its path instead of the URL.
 - Antigravity syncs only Marketplace plugins to remote agents on the
   web. This plugin isn't in the Marketplace, so install it on each
@@ -249,7 +249,7 @@ or paste. `metadata.slot` is safe to ignore.
 |----------------------|---------------|
 | Claude Code plugin | `/architect-typist:scope` |
 | OpenAI Codex plugin | `$architect-typist:scope` |
-| Antigravity plugin | `/architect-typist:scope` |
+| Google Antigravity plugin | `/architect-typist:scope` |
 | Sync script | `/as-p2-scope`, or `$as-p2-scope` in Codex |
 
 The rest of these docs use the plain skill name, such as `scope`. Type
@@ -261,9 +261,9 @@ have its own command with that name:
 - **Claude Code:** `/init`, `/plan`, `/design`, `/review`, `/fast`,
   `/artifacts`, and `/ship` are all taken. Its `/ship` commits and
   pushes your work, which the `ship` skill here never does unasked.
-- **Codex:** `/init`, `/plan`, `/review`, and `/fast` are taken.
-- **Antigravity:** `/plan` is taken, and short names don't reach these
-  skills.
+- **OpenAI Codex:** `/init`, `/plan`, `/review`, and `/fast` are taken.
+- **Google Antigravity:** `/plan` is taken, and short names don't
+  reach these skills.
 
 ### 3. Initialize
 
@@ -735,9 +735,9 @@ Where this workflow differs:
   understanding. `explain` and `ask` rebuild it on demand, and
   `defend`, `challenge`, and `practice` make you produce it.
 - **No dependencies.** Plain markdown, any model, any agent.
-  Plugins exist for Claude Code, OpenAI Codex, and Antigravity, and a
-  sync script handles custom prefixes, but the skills work anywhere
-  you can load instructions.
+  Plugins exist for Claude Code, OpenAI Codex, and Google Antigravity,
+  and a sync script handles custom prefixes, but the skills work
+  anywhere you can load instructions.
 
 ---
 
@@ -793,11 +793,11 @@ local to each developer.
 README.md
 MIGRATING.md           Move from the sync script to the plugin
 .agents/plugins/
-  marketplace.json     Lets Codex add the repo as a marketplace
+  marketplace.json     Lets OpenAI Codex add the repo as a marketplace
 .antigravity-plugin/
-  plugin.json          Antigravity plugin manifest
+  plugin.json          Google Antigravity plugin manifest
 assets/
-  logo.png             Plugin icon for Antigravity and Codex
+  logo.png             Plugin icon for Google Antigravity and OpenAI Codex
 .claude-plugin/
   plugin.json          Claude Code plugin manifest, name and version
   marketplace.json     Lets the repo be added as a marketplace

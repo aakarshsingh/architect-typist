@@ -6,7 +6,7 @@ Quick reference for all 21 skills. Full docs in each skill file.
 |----------------------|---------------|
 | Claude Code plugin | `/architect-typist:scope` |
 | OpenAI Codex plugin | `$architect-typist:scope` |
-| Antigravity plugin | `/architect-typist:scope` |
+| Google Antigravity plugin | `/architect-typist:scope` |
 | Sync script | `/as-p2-scope`, or `$as-p2-scope` in Codex |
 
 Below uses plain names, such as `scope`. Always type the full form.

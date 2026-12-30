@@ -1,6 +1,6 @@
 # Architect-Typist Cheatsheet
 
-Quick reference for all 21 skills. Full docs in each skill file.
+Quick reference for all 22 skills. Full docs in each skill file.
 
 | How you installed it | What you type |
 |----------------------|---------------|
@@ -81,6 +81,7 @@ Use anytime, inside or outside the pipeline.
 | `maintain on [feedback]` | Existing skill needs improvement |
 | `explain [code, branch, or plan]` | Want a mental model, built up in small chunks |
 | `ask [question]` | Want answers about the repo, grounded in code |
+| `catalog [question]` | Don't remember where you left something, or what's open |
 
 ---
 
@@ -116,6 +117,26 @@ Both modes require architect approval of the in-chat plan before code is written
 
 ---
 
+## catalog: Finding Work Again
+
+| Say | What you get |
+|-----|--------------|
+| `catalog setup` | Choose which projects to include, once |
+| `catalog` | The latest entry from each project |
+| "Open items in [project]" | Open entries, checked against reality |
+| "Where was I with [topic]?" | What happened, the current state, and the source |
+| "Entry prompt for c1 e3" | The folder to open and a prompt to paste |
+| `catalog save` | The current item is recorded |
+| `catalog close` | Finished work is closed with proof, the rest stays open |
+| `catalog off` | Stops it for one project, or for all |
+
+Run the searches from `~/.architect-typist/catalog/`. Run `save` and
+`close` in the project. Skills also save entries by themselves in
+projects where it's on. It never restarts work, and never searches
+past sessions unless you ask.
+
+---
+
 ## .state/ Files
 
 | File | Written by | Purpose |
@@ -127,6 +148,7 @@ Both modes require architect approval of the in-chat plan before code is written
 | `resume.md` | pipeline, `roadmap`, `maintain` | Session handoff bookmark |
 | `roadmap.md` | `roadmap` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | Learning journal, nudge opt-out |
+| `catalog.md` | `catalog`, `init`, and the skills that do work | Dated entries for finding work later, optional |
 | `maintain/` | `maintain` | Maintenance campaign memory |
 | `archive/` | `ship` | Completed work history |
 
@@ -183,7 +205,8 @@ decides.
    for you with a fresh agent per phase.
 2. Closing mid-work? Ask the agent to pause. It writes `resume.md`,
    which points the next session to the right files.
-3. Run `orient` when returning to a repo after time away.
+3. Run `orient` when returning to a repo after time away. Not sure
+   which repo → `catalog`.
 4. Check context window usage before starting a large phase. If heavy,
    start fresh.
 5. One skill, one job. Planning skills can share a session, but
@@ -198,7 +221,8 @@ New to the workflow in this repo
   └─ init, once per repo
 
 Returning after time away
-  └─ orient
+  ├─ to this repo          → orient
+  └─ which repo was it?    → catalog
 
 New feature or non-trivial task
   └─ roadmap → how big?

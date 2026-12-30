@@ -92,8 +92,8 @@ Orient exceptions, because it only reads:
 Prefer sources in this order:
 
 1. `.state/resume.md`
-2. Other live `.state/` files, excluding `archive/` and closed
-   dated `maintain/` subfolders
+2. Other live `.state/` files, excluding `catalog.md`, `archive/`,
+   and closed dated `maintain/` subfolders
 3. Current branch and worktree state
 4. Canonical repo docs such as README.md
 5. Archive content, only if the architect asks
@@ -153,9 +153,9 @@ question, emit `Context Status: INIT-REQUIRED` and STOP.
 
 **`.state/` exists:**
 1. Read `resume.md` first if present.
-2. Read live `.state/` files except `archive/` and closed dated
-   `maintain/` subfolders. For `maintain/`, check only whether
-   `01-intake.md` exists in the root.
+2. Read live `.state/` files except `catalog.md`, `archive/`, and
+   closed dated `maintain/` subfolders. For `maintain/`, check only
+   whether `01-intake.md` exists in the root.
 3. `conventions.md` missing → inconsistent. Run `init`, or emit
    `Context Status: INIT-REQUIRED` and STOP if `init` cannot finish
    in this turn.
@@ -168,8 +168,9 @@ Identify the active situation:
   Report phase progress and `Plan Status`.
 - Utility work → `roadmap.md` with Status other than Published,
   Local, or Estimate, or an open `maintain/` campaign
-- Conventions only, ignoring `learning.md`, `archive/`, and closed
-  dated `maintain/<YYYY-MM-DD>-<slug>/` subfolders → clean workspace.
+- Conventions only, ignoring `learning.md`, `catalog.md`,
+  `archive/`, and closed dated `maintain/<YYYY-MM-DD>-<slug>/`
+  subfolders → clean workspace.
   Recommend `scope`, `fast`, or `roadmap`.
 
 ### Step 4: Nudge

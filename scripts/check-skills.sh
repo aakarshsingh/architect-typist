@@ -19,6 +19,7 @@ BEGIN {
   extra["Question Rule"] = " "
   extra["Resume Rule"] = " execute maintain "
   extra["Reference Format"] = " roadmap "
+  extra["Catalog Rule"] = " drive "
 }
 { sub(/\r$/, "") }
 FNR == 1 {

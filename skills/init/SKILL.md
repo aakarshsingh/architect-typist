@@ -37,6 +37,7 @@ None.
 
 - `.state/` directory with selective `.gitignore`
 - `.state/conventions.md`
+- `.state/catalog.md`, on or off, from the architect's answer
 - Optional `.state/resume.md` update when a handoff is needed
 
 ## Outcome Contract
@@ -118,7 +119,7 @@ Apply the Git Sync Rule.
 2. Read `conventions.md`. Missing → report inconsistent state, ask
    whether to rebuild `conventions.md` while keeping other live
    files intact, and on approval jump to Step 3. Ignore
-   `.state/archive/`, `learning.md`, and closed dated
+   `.state/archive/`, `learning.md`, `catalog.md`, and closed dated
    `maintain/<YYYY-MM-DD>-<slug>/` subfolders.
 3. Report live files and their implied position:
    - `execution_plan.md` → phase progress. Recommend `execute` or
@@ -129,8 +130,9 @@ Apply the Git Sync Rule.
      Estimate → roadmap in progress. Recommend `roadmap`.
    - `maintain/01-intake.md` present → open campaign. Recommend
      `maintain`. Dated subfolders are closed campaigns.
-   - `conventions.md` only, ignoring `learning.md`, `archive/`, and
-     closed dated `maintain/` subfolders → clean workspace.
+   - `conventions.md` only, ignoring `learning.md`, `catalog.md`,
+     `archive/`, and closed dated `maintain/` subfolders → clean
+     workspace.
      Recommend `scope`.
 4. Ask how to proceed. STOP.
 
@@ -187,4 +189,22 @@ on a fresh repo, which starts as "None yet."
 200-line cap. Near the limit → consolidate rather than append. Every
 skill loads this file, so its length is paid on every run.
 
-STOP and recommend `scope`, or `fast` for small tasks.
+### Step 6: Offer the Catalog
+
+`.state/catalog.md` exists → skip this step. Otherwise ask once:
+"Catalog this repo? Skills will save short entries as they work, and
+`catalog` can find them later from any folder." Then STOP.
+
+Write the answer, so nobody asks again. `id` is the one word from the
+folder name that people would say aloud, in lowercase. A no gets the
+same file with `catalog: off`:
+
+```text
+# Catalog: [folder name]
+
+catalog: on
+id: [short name]
+next: e1
+```
+
+Then recommend `scope`, or `fast` for small tasks.

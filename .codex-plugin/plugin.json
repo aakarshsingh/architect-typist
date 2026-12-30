@@ -1,7 +1,7 @@
 {
   "name": "architect-typist",
-  "version": "8.2.0",
-  "description": "You decide, the AI builds. A phased workflow of 21 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, and critical thinking utilities.",
+  "version": "8.3.0",
+  "description": "You decide, the AI builds. A phased workflow of 22 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, work catalog, and critical thinking utilities.",
   "author": {
     "name": "Aakarsh Singh"
   },
@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Architect-Typist",
     "shortDescription": "You decide. The AI builds.",
-    "longDescription": "A phased workflow of 21 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, and critical thinking utilities. State lives in plain files under .state/, and you approve every step.",
+    "longDescription": "A phased workflow of 22 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, work catalog, and critical thinking utilities. State lives in plain files under .state/, and you approve every step.",
     "developerName": "Aakarsh Singh",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],

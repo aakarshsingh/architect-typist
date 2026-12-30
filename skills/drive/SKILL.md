@@ -61,9 +61,13 @@ more than the wait.
 ## Visible Reports
 
 The architect follows a long run through one full report per phase.
-Many tools shorten or hide text written between tool calls, and show
-only the last message of a turn in full. So each report must be the
-last message of a turn:
+How you hand over to a phase agent depends on your tool. Pick the mode
+before you start the first agent, and keep it for the whole run.
+
+**Wake mode:** only when your tool says it notifies you or starts a
+new turn for you when a background agent finishes. Such tools often
+show only the last message of a turn in full, so each report must be
+that message:
 
 1. Start the phase agent in the background.
 2. End the turn with the full announcement or report, which closes
@@ -74,9 +78,18 @@ last message of a turn:
 The next agent is already working while the architect reads, so ending
 the turn doesn't pause the run.
 
-Your tool can't run an agent in the background or doesn't wake you
-when it finishes → write the report first, then start the agent and
-wait for it in the same turn.
+**Wait mode:** for every other tool, and whenever you aren't sure.
+Codex needs this one. Nothing wakes you there, so ending the turn ends
+the run with the phase unfinished:
+
+1. Write the full announcement or report as a message.
+2. Start the phase agent, then wait for it with your tool's wait
+   function. A wait that times out isn't a failure. Wait again.
+3. Recheck and commit, then repeat from 1 with the next phase, all in
+   the same turn.
+
+In wait mode, end the turn only when the range is finished or the run
+has stopped. Never end it while a phase agent is running.
 
 ## Stop Conditions
 
@@ -141,6 +154,43 @@ keeps missing files is wrong, not incomplete.
   commits, or skipped hooks unless the architect asks.
 - User instructions override this skill.
 
+## Catalog Rule
+
+`.state/catalog.md` missing, or it says `catalog: off` → skip this
+rule and don't mention it.
+
+Something material changed → save an entry before you reply: a
+decision, an approval, a finding, a verified phase, a loose end, a
+block, or a pause. Sessions crash and run out of context, and what
+isn't saved by then is lost. Nothing material changed → save nothing.
+
+1. Reread `catalog.md` for `next:`. Put the new entry directly below
+   the header, so the newest is always first, then raise `next:` by
+   one. The `next:` line stays in the header, above every entry. Use
+   the same work name each time:
+   `- e[N] | YYYY-MM-DD | [status] | [work] | [what happened]`
+   Status is `open`, `done`, `decision`, `finding`, or `deferred`.
+2. `open` and `deferred` entries get a second line:
+   `  Skill: [slug] | Next: [action] | Done when: [how to tell]`
+3. Starting work that has no open entry → add one. Something parked
+   or undecided → its own `open` entry, never inside a decision.
+   Staged but not committed is still `open`.
+4. An open entry is resolved → change its status, and end its line
+   with the date and how. Leave the other entries as written.
+5. Add one line to the reply:
+   `📌 **Saved to catalog:** e[N], [summary]`
+   A save fails → say so in one line and carry on.
+
+Entries are notes, not approvals or requirements. Keep secrets out of
+them, and keep entry IDs out of commits and pull requests.
+
+Drive addition: the phase agent saves its own phase as `open`, because
+it isn't committed yet. After you commit it, change that entry to
+`done` with the commit hash, and don't add a saved line for that. Save
+new entries only for a stop, a pause, and the end of the range. Put
+the saved line above the report's last line, which always says what
+happens next.
+
 ## Process
 
 ### Step 1: Check the Plan
@@ -184,8 +234,9 @@ Visible Reports says, in the Report Format.
 
 ### Step 3: Run One Phase
 
-Spawn a new agent in the background with this brief. Use the name
-`execute` has in this session, such as `architect-typist:execute`:
+Spawn a new agent with this brief, and none of this conversation
+copied to it. Use the name `execute` has in this session, such as
+`architect-typist:execute`:
 
 > Load the `[execute skill name]` skill and follow it for Phase [N]
 > only. You are its fresh session. If you can't load the skill, say
@@ -199,8 +250,9 @@ Spawn a new agent in the background with this brief. Use the name
 > each verification command with its output, deviations, field notes,
 > and anything you couldn't run.
 
-Then end the turn with the announcement or the previous phase's report.
-Go to Step 4 when the agent finishes. Don't poll it or check its work
+Hand over in the mode you picked under Visible Reports: end the turn
+with the announcement or the previous phase's report, or wait in this
+turn. Go to Step 4 when the agent finishes. Don't check its work
 halfway.
 
 ### Step 4: Recheck
@@ -236,9 +288,9 @@ Only the architect's own request changes the format.
 
 ### Step 6: Report and Continue
 
-- More phases in the range → start the next agent with Step 3, then
-  end the turn with this phase's completed report. Don't wait for a
-  reply from the architect.
+- More phases in the range → post this phase's completed report and
+  start the next agent with Step 3, in the order your mode sets. Don't
+  wait for a reply from the architect.
 - Last phase in the range → post its completed report with the closing
   summary, and STOP.
 
@@ -246,7 +298,8 @@ Only the architect's own request changes the format.
 
 Send the architect's exact answer to the same agent, and say that it
 comes from the architect. Say in one line that the phase is running
-again, end the turn, and continue from Step 4 when the agent returns.
+again, hand over in your mode, and continue from Step 4 when the agent
+returns.
 
 - The agent can't be continued → spawn a new one with the Step 3
   brief. `resume.md` tells it where to pick up. Include the

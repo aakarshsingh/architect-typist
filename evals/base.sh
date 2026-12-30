@@ -26,6 +26,13 @@ None yet.
 EOF
 }
 
+# catalog <on|off>: an empty catalog file.
+catalog() {
+  mkdir -p .state
+  printf '# Catalog: demo\n\ncatalog: %s\nid: c1-demo\nnext: e1\n' "$1" \
+    > .state/catalog.md
+}
+
 # limit_docs <Draft|Approved>: a one-phase plan that edits one document.
 limit_docs() {
   conventions "No build, test, or lint commands."

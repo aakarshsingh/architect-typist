@@ -8,10 +8,10 @@
 - Standalone, docs-only repo. Markdown plus bash scripts. The
   repo root is a plugin for Claude Code, OpenAI Codex, and
   Antigravity, and is its own marketplace for the first two.
-- `skills/<slug>/SKILL.md`: 21 skills, the source of truth.
+- `skills/<slug>/SKILL.md`: 22 skills, the source of truth.
   - Pipeline: init, scope, design, plan, execute, ship, pivot, drive.
   - Utilities: orient, fast, review, roadmap, triage, artifacts,
-    forge, maintain, explain, ask.
+    forge, maintain, explain, ask, catalog.
   - Critical thinking, experimental: challenge, defend, practice.
 - `.antigravity-plugin/`: `plugin.json` is the native Antigravity
   plugin manifest, with display metadata and suggested prompts.
@@ -75,6 +75,9 @@
     limits, by architect decision.
   - `## Hard Rules`: every skill. Last line: "User instructions
     override this skill."
+  - `## Catalog Rule`: scope, design, plan, execute, drive, pivot,
+    ship, fast, triage, review, roadmap, maintain. drive adds a
+    labeled paragraph.
   - `## Reference Format`: ask, challenge, defend, explain, practice,
     review, roadmap, ship, triage. roadmap adds a labeled exception
     for GitHub issue bodies.
@@ -117,7 +120,7 @@
   `claude --plugin-dir .` to load it for one session. For
   Antigravity, run `agy plugin validate --strict .`. Codex has no
   validator: with `CODEX_HOME` set to an empty folder, add this clone
-  as a marketplace, install, and look for 21 skills in
+  as a marketplace, install, and look for 22 skills in
   `codex debug prompt-input hi`. No sign-in needed.
 - Releases: bump `version` in `.claude-plugin/plugin.json`,
   `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`.
@@ -157,6 +160,11 @@
   commits and pushes.
 - **Future release, aliases:** `/atfast`-style shortcuts for the seven
   names Claude Code takes. Details in the v8.2 run log.
+- **Catalog:** `.state/catalog.md` is an index, never approval. No
+  file means no saving. Entries are saved before the reply, so a crash
+  loses little. Never name entry IDs in commits or PRs.
+- **Agent waits:** Codex doesn't wake the main agent when a phase agent
+  finishes. `drive` picks wake or wait mode before it starts.
 - **Slot u4:** reused by `roadmap` after `estimate` merged into it.
 - **Plan Status:** `plan` and `pivot` write Draft. `execute` refuses
   anything not Approved.

@@ -209,20 +209,17 @@ codex plugin add architect-typist@architect-typist
 - Prefer slot-prefixed names, such as `$as-p2-scope`? Run
   `scripts/sync-skills.sh ~/.agents/skills` from a clone of this repo
   instead of installing the plugin.
-- For `drive`, add "Wait for each agent in the same turn" to your
-  message. Without it, our `codex exec` run ended right after it
-  started Phase 1.
 - Tested on Codex CLI 0.180.0 on Windows with `codex exec`: install,
-  update, `init`, and a two-phase `drive` with real tests and commits.
-  The interactive CLI, the desktop app, and the other skills haven't
-  been tested there yet.
+  update, `init`, a `scope` that saves to the catalog, and a two-phase
+  `drive` with real tests and commits. The interactive CLI, the
+  desktop app, and the other skills haven't been tested there yet.
 
 **Google Antigravity, as a plugin:**
 ```bash
 agy plugin install https://github.com/aakarshsingh/architect-typist
 ```
 
-- Installs all 21 skills globally under `~/.gemini/config/plugins/`
+- Installs all 22 skills globally under `~/.gemini/config/plugins/`
   from `.antigravity-plugin/plugin.json`.
 - Manage or toggle the bundle from the Plugins page in Antigravity,
   or check it with `agy plugin list`.
@@ -293,8 +290,8 @@ For a one-line fix, skip all of that and use `fast`.
 
 ## The Pipeline
 
-Twenty-one skills. Eight form the core pipeline. Ten are utilities you
-reach for when you need them. Three are experimental critical
+Twenty-two skills. Eight form the core pipeline. Eleven are utilities
+you reach for when you need them. Three are experimental critical
 thinking skills.
 
 ```
@@ -387,6 +384,43 @@ Use these anytime, inside or outside the pipeline.
 | [maintain](skills/maintain/SKILL.md) | Run structured maintenance on existing skills |
 | [explain](skills/explain/SKILL.md) | Mental model of code, completed work, or a plan, built in small chunks |
 | [ask](skills/ask/SKILL.md) | Conversational repo Q&A, answered from the code |
+| [catalog](skills/catalog/SKILL.md) | Find where you left off across all your projects, and get a prompt to continue |
+
+### Finding Your Work Again
+
+Sessions crash, fill up, and get forgotten, often before anything is
+written to the main `.state/` files. `catalog` keeps a short, dated
+record of what was decided, what's still open, and what comes next, so
+you can ask "where was I with the login work?" weeks later.
+
+1. **Set it up once.** Run `catalog setup`. It lists the projects that
+   have a `.state/` folder and asks which ones to include. It opens
+   none of their files before you say "go".
+2. **Work as usual.** The planning, building, review, and triage
+   skills save an entry when something changes: a decision, a verified
+   phase, a finding, or a loose end.
+3. **Ask from anywhere.** Start your agent in
+   `~/.architect-typist/catalog/` and ask for an overview, your open
+   items, or a topic.
+4. **Pick one.** You get the folder to open and a prompt to paste.
+   `catalog` never restarts work itself.
+
+An entry has an ID, such as `c1-shop-e3`: workspace 1, called `shop`,
+entry 3. "c1 e3" is enough when you ask.
+
+- `catalog save` records the current item from any session.
+- `catalog close` closes what's finished and shows the proof.
+  Unfinished work stays open, with what's left.
+- `catalog off` stops it for one project or for all of them.
+
+**It's opt-in and local.** A project without `.state/catalog.md` is
+never recorded. A project that's off isn't read or searched. Past
+session logs are searched only when you ask. An entry is a pointer,
+not an approval: the files in `.state/` stay the source of truth.
+
+It's still an agent following instructions, so a save can be missed.
+In a 20-turn test session on Claude Sonnet 5.6, it saved on all 12
+turns that needed it and on none of the other 8.
 
 ### Critical Thinking Skills
 
@@ -507,6 +541,7 @@ never relies on conversation history.
 | `execution_plan.md` | `plan`, `execute`, `pivot`, `drive` | `execute`, `drive`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
 | `roadmap.md` | `roadmap` | `roadmap`, `orient` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | The same four | Learning journal and nudge opt-out |
+| `catalog.md` | `catalog`, `init`, and the skills that do work | `catalog` | Dated entries for finding work later. Optional |
 | `maintain/` | `maintain` | `maintain` | Maintenance campaign memory |
 | `archive/` | `ship` | Human reference | Completed work history |
 
@@ -650,6 +685,9 @@ Use anytime.
 | `maintain on [feedback]` | Runs maintenance on existing skills |
 | `explain [code, branch, or plan]` | Explains in small illustrated chunks, read-only |
 | `ask [question]` | Answers repo questions from the code, read-only |
+| `catalog [question]` | Finds work across your projects, and returns a prompt to continue it |
+| `catalog save` or `catalog close` | Records the current item, or closes it with proof |
+| `catalog setup`, `on`, or `off` | Chooses which projects are included |
 
 ### Critical Thinking
 
@@ -669,6 +707,7 @@ the skill where you are. Leave it out and it infers, then confirms.
   range you've already approved.
 - Use `pivot` instead of silently changing direction.
 - Use `orient` when returning to a repo with existing `.state/`.
+- Use `catalog` when you don't remember which repo, or what was left.
 - Use `fast` for small tasks that don't need full planning.
 - Use `roadmap` when unsure whether a task is trivial or large.
 - Use `ask` or `explain` to understand code without starting work.
@@ -764,6 +803,10 @@ publishing via `gh`. Each issue then enters the pipeline on its own.
 through a whole area, change, or plan, building up to the big
 picture. Both are read-only.
 
+**`orient` or `catalog`?**
+`orient` explains the repo you're in. `catalog` finds the work,
+whichever repo it's in, and gives you the prompt to continue it.
+
 **Can I use multiple AI tools?**
 Yes. `.state/` is plain markdown. Start with Claude, continue with
 Cursor, finish with whatever. The files carry the state.
@@ -804,7 +847,7 @@ assets/
 .codex-plugin/
   plugin.json          OpenAI Codex plugin manifest
 docs/
-  cheatsheet.md        Quick reference for all 21 skills
+  cheatsheet.md        Quick reference for all 22 skills
   critical-thinking.md Why and how the workflow challenges you
   tech-talk/           Full pipeline walkthrough with mocked outputs
 evals/                 Behavior tests for the skills, with a baseline
@@ -833,6 +876,7 @@ skills/                Each skill is <slug>/SKILL.md
   maintain/            U8   improve existing skills
   explain/             U9   chunked explanations
   ask/                 U10  repo Q&A
+  catalog/             U14  find work across projects
 
   Critical thinking, experimental
   challenge/           U11  pressure-test the architecture

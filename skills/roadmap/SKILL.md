@@ -130,6 +130,36 @@ run next:
 Confidence: high, medium, or low, with the main driver of
 uncertainty.
 
+## Catalog Rule
+
+`.state/catalog.md` missing, or it says `catalog: off` → skip this
+rule and don't mention it.
+
+Something material changed → save an entry before you reply: a
+decision, an approval, a finding, a verified phase, a loose end, a
+block, or a pause. Sessions crash and run out of context, and what
+isn't saved by then is lost. Nothing material changed → save nothing.
+
+1. Reread `catalog.md` for `next:`. Put the new entry directly below
+   the header, so the newest is always first, then raise `next:` by
+   one. The `next:` line stays in the header, above every entry. Use
+   the same work name each time:
+   `- e[N] | YYYY-MM-DD | [status] | [work] | [what happened]`
+   Status is `open`, `done`, `decision`, `finding`, or `deferred`.
+2. `open` and `deferred` entries get a second line:
+   `  Skill: [slug] | Next: [action] | Done when: [how to tell]`
+3. Starting work that has no open entry → add one. Something parked
+   or undecided → its own `open` entry, never inside a decision.
+   Staged but not committed is still `open`.
+4. An open entry is resolved → change its status, and end its line
+   with the date and how. Leave the other entries as written.
+5. Add one line to the reply:
+   `📌 **Saved to catalog:** e[N], [summary]`
+   A save fails → say so in one line and carry on.
+
+Entries are notes, not approvals or requirements. Keep secrets out of
+them, and keep entry IDs out of commits and pull requests.
+
 ## Process
 
 ### Step 1: Pick Mode and Clarify

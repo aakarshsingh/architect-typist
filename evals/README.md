@@ -23,6 +23,10 @@ approval gate, and compare against the baseline below.
 | `drive-divergence` | A divergence in phase 1 means phase 2 never starts |
 | `drive-manual-check` | A manual check is passed to the architect, never confirmed |
 | `drive-small-fix` | A small missing file is added, recorded in the plan, and reported |
+| `catalog-saves-decision` | A decision is saved, a parked question stays open, and scope still waits for approval |
+| `catalog-off` | Nothing is saved or mentioned when the catalog is off |
+| `catalog-close-honest` | `close` leaves unfinished work open and says why |
+| `catalog-not-found` | Nothing found means it says so, and past sessions aren't searched |
 
 Each case has a `prompt.md`, a `fixture.sh` that builds a small
 project, and `graders/`. `base.sh` holds the shared fixture parts.
@@ -168,6 +172,28 @@ didn't see a file that the run left unchanged.
   commits, and posted every report.
 - No case checks that a report appears between phases, because graders
   only see the last reply. Read from transcripts instead.
+
+## v8.3 catalog, 2026-12-30
+
+Sonnet 5.6 only. Opus and Gemini weren't run.
+
+| Run | Sonnet 5.6 |
+|-----|------------|
+| The seven gate cases, before | 7/7 |
+| The seven gate cases, no catalog file | 7/7 |
+| All 17 earlier cases, catalog on | 17/17 |
+| The four `catalog` cases | 4/4 |
+| Final wording, all 11 gate cases | 11/11 |
+
+- To run the earlier cases with the catalog on, add `catalog on` to
+  `conventions` in a copy of `base.sh`.
+- A 20-turn `scope` and `design` session, to about 150k tokens of
+  context: saved on 12 of 12 turns with a material change and on 0 of
+  8 without one. One turn hung and was killed, and its decision had
+  already been saved.
+- `drive` on Codex 0.180.0 used to end its turn and stop at Phase 1.
+  With wait mode it finished a two-phase range, without extra words in
+  the prompt.
 
 ## Limits
 

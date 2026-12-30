@@ -154,7 +154,7 @@ That works in Claude Code 2.1.275 or later. On older versions:
 - The short form, such as `/scope`, works unless another command
   already has that name. `/init` and `/review` are Claude Code
   built-ins, so use the full form for those.
-- Descriptions start with the slot, `P1` to `P7` for the pipeline
+- Descriptions start with the slot, `P1` to `P8` for the pipeline
   and `U1` and up for utilities, so the `/` menu shows the order.
 - Auto-update is off by default for third-party marketplaces. Turn
   it on under `/plugin`, then Marketplaces, or run
@@ -184,6 +184,36 @@ comes from the skill's `metadata.slot`. It rewrites the frontmatter
 - Windows: run it from Git Bash or WSL.
 - Use the plugin or the script, not both. Both load, so every skill
   would show up twice.
+
+**OpenAI Codex, as a plugin:**
+```bash
+codex plugin marketplace add aakarshsingh/architect-typist
+codex plugin add architect-typist@architect-typist
+```
+
+- Start a new session afterwards. `codex plugin list` should show the
+  plugin as installed and enabled.
+- Skills start with `$`, not `/`: `$architect-typist:scope`. Type `$`
+  or run `/skills` to pick one from a list.
+- `/init`, `/plan`, `/review`, and `/fast` are Codex built-ins and
+  don't run these skills. Use the `$` form.
+- Name the skill you want. By default Codex shows the model skill
+  names without their descriptions, so it's less likely to pick the
+  right one by itself. To include descriptions, add this to
+  `~/.codex/config.toml`:
+  ```toml
+  [features]
+  omit_skill_descriptions = false
+  ```
+- To update, run
+  `codex plugin marketplace upgrade architect-typist`. It refreshes
+  the installed plugin too.
+- Prefer slot-prefixed names, such as `$as-p2-scope`? Run
+  `scripts/sync-skills.sh ~/.agents/skills` instead of installing the
+  plugin.
+- Installing, updating, and skill discovery were checked on Codex CLI
+  0.180.0. Full runs, including `drive`, haven't been tested on Codex
+  yet.
 
 **Antigravity, as a plugin:**
 ```bash
@@ -217,8 +247,9 @@ or paste. `metadata.slot` is safe to ignore.
 ```
 
 The agent scans your repo, asks questions, and writes
-`.state/conventions.md`. Plain `/init` in Claude Code runs the
-built-in CLAUDE.md generator, not this skill.
+`.state/conventions.md`. In Codex, type `$architect-typist:init`.
+Plain `/init` runs a built-in in both tools, which writes `CLAUDE.md`
+or `AGENTS.md` instead.
 
 ### 3. Build something
 
@@ -601,7 +632,7 @@ the skill where you are. Leave it out and it infers, then confirms.
 With the plugin, commands carry the namespace:
 `/architect-typist:init`, `/architect-typist:roadmap`. With
 `scripts/sync-skills.sh`, they carry the slot prefix: `/as-p1-init`,
-`/as-u4-roadmap`.
+`/as-u4-roadmap`. In Codex, replace the leading `/` with `$`.
 
 ### Habits
 
@@ -676,9 +707,9 @@ Where this workflow differs:
   understanding. `explain` and `ask` rebuild it on demand, and
   `defend`, `challenge`, and `practice` make you produce it.
 - **Nothing to install.** Plain markdown, any model, any agent.
-  Plugins exist for Claude Code and Antigravity, and a sync script
-  handles custom prefixes, but the skills work anywhere you can load
-  instructions.
+  Plugins exist for Claude Code, OpenAI Codex, and Antigravity, and a
+  sync script handles custom prefixes, but the skills work anywhere
+  you can load instructions.
 
 ---
 
@@ -733,13 +764,17 @@ local to each developer.
 ```
 README.md
 MIGRATING.md           Move from the sync script to the plugin
+.agents/plugins/
+  marketplace.json     Lets Codex add the repo as a marketplace
 .antigravity-plugin/
   plugin.json          Antigravity plugin manifest
 assets/
-  logo.png             Plugin icon for Antigravity
+  logo.png             Plugin icon for Antigravity and Codex
 .claude-plugin/
   plugin.json          Claude Code plugin manifest, name and version
   marketplace.json     Lets the repo be added as a marketplace
+.codex-plugin/
+  plugin.json          OpenAI Codex plugin manifest
 docs/
   cheatsheet.md        Quick reference for all 21 skills
   critical-thinking.md Why and how the workflow challenges you

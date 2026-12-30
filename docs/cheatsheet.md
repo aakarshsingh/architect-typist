@@ -3,9 +3,10 @@
 Quick reference for all 21 skills. Full docs in each skill file.
 With the plugin, commands are `/architect-typist:init`,
 `/architect-typist:roadmap`. With `scripts/sync-skills.sh`, they are
-`/as-p1-init`, `/as-u4-roadmap`. Built-in collisions: `/init` and
-`/review` in Claude Code, `/plan` in Antigravity. Below uses bare
-names.
+`/as-p1-init`, `/as-u4-roadmap`. In OpenAI Codex, use `$` instead of
+`/`, as in `$architect-typist:init`. Built-in collisions: `/init` and
+`/review` in Claude Code, `/plan` in Antigravity, and `/init`,
+`/plan`, `/review`, and `/fast` in Codex. Below uses bare names.
 
 ---
 

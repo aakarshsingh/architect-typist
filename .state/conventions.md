@@ -6,8 +6,8 @@
 ## Project Topography
 
 - Standalone, docs-only repo. Markdown plus bash scripts. The
-  repo root is a plugin for both Claude Code and Antigravity, and
-  acts as its own Claude Code marketplace.
+  repo root is a plugin for Claude Code, OpenAI Codex, and
+  Antigravity, and is its own marketplace for the first two.
 - `skills/<slug>/SKILL.md`: 21 skills, the source of truth.
   - Pipeline: init, scope, design, plan, execute, ship, pivot, drive.
   - Utilities: orient, fast, review, roadmap, triage, artifacts,
@@ -18,6 +18,9 @@
 - `.claude-plugin/`: `plugin.json` names the plugin
   `architect-typist` and holds the version. `marketplace.json` lists
   it with `"source": "./"`.
+- `.codex-plugin/plugin.json`: Codex manifest, with display metadata.
+  `.agents/plugins/marketplace.json` lists it for Codex, which would
+  otherwise fall back to the `.claude-plugin/` files.
 - `MIGRATING.md`: moving from the sync script to the plugin.
 - `scripts/sync-skills.sh`: installs skills under custom names, the
   owner's route. Kept LF by `.gitattributes`, since CRLF breaks bash.
@@ -44,7 +47,8 @@
   is `pN` for pipeline or `uN` for utility, the next free number.
 - `description` starts with the slot in capitals, such as `U4: `, and
   is double-quoted. Unquoted, the colon is invalid YAML.
-- Plugin command: `/architect-typist:<slug>`. Sync-installed name:
+- Plugin command: `/architect-typist:<slug>`, or `$` instead of `/` in
+  Codex. Sync-installed name:
   `as-<slot>-<slug>`, such as `as-u4-roadmap`.
 - Heading: `# Skill: <slug>`.
 - Tech-talk files: `NN-<kebab-topic>.md`, zero-padded. Pipeline
@@ -111,10 +115,13 @@
   `scripts/sync-skills.sh "$(mktemp -d)"`.
 - Plugin check: `claude plugin validate .`, then
   `claude --plugin-dir .` to load it for one session. For
-  Antigravity, run `agy plugin validate --strict .`.
-- Releases: bump `version` in both `.claude-plugin/plugin.json` and
-  `.antigravity-plugin/plugin.json`. Plugin users get no update until
-  it changes.
+  Antigravity, run `agy plugin validate --strict .`. Codex has no
+  validator: with `CODEX_HOME` set to an empty folder, add this clone
+  as a marketplace, install, and look for 21 skills in
+  `codex debug prompt-input hi`. No sign-in needed.
+- Releases: bump `version` in `.claude-plugin/plugin.json`,
+  `.codex-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`.
+  Claude Code users get no update until it changes.
 - Em-dash check for docs: `grep -n "—" README.md docs/*.md`
 - Standards source: commit 977e2d7 added the writing rules.
 - Commits: `vN - <summary>` for releases, `chore: <summary>` for
@@ -144,6 +151,12 @@
   explain, and ask. Update it when a skill's output format changes.
 - **Verification:** commands or concrete manual checks, each with an
   expected outcome. Manual checks cover "no testing" projects.
+- **Command names in docs:** plain names, such as `ship`, in tables and
+  prose. The README and cheatsheet each hold one table with the form
+  per tool. Never print `/ship` as ours: Claude Code's own `/ship`
+  commits and pushes.
+- **Future release, aliases:** `/atfast`-style shortcuts for the seven
+  names Claude Code takes. Details in the v8.2 run log.
 - **Slot u4:** reused by `roadmap` after `estimate` merged into it.
 - **Plan Status:** `plan` and `pivot` write Draft. `execute` refuses
   anything not Approved.

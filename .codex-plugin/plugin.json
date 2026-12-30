@@ -1,0 +1,30 @@
+{
+  "name": "architect-typist",
+  "version": "8.2.0",
+  "description": "You decide, the AI builds. A phased workflow of 21 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, and critical thinking utilities.",
+  "author": {
+    "name": "Aakarsh Singh"
+  },
+  "homepage": "https://github.com/aakarshsingh/architect-typist",
+  "repository": "https://github.com/aakarshsingh/architect-typist",
+  "license": "MIT",
+  "keywords": ["workflow", "planning", "code-review", "agentic-coding"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Architect-Typist",
+    "shortDescription": "You decide. The AI builds.",
+    "longDescription": "A phased workflow of 21 skills: a scope, design, plan, execute, ship pipeline plus review, triage, explain, and critical thinking utilities. State lives in plain files under .state/, and you approve every step.",
+    "developerName": "Aakarsh Singh",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/aakarshsingh/architect-typist",
+    "defaultPrompt": [
+      "Initialize this repository with the Architect-Typist workflow",
+      "Orient me in this workspace using .state/",
+      "Scope a new feature and draft requirements"
+    ],
+    "brandColor": "#3ABBF5",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

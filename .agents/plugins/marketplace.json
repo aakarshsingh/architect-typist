@@ -1,0 +1,20 @@
+{
+  "name": "architect-typist",
+  "interface": {
+    "displayName": "Architect-Typist"
+  },
+  "plugins": [
+    {
+      "name": "architect-typist",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

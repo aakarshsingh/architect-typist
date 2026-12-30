@@ -219,7 +219,8 @@ With the plugin installed:
 ```
 
 With `scripts/sync-skills.sh`, the commands are `/as-u11-challenge`,
-`/as-u12-defend`, and `/as-u13-practice`.
+`/as-u12-defend`, and `/as-u13-practice`. In OpenAI Codex, use `$`
+instead of `/`, as in `$architect-typist:challenge`.
 
 Everything after the command is optional. `stage` says where you are
 in the workflow and `work` names what you're working on. Leave them

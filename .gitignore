@@ -3,3 +3,4 @@
 !.state/maintain/
 !.state/maintain/**
 evals/results/
+.claude/settings.local.json

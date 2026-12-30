@@ -1,12 +1,19 @@
 # Architect-Typist Cheatsheet
 
 Quick reference for all 21 skills. Full docs in each skill file.
-With the plugin, commands are `/architect-typist:init`,
-`/architect-typist:roadmap`. With `scripts/sync-skills.sh`, they are
-`/as-p1-init`, `/as-u4-roadmap`. In OpenAI Codex, use `$` instead of
-`/`, as in `$architect-typist:init`. Built-in collisions: `/init` and
-`/review` in Claude Code, `/plan` in Antigravity, and `/init`,
-`/plan`, `/review`, and `/fast` in Codex. Below uses bare names.
+
+| How you installed it | What you type |
+|----------------------|---------------|
+| Claude Code plugin | `/architect-typist:scope` |
+| OpenAI Codex plugin | `$architect-typist:scope` |
+| Antigravity plugin | `/architect-typist:scope` |
+| Sync script | `/as-p2-scope`, or `$as-p2-scope` in Codex |
+
+Below uses plain names, such as `scope`. Always type the full form.
+Short ones can run your tool's own command instead: `/init`, `/plan`,
+`/design`, `/review`, `/fast`, `/artifacts`, and `/ship` in Claude
+Code, `/init`, `/plan`, `/review`, and `/fast` in Codex, and `/plan` in
+Antigravity. Claude Code's `/ship` commits and pushes.
 
 ---
 
@@ -22,27 +29,27 @@ Run these in order. Each feeds the next. Each waits for architect
 approval before the next starts.
 
 ```
-/init → /scope → /design → /plan → /execute → /ship
-                                        ↑
-                                    /pivot (when needed)
-                                    /drive (runs /execute over a range)
+init → scope → design → plan → execute → ship
+                                  ↑
+                               pivot (when needed)
+                               drive (runs execute over a range)
 ```
 
-| Skill | Invoke | Input | Output |
-|-------|--------|-------|--------|
-| `init` | `/init` | none | `.state/conventions.md` |
-| `scope` | `/scope for: [task]` | idea | `.state/requirements.md` |
-| `design` | `/design` | requirements | `.state/architecture_decisions.md` |
-| `plan` | `/plan` | architecture | `.state/execution_plan.md` (Draft → Approved) |
-| `execute` | `/execute` (new session each time) | execution plan | code + updated plan |
-| `ship` | `/ship` | completed plan | archive + staged commit |
-| `pivot` | `/pivot because [reason]` | any pipeline state | updated planning state |
-| `drive` | `/drive phases [A] to [B]` | approved plan | one commit and report per phase |
+| Skill | Input | Output |
+|-------|-------|--------|
+| `init` | none | `.state/conventions.md` |
+| `scope for: [task]` | idea | `.state/requirements.md` |
+| `design` | requirements | `.state/architecture_decisions.md` |
+| `plan` | architecture | `.state/execution_plan.md` (Draft → Approved) |
+| `execute` (new session each time) | execution plan | code + updated plan |
+| `ship` | completed plan | archive + staged commit |
+| `pivot because [reason]` | any pipeline state | updated planning state |
+| `drive phases [A] to [B]` | approved plan | one commit and report per phase |
 
-**Execute loops:** run `/execute` once per session, once per phase.
+**Execute loops:** run `execute` once per session, once per phase.
 New session each time. The `.state/` files carry the context.
 
-**Or drive a range:** `/drive phases 1 to 8` gives each phase a fresh
+**Or drive a range:** `drive phases 1 to 8` gives each phase a fresh
 agent, reruns its checks, commits `Phase N: <summary>`, reports, and
 starts the next. It never pushes.
 
@@ -54,7 +61,7 @@ starts the next. It never pushes.
 | The 3-Strike Rule | |
 | Manual work or a manual check | |
 
-Run `/drive` again to continue from the plan.
+Run `drive` again to continue from the plan.
 
 ---
 
@@ -62,18 +69,18 @@ Run `/drive` again to continue from the plan.
 
 Use anytime, inside or outside the pipeline.
 
-| Skill | Invoke | Use when |
-|-------|--------|----------|
-| `orient` | `/orient` | Returning to an existing workspace |
-| `fast` | `/fast [task]` | Task is trivial OR feasibility unknown |
-| `review` | `/review` | Code is written and needs a second look |
-| `roadmap` | `/roadmap [task or goal]` | Not sure how big it is, or need an epic broken into sized issues |
-| `triage` | `/triage [symptom or area]` | Something is broken, or need a bounded repo risk scan |
-| `artifacts` | `/artifacts [type]` | Need a PR description, team update, or doc |
-| `forge` | `/forge on [draft]` | Have a rough skill idea to formalize |
-| `maintain` | `/maintain on [feedback]` | Existing skill needs improvement |
-| `explain` | `/explain [code, branch, or plan]` | Want a mental model, built up in small chunks |
-| `ask` | `/ask [question]` | Want answers about the repo, grounded in code |
+| Skill | Use when |
+|-------|----------|
+| `orient` | Returning to an existing workspace |
+| `fast [task]` | Task is trivial OR feasibility unknown |
+| `review` | Code is written and needs a second look |
+| `roadmap [task or goal]` | Not sure how big it is, or need an epic broken into sized issues |
+| `triage [symptom or area]` | Something is broken, or need a bounded repo risk scan |
+| `artifacts [type]` | Need a PR description, team update, or doc |
+| `forge on [draft]` | Have a rough skill idea to formalize |
+| `maintain on [feedback]` | Existing skill needs improvement |
+| `explain [code, branch, or plan]` | Want a mental model, built up in small chunks |
+| `ask [question]` | Want answers about the repo, grounded in code |
 
 ---
 
@@ -84,11 +91,11 @@ suggests them; "stop nudges" turns that off per project. Optional
 header: `stage= work= seen=`. Details in
 [critical-thinking.md](critical-thinking.md).
 
-| Skill | Invoke | Who talks | Use when |
-|-------|--------|-----------|----------|
-| `challenge` | `/challenge stage=design work=[name] seen=no` | Agent asks, you answer | Before committing to a design |
-| `defend` | `/defend stage=closeout work=[name]` | You → agent | After a phase or feature |
-| `practice` | `/practice [topic]` | Back and forth | Learning or revising anything |
+| Skill | Who talks | Use when |
+|-------|-----------|----------|
+| `challenge stage=design work=[name] seen=no` | Agent asks, you answer | Before committing to a design |
+| `defend stage=closeout work=[name]` | You → agent | After a phase or feature |
+| `practice [topic]` | Back and forth | Learning or revising anything |
 
 For contrast: `explain` is agent → you, `ask` is you ask, agent
 answers.
@@ -157,7 +164,7 @@ Both modes require architect approval of the in-chat plan before code is written
 
 ## Pivot Triggers
 
-Invoke `/pivot` when:
+Invoke `pivot` when:
 - Requirements changed mid-flight
 - Architecture decision is wrong
 - Completed phase has a defect
@@ -174,48 +181,55 @@ decides.
 
 1. Start `execute` in a fresh session every time. `drive` does this
    for you with a fresh agent per phase.
-2. Write `resume.md` when closing mid-work. It points to state files.
-   The next session reads files, not the summary.
-3. Run `/orient` when returning to a repo after time away.
+2. Closing mid-work? Ask the agent to pause. It writes `resume.md`,
+   which points the next session to the right files.
+3. Run `orient` when returning to a repo after time away.
 4. Check context window usage before starting a large phase. If heavy,
    start fresh.
-5. One skill, one job. Don't run two pipeline skills in the same session.
+5. One skill, one job. Planning skills can share a session, but
+   `execute` always starts in a fresh one.
 
 ---
 
 ## Quick Decision Guide
 
 ```
+New to the workflow in this repo
+  └─ init, once per repo
+
+Returning after time away
+  └─ orient
+
 New feature or non-trivial task
-  └─ /roadmap → how big?
-        ├─ XS-S           → /fast
-        ├─ unknown        → /fast (spike mode)
-        ├─ M              → /init → /scope → /design → /plan → /execute (×N) or /drive → /ship
-        └─ L-XL           → /roadmap (roadmap mode) → sized issues (optional GitHub) → one cycle each
+  └─ roadmap → how big?
+        ├─ XS-S           → fast
+        ├─ unknown        → fast (spike mode)
+        ├─ M              → scope → design → plan → execute (×N) or drive → ship
+        └─ L-XL           → roadmap (roadmap mode) → sized issues (optional GitHub) → one cycle each
 
 Something is broken
-  └─ /triage → what's the likely cause?
-        ├─ small fix      → /fast
-        └─ real fix       → /pivot or core pipeline
+  └─ triage → what's the likely cause?
+        ├─ small fix      → fast
+        └─ real fix       → pivot or core pipeline
 
 Code is written, need a check
-  └─ /review
+  └─ review
 
 Need to understand code or a change
-  ├─ specific question → /ask
-  └─ whole picture     → /explain
+  ├─ specific question → ask
+  └─ whole picture     → explain
 
 Need to communicate what was built
-  └─ /artifacts
+  └─ artifacts
 
 Rough skill idea
-  └─ /forge
+  └─ forge
 
 Existing skill needs fixing
-  └─ /maintain
+  └─ maintain
 
 Think harder or learn by doing (experimental)
-  ├─ pressure-test a design  → /challenge
-  ├─ verify you understand   → /defend
-  └─ learn a concept/stack   → /practice
+  ├─ pressure-test a design  → challenge
+  ├─ verify you understand   → defend
+  └─ learn a concept/stack   → practice
 ```

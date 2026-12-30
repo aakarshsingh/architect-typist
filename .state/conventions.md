@@ -151,6 +151,12 @@
   explain, and ask. Update it when a skill's output format changes.
 - **Verification:** commands or concrete manual checks, each with an
   expected outcome. Manual checks cover "no testing" projects.
+- **Command names in docs:** plain names, such as `ship`, in tables and
+  prose. The README and cheatsheet each hold one table with the form
+  per tool. Never print `/ship` as ours: Claude Code's own `/ship`
+  commits and pushes.
+- **Future release, aliases:** `/atfast`-style shortcuts for the seven
+  names Claude Code takes. Details in the v8.2 run log.
 - **Slot u4:** reused by `roadmap` after `estimate` merged into it.
 - **Plan Status:** `plan` and `pivot` write Draft. `execute` refuses
   anything not Approved.

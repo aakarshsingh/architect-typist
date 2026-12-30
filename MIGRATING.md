@@ -80,9 +80,10 @@ Plugin skills use the bare slug under the `architect-typist:`
 namespace. The full form always works.
 
 The short form, such as `/scope`, also works unless another command
-already uses that name. `/init` and `/review` are Claude Code
-built-ins, so use `/architect-typist:init` and
-`/architect-typist:review`. When unsure, use the full form.
+already uses that name. Claude Code has its own `/init`, `/plan`,
+`/design`, `/review`, `/fast`, `/artifacts`, and `/ship`, and its
+`/ship` commits and pushes. Use the full form for those, and whenever
+you're unsure.
 
 Descriptions still start with the slot, such as `P1:` or `U4:`, so
 the `/` menu shows the pipeline order.

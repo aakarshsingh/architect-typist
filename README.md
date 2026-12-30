@@ -14,6 +14,9 @@ human-authorized.
 
 Model-agnostic. Tool-agnostic. Language-agnostic. Framework-agnostic.
 
+**New here?** Go to the [Quick Start](#quick-start), or see the whole
+workflow on a real project in the [walkthrough](docs/tech-talk/README.md).
+
 ---
 
 ## Why I Built This
@@ -56,7 +59,7 @@ and you can always see what that page says.
 
 **Trust comes from checks, not magic.** The agent is never a black
 box. Every phase names its target files and how it will be verified.
-Self-audits and the Definition of Done are ticked only with evidence:
+Self-audits and the Definition of Done (DoD) are ticked only with evidence:
 a command's output, a test, or a line of code. When the work drifts
 from the plan, the agent stops and tells you instead of quietly
 working around it. That is what lets you trust the output without
@@ -149,11 +152,6 @@ That works in Claude Code 2.1.275 or later. On older versions:
 /plugin install architect-typist@architect-typist
 ```
 
-- Commands are `/architect-typist:<skill>`, such as
-  `/architect-typist:scope`. These docs use the bare names.
-- The short form, such as `/scope`, works unless another command
-  already has that name. `/init` and `/review` are Claude Code
-  built-ins, so use the full form for those.
 - Descriptions start with the slot, `P1` to `P8` for the pipeline
   and `U1` and up for utilities, so the `/` menu shows the order.
 - Auto-update is off by default for third-party marketplaces. Turn
@@ -165,6 +163,8 @@ That works in Claude Code 2.1.275 or later. On older versions:
 
 **Claude Code, with your own command names:**
 ```bash
+git clone https://github.com/aakarshsingh/architect-typist.git
+cd architect-typist
 scripts/sync-skills.sh
 ```
 
@@ -193,10 +193,8 @@ codex plugin add architect-typist@architect-typist
 
 - Start a new session afterwards. `codex plugin list` should show the
   plugin as installed and enabled.
-- Skills start with `$`, not `/`: `$architect-typist:scope`. Type `$`
-  or run `/skills` to pick one from a list.
-- `/init`, `/plan`, `/review`, and `/fast` are Codex built-ins and
-  don't run these skills. Use the `$` form.
+- Skills start with `$`, not `/`. Type `$` or run `/skills` to pick
+  one from a list.
 - Name the skill you want. By default Codex shows the model skill
   names without their descriptions, so it's less likely to pick the
   right one by itself. To include descriptions, add this to
@@ -209,11 +207,15 @@ codex plugin add architect-typist@architect-typist
   `codex plugin marketplace upgrade architect-typist`. It refreshes
   the installed plugin too.
 - Prefer slot-prefixed names, such as `$as-p2-scope`? Run
-  `scripts/sync-skills.sh ~/.agents/skills` instead of installing the
-  plugin.
-- Installing, updating, and skill discovery were checked on Codex CLI
-  0.180.0. Full runs, including `drive`, haven't been tested on Codex
-  yet.
+  `scripts/sync-skills.sh ~/.agents/skills` from a clone of this repo
+  instead of installing the plugin.
+- For `drive`, add "Wait for each agent in the same turn" to your
+  message. Without it, our `codex exec` run ended right after it
+  started Phase 1.
+- Tested on Codex CLI 0.180.0 on Windows with `codex exec`: install,
+  update, `init`, and a two-phase `drive` with real tests and commits.
+  The interactive CLI, the desktop app, and the other skills haven't
+  been tested there yet.
 
 **Antigravity, as a plugin:**
 ```bash
@@ -231,37 +233,61 @@ agy plugin install https://github.com/aakarshsingh/architect-typist
 - Antigravity syncs only Marketplace plugins to remote agents on the
   web. This plugin isn't in the Marketplace, so install it on each
   machine.
-- `/plan` is a built-in Antigravity slash command. Invoke the plugin
-  skill explicitly or ask for the `plan` skill by name to avoid
-  ambiguity.
 - To load live edits from a local clone without reinstalling, point
   `~/.gemini/config/skills.json` at this repo's `skills/` directory.
 - Prefer slot-prefixed names? Run
-  `scripts/sync-skills.sh ~/.gemini/config/skills`.
+  `scripts/sync-skills.sh ~/.gemini/config/skills` from a clone.
 
 **Any other agent:**
 The skills are plain markdown. Load `skills/*/SKILL.md` however your
 tool supports persistent instructions: system prompts, context files,
 or paste. `metadata.slot` is safe to ignore.
 
-### 2. Initialize
+### 2. Know what to type
+
+| How you installed it | What you type |
+|----------------------|---------------|
+| Claude Code plugin | `/architect-typist:scope` |
+| OpenAI Codex plugin | `$architect-typist:scope` |
+| Antigravity plugin | `/architect-typist:scope` |
+| Sync script | `/as-p2-scope`, or `$as-p2-scope` in Codex |
+
+The rest of these docs use the plain skill name, such as `scope`. Type
+it in the form your tool needs.
+
+**Use the full form, not a short one like `/ship`.** Your tool may
+have its own command with that name:
+
+- **Claude Code:** `/init`, `/plan`, `/design`, `/review`, `/fast`,
+  `/artifacts`, and `/ship` are all taken. Its `/ship` commits and
+  pushes your work, which the `ship` skill here never does unasked.
+- **Codex:** `/init`, `/plan`, `/review`, and `/fast` are taken.
+- **Antigravity:** `/plan` is taken, and short names don't reach these
+  skills.
+
+### 3. Initialize
+
+Once per repo:
 
 ```
 /architect-typist:init
 ```
 
 The agent scans your repo, asks questions, and writes
-`.state/conventions.md`. In Codex, type `$architect-typist:init`.
-Plain `/init` runs a built-in in both tools, which writes `CLAUDE.md`
-or `AGENTS.md` instead.
+`.state/conventions.md`.
 
-### 3. Build something
+### 4. Build something
 
 ```
 /architect-typist:scope for this task: add rate limiting to the API
 ```
 
-Then follow the pipeline. One skill at a time. One approval at a time.
+Approve the result, then run `design`, `plan`, `execute`, and `ship`
+in that order. Each one stops for your approval and tells you what
+comes next. `execute` builds one phase, so run it once per phase, in a
+new session each time. The files in `.state/` carry the context over.
+
+For a one-line fix, skip all of that and use `fast`.
 
 ---
 
@@ -474,11 +500,11 @@ never relies on conversation history.
 
 | File | Written By | Read By | Purpose |
 |------|------------|---------|---------|
-| `resume.md` | Any skill | `orient`, then owning skill | Session handoff bookmark |
+| `resume.md` | Pipeline skills, `roadmap`, `maintain` | `orient`, then owning skill | Session handoff bookmark |
 | `conventions.md` | `init` | All skills | Conventions and field notes |
 | `requirements.md` | `scope` | `design` through `ship` | Approved scope and DoD |
 | `architecture_decisions.md` | `design` | `plan` through `ship` | Approved technical design |
-| `execution_plan.md` | `plan` | `execute`, `drive`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
+| `execution_plan.md` | `plan`, `execute`, `pivot`, `drive` | `execute`, `drive`, `ship`, `pivot` | Phase-by-phase state, Draft or Approved |
 | `roadmap.md` | `roadmap` | `roadmap`, `orient` | Approach, issue breakdown, optional GitHub numbers |
 | `learning.md` | `practice`, `defend`, `challenge`, `orient` | The same four | Learning journal and nudge opt-out |
 | `maintain/` | `maintain` | `maintain` | Maintenance campaign memory |
@@ -590,66 +616,64 @@ flowchart TD
 
 ## Commands
 
+These are skill names with their arguments. See
+[Know what to type](#2-know-what-to-type) for the form your tool needs.
+
 ### Core Pipeline
 
 Run these in order. Each one feeds the next.
 
-| Skill | Invocation | What happens |
-|-------|-----------|-------------|
-| `init` | `/init` | Scans repo, writes `conventions.md` |
-| `scope` | `/scope for: [describe task]` | Debates scope, writes `requirements.md` |
-| `design` | `/design` | Drafts architecture, writes `architecture_decisions.md` |
-| `plan` | `/plan` | Breaks into phases, writes `execution_plan.md` |
-| `execute` | `/execute` | Builds next pending phase (one per session) |
-| `ship` | `/ship` | Verifies DoD, archives state, stages commit |
-| `pivot` | `/pivot because [reason]` | Replans when direction changes |
-| `drive` | `/drive phases [A] to [B]` | Runs a range through `execute`, with a check, commit, and report per phase |
+| Skill | What happens |
+|-------|-------------|
+| `init` | Scans repo, writes `conventions.md` |
+| `scope for: [describe task]` | Debates scope, writes `requirements.md` |
+| `design` | Drafts architecture, writes `architecture_decisions.md` |
+| `plan` | Breaks into phases, writes `execution_plan.md` |
+| `execute` | Builds next pending phase (one per session) |
+| `ship` | Verifies DoD, archives state, stages commit |
+| `pivot because [reason]` | Replans when direction changes |
+| `drive phases [A] to [B]` | Runs a range through `execute`, with a check, commit, and report per phase |
 
 ### Utilities
 
 Use anytime.
 
-| Skill | Invocation | What happens |
-|-------|-----------|-------------|
-| `orient` | `/orient` | Reads `.state/`, reports where you are |
-| `fast` | `/fast [task]` | Fast path for trivial tasks or spikes |
-| `review` | `/review` | Reviews staged, unstaged, or branch diff |
-| `roadmap` | `/roadmap [task or goal]` | Quick estimate, or plans an epic into sized issues |
-| `triage` | `/triage [symptom or area]` | Diagnoses an issue or scans repo risks, read-only |
-| `artifacts` | `/artifacts [type]` | Drafts a PR, update, or document |
-| `forge` | `/forge on [draft]` | Audits and rewrites a rough skill |
-| `maintain` | `/maintain on [feedback]` | Runs maintenance on existing skills |
-| `explain` | `/explain [code, branch, or plan]` | Explains in small illustrated chunks, read-only |
-| `ask` | `/ask [question]` | Answers repo questions from the code, read-only |
+| Skill | What happens |
+|-------|-------------|
+| `orient` | Reads `.state/`, reports where you are |
+| `fast [task]` | Fast path for trivial tasks or spikes |
+| `review` | Reviews staged, unstaged, or branch diff |
+| `roadmap [task or goal]` | Quick estimate, or plans an epic into sized issues |
+| `triage [symptom or area]` | Diagnoses an issue or scans repo risks, read-only |
+| `artifacts [type]` | Drafts a PR, update, or document |
+| `forge on [draft]` | Audits and rewrites a rough skill |
+| `maintain on [feedback]` | Runs maintenance on existing skills |
+| `explain [code, branch, or plan]` | Explains in small illustrated chunks, read-only |
+| `ask [question]` | Answers repo questions from the code, read-only |
 
 ### Critical Thinking
 
 Experimental. The optional context header `stage= work= seen=` tells
 the skill where you are. Leave it out and it infers, then confirms.
 
-| Skill | Invocation | What happens |
-|-------|-----------|-------------|
-| `challenge` | `/challenge stage=design work=[name] seen=no` | You sketch, it pushes, one question at a time |
-| `defend` | `/defend stage=closeout work=[name]` | Up to three questions on the real code |
-| `practice` | `/practice [topic]` or `/practice this project` | A learning session in small blocks |
-
-With the plugin, commands carry the namespace:
-`/architect-typist:init`, `/architect-typist:roadmap`. With
-`scripts/sync-skills.sh`, they carry the slot prefix: `/as-p1-init`,
-`/as-u4-roadmap`. In Codex, replace the leading `/` with `$`.
+| Skill | What happens |
+|-------|-------------|
+| `challenge stage=design work=[name] seen=no` | You sketch, it pushes, one question at a time |
+| `defend stage=closeout work=[name]` | Up to three questions on the real code |
+| `practice [topic]` or `practice this project` | A learning session in small blocks |
 
 ### Habits
 
 - Follow the pipeline in order.
-- Run `/execute` repeatedly, one phase per session, or `/drive` for a
+- Run `execute` repeatedly, one phase per session, or `drive` for a
   range you've already approved.
-- Use `/pivot` instead of silently changing direction.
-- Use `/orient` when returning to a repo with existing `.state/`.
-- Use `/fast` for small tasks that don't need full planning.
-- Use `/roadmap` when unsure whether a task is trivial or large.
-- Use `/ask` or `/explain` to understand code without starting work.
-- Use `/challenge` before a design, `/defend` after a phase, and
-  `/practice` whenever you want to learn the stack for real.
+- Use `pivot` instead of silently changing direction.
+- Use `orient` when returning to a repo with existing `.state/`.
+- Use `fast` for small tasks that don't need full planning.
+- Use `roadmap` when unsure whether a task is trivial or large.
+- Use `ask` or `explain` to understand code without starting work.
+- Use `challenge` before a design, `defend` after a phase, and
+  `practice` whenever you want to learn the stack for real.
 
 ---
 
@@ -710,7 +734,7 @@ Where this workflow differs:
 - **Understanding is built in.** Passing tests isn't the same as
   understanding. `explain` and `ask` rebuild it on demand, and
   `defend`, `challenge`, and `practice` make you produce it.
-- **Nothing to install.** Plain markdown, any model, any agent.
+- **No dependencies.** Plain markdown, any model, any agent.
   Plugins exist for Claude Code, OpenAI Codex, and Antigravity, and a
   sync script handles custom prefixes, but the skills work anywhere
   you can load instructions.
